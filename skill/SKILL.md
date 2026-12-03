@@ -46,6 +46,9 @@ Print aggregated memory summaries from Claude, Codex, and Neutral stores in real
 Search across memory bodies in Claude, Codex, and Neutral stores. Returns matching files, line numbers, and snippets.
 - Defaults to literal search. Pass `--regex` for regular expressions. Pass `-s` for case-sensitive match.
 - If your search pattern begins with `-`, use `--`: `agent-memory-bridge search -- -v`.
+- Search one or two distinctive keywords (`roomba`, `gpu`, `ultrastar`), not a sentence. A multi-word literal query with no exact match falls back to its separate terms, ranked so that rare terms and terms in the memory's name weigh most.
+- Snippets are single lines: `read` the best-matching memory in full before answering.
+- No match is not proof the memory is absent: try a synonym, or scan `agent-memory-bridge list`.
 
 ### `agent-memory-bridge read <slug>`
 Print the full body of a specific memory file across all stores.
