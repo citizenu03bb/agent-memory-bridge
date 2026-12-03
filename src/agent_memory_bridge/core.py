@@ -3,6 +3,7 @@
 import hashlib
 import os
 from pathlib import Path
+import math
 import re
 import stat
 import tempfile
@@ -726,6 +727,100 @@ def record_memory(
     }
 
 
+
+# Words that carry no search signal in a memory store (EN + FR).
+_STOPWORDS = frozenset("""
+a an and are as at be but by can do does for from has have how i in is it its my of on or
+that the their there this to was what when where which who why will with you your about
+check look tell according saved say says agent agents memory memories note notes
+le la les un une des du de et ou en est sont mon ma mes que qui quoi sur dans pour par
+avec disent dit mémoire mémoires ce cette ces quel quelle quels quelles
+""".split())
+
+
+def _query_terms(query: str) -> List[str]:
+    """Split a free-text query into distinct search terms (stop words and 1-2 char words dropped)."""
+    terms: List[str] = []
+    for raw in re.findall(r"[\w./+-]+", query.lower()):
+        word = raw.strip("./+-")
+        if len(word) < 3 or word in _STOPWORDS:
+            continue
+        # crude plural folding: "models" also finds "model"
+        if len(word) > 4 and word.endswith("s") and not word.endswith("ss"):
+            word = word[:-1]
+        if word not in terms:
+            terms.append(word)
+    return terms
+
+
+def _search_terms_fallback(query: str, unique_files: Dict[Path, str], max_results: int) -> str:
+    """When a multi-word literal query has no exact match, rank files by how many terms they contain.
+
+    Agents (and small local models in particular) tend to search with phrases such as
+    "laptop GPU model" that never occur verbatim, conclude the memory is empty, and guess.
+    """
+    terms = _query_terms(query)
+    if len(terms) < 2:
+        return ""
+    # word-start match: "model" finds "models", "storage" does not find "AuthStorage"
+    patterns = {t: re.compile(r"(?<![^\W_])" + re.escape(t), re.IGNORECASE) for t in terms}
+
+    per_file = []  # (qualified id, {terms in file}, [(terms in line, line_no, line)])
+    for path, qualified_id in unique_files.items():
+        if not path.is_file():
+            continue
+        found: set = set()
+        lines: List[tuple] = []
+        try:
+            with path.open("r", encoding="utf-8", errors="replace") as f:
+                for line_no, line in enumerate(f, start=1):
+                    hit = frozenset(t for t, pat in patterns.items() if pat.search(line))
+                    if hit:
+                        found |= hit
+                        lines.append((hit, line_no, line.strip()))
+        except OSError:
+            continue
+        if found:
+            per_file.append((qualified_id, found, lines))
+    if not per_file:
+        return ""
+
+    # Rare terms ("roomba") outweigh ones found nearly everywhere ("project", "local").
+    n_files = max(len(unique_files), 1)
+    idf = {
+        t: math.log((n_files + 1) / (sum(t in found for _, found, _ in per_file) + 0.5))
+        for t in terms
+    }
+
+    def weight(hit) -> float:
+        return sum(idf[t] for t in hit)
+
+    scored = []
+    for qualified_id, found, lines in per_file:
+        lines.sort(key=lambda x: (-weight(x[0]), x[1]))
+        # a line holding several terms beats the same terms scattered over the file;
+        # terms in the slug count most, since slugs are written as titles
+        slug = " " + re.sub(r"[\W_]+", " ", qualified_id.split("/")[-1].lower())
+        in_slug = {t for t in terms if " " + re.sub(r"[\W_]+", " ", t) in slug}
+        score = weight(lines[0][0]) + 0.25 * weight(found) + weight(in_slug)
+        scored.append((score, qualified_id, lines))
+    scored.sort(key=lambda x: (-x[0], x[1]))
+
+    out = [
+        f"=== No exact match for '{query}'. Best matches for its terms "
+        f"({', '.join(terms)}), rarest terms weigh most ==="
+    ]
+    shown = 0
+    for _, qualified_id, lines in scored[:10]:
+        for hit, line_no, line in lines[:3]:
+            if shown >= max_results:
+                break
+            clean_line = line if len(line) <= 200 else line[:197] + "..."
+            out.append(f"{qualified_id}:{line_no}: [{len(hit)}/{len(terms)}] {clean_line}")
+            shown += 1
+    out.append("Read the most relevant file in full with: agent-memory-bridge read <id>")
+    return "\n".join(out)
+
 # ---------------------------------------------------------------------------
 # Search Memories (Deduplicated Files, Literal by Default, Accurate Count)
 # ---------------------------------------------------------------------------
@@ -787,6 +882,10 @@ def search_memories(
             continue
 
     if not results:
+        if not regex and not case_sensitive:
+            fallback = _search_terms_fallback(query, unique_files, max_results)
+            if fallback:
+                return fallback
         return f"No matches found for query '{query}' across memory stores."
 
     cutoff_note = f" (showing {len(results)} of {total_matches} matches)" if len(results) < total_matches else f" ({total_matches} matches)"

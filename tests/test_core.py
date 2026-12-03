@@ -75,6 +75,27 @@ def test_search_memories_literal_and_regex():
     assert "No matches found" in search_memories("rtx 3060 gpu", case_sensitive=True)
 
 
+def test_search_memories_term_fallback():
+    # No verbatim phrase match: fall back to its terms, ranked, instead of "No matches"
+    res = search_memories("where is my webapp deployed GPU")
+    assert "No exact match" in res
+    assert "claude:global/webapp_project" in res.splitlines()[1]
+    # Stop words alone never trigger the fallback
+    assert "No matches found" in search_memories("what are my memories")
+    # Unknown terms still report no match
+    assert "No matches found" in search_memories("zzqx qqzx")
+    # Regex and case-sensitive searches keep strict semantics
+    assert "No matches found" in search_memories("webapp GPU zzqx", regex=True)
+    assert "No matches found" in search_memories("webapp GPU zzqx", case_sensitive=True)
+
+
+def test_query_terms():
+    from agent_memory_bridge.core import _query_terms
+
+    assert _query_terms("Where are my local models stored?") == ["local", "model", "stored"]
+    assert _query_terms("Que disent mes mémoires sur ultrastar-drift ?") == ["ultrastar-drift"]
+
+
 def test_search_memories_deduplication():
     # Searching for Webapp should only match each physical file once, not duplicate for aliases
     res = search_memories("Webapp")
