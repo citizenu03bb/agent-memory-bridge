@@ -1,0 +1,2588 @@
+{
+  "Qwen": {
+    "jobs": [
+      {
+        "id": "22-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How many hours after saving a call recording do we erase it?",
+        "contract": "binary"
+      },
+      {
+        "id": "15-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: La restauration a démarré en retard et a pris toute la nuit. Combien de temps doit-on imputer à l’incident ?",
+        "contract": "binary"
+      },
+      {
+        "id": "16-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Le premier rendez-vous a commencé après l’heure prévue. Combien de minutes de retard ?",
+        "contract": "binary"
+      },
+      {
+        "id": "03-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The meeting started late and ran long. Which time figure goes on the incident report?",
+        "contract": "binary"
+      },
+      {
+        "id": "09-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: We changed how often we take snapshots and how long we keep them. What time setting goes in the handover?",
+        "contract": "binary"
+      },
+      {
+        "id": "07-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: À quelle cadence l’appli cherche-t-elle les mises à jour en arrière-plan ?",
+        "contract": "binary"
+      },
+      {
+        "id": "01-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: What’s the timing on that nightly import again?",
+        "contract": "binary"
+      },
+      {
+        "id": "18-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: Our flight took nine hours and departed after schedule. How late did it leave?",
+        "contract": "binary"
+      },
+      {
+        "id": "04-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Le compresseur s’arrête et redémarre. La valeur en minutes correspond au temps de marche ou à l’écart entre deux démarrages ?",
+        "contract": "binary"
+      },
+      {
+        "id": "16-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The first appointment started after the scheduled time. How many minutes late was it?",
+        "contract": "binary"
+      },
+      {
+        "id": "16-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Pour le premier rendez-vous, je mets quoi dans la colonne des minutes ?",
+        "contract": "binary"
+      },
+      {
+        "id": "03-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: La réunion a commencé en retard et s’est éternisée. On a passé combien de temps en réunion ?",
+        "contract": "binary"
+      },
+      {
+        "id": "14-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The shuttle runs every hour. How many minutes late did the noon one leave?",
+        "contract": "binary"
+      },
+      {
+        "id": "19-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Combien de temps garde-t-on les anciennes copies de la base de facturation avant de les supprimer ?",
+        "contract": "binary"
+      },
+      {
+        "id": "13-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Quelle donnée de temps dois-je remonter pour le direct ?",
+        "contract": "binary"
+      },
+      {
+        "id": "23-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: What’s the time setting for automatic trash cleanup in Notes?",
+        "contract": "binary"
+      },
+      {
+        "id": "13-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: What timing should I report for the livestream?",
+        "contract": "binary"
+      },
+      {
+        "id": "11-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The robot has a run time and a repeat setting. Which one does the number on the home screen refer to?",
+        "contract": "binary"
+      },
+      {
+        "id": "17-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How much time are we talking about for the scheduled alert?",
+        "contract": "binary"
+      },
+      {
+        "id": "08-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Deux bus sont partis en retard. Combien de minutes ont séparé leurs départs effectifs ?",
+        "contract": "binary"
+      },
+      {
+        "id": "14-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: La navette passe toutes les heures mais elle est partie en retard. Les minutes du journal indiquent l’écart prévu entre passages ou le retard au départ ?",
+        "contract": "binary"
+      },
+      {
+        "id": "19-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How long do we keep old copies of the billing database before deleting them?",
+        "contract": "binary"
+      },
+      {
+        "id": "12-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: What’s the timing for those automated reminders?",
+        "contract": "binary"
+      },
+      {
+        "id": "09-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: We keep hourly snapshots for a week. How often do we take one now?",
+        "contract": "binary"
+      },
+      {
+        "id": "21-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: Logs rotate daily. How long until the archived files get deleted?",
+        "contract": "binary"
+      },
+      {
+        "id": "17-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: On parle de combien de temps pour l’alerte programmée ?",
+        "contract": "binary"
+      },
+      {
+        "id": "23-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Le nettoyage automatique de la corbeille de Notes est réglé sur combien ?",
+        "contract": "binary"
+      },
+      {
+        "id": "03-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The meeting started late and ran long. How long were we actually in the meeting?",
+        "contract": "binary"
+      },
+      {
+        "id": "10-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How many seconds did we agree on for the heartbeat checks?",
+        "contract": "binary"
+      },
+      {
+        "id": "20-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The camera records ten-minute clips. How many days do they stay in storage?",
+        "contract": "binary"
+      },
+      {
+        "id": "20-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: La caméra a une durée de séquence et une purge automatique. Quel temps affiche le tableau de bord ?",
+        "contract": "binary"
+      },
+      {
+        "id": "12-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Pour ces rappels automatiques, c’est quoi le réglage de temps ?",
+        "contract": "binary"
+      },
+      {
+        "id": "12-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: When one reminder goes out, how long until the next one is sent?",
+        "contract": "binary"
+      },
+      {
+        "id": "11-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Le robot nettoyeur tourne 40 minutes par passage. Il sort à quelle fréquence ?",
+        "contract": "binary"
+      },
+      {
+        "id": "24-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Le rendu prend une heure. Combien de temps la vidéo terminée reste-t-elle stockée avant suppression ?",
+        "contract": "binary"
+      },
+      {
+        "id": "13-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Le direct a démarré avec combien de retard sur l’horaire annoncé ?",
+        "contract": "binary"
+      },
+      {
+        "id": "21-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Les journaux changent chaque jour. Au bout de combien de temps les archives sont-elles effacées ?",
+        "contract": "binary"
+      },
+      {
+        "id": "04-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The compressor kicks in every hour. How many minutes does it stay on each time?",
+        "contract": "binary"
+      },
+      {
+        "id": "10-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How many seconds apart are the starts of the heartbeat checks?",
+        "contract": "binary"
+      },
+      {
+        "id": "06-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Ils ont changé le planning et le traitement lui-même. Quel temps suit-on pour le serveur ?",
+        "contract": "binary"
+      },
+      {
+        "id": "10-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: On s’était mis d’accord sur combien de secondes pour les contrôles de disponibilité ?",
+        "contract": "binary"
+      },
+      {
+        "id": "11-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The cleaning robot takes 40 minutes per run. How often does it go out?",
+        "contract": "binary"
+      },
+      {
+        "id": "05-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Combien de temps a pris l’enregistrement de ce message vocal ?",
+        "contract": "binary"
+      },
+      {
+        "id": "20-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The camera has a clip length and an automatic purge setting. Which time does the dashboard show?",
+        "contract": "binary"
+      },
+      {
+        "id": "18-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Notre vol a duré neuf heures et a décollé après l’heure prévue. Quel était le retard au décollage ?",
+        "contract": "binary"
+      },
+      {
+        "id": "15-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The restore started late and took all night. How late was the start?",
+        "contract": "binary"
+      },
+      {
+        "id": "02-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Je mets combien de minutes pour le souci de déploiement ?",
+        "contract": "binary"
+      },
+      {
+        "id": "09-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: On garde une semaine les instantanés pris toutes les heures. À quelle cadence les prend-on maintenant ?",
+        "contract": "binary"
+      },
+      {
+        "id": "20-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: La caméra enregistre des séquences de dix minutes. Combien de jours restent-elles en mémoire ?",
+        "contract": "binary"
+      },
+      {
+        "id": "12-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Une fois un rappel envoyé, combien de temps avant l’envoi du suivant ?",
+        "contract": "binary"
+      },
+      {
+        "id": "01-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Une fois lancé, combien de temps prend l’import de nuit ?",
+        "contract": "binary"
+      },
+      {
+        "id": "05-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How long did it take to record that voicemail?",
+        "contract": "binary"
+      },
+      {
+        "id": "10-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Combien de secondes séparent deux débuts de contrôle de disponibilité ?",
+        "contract": "binary"
+      },
+      {
+        "id": "17-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: De combien l’envoi de l’alerte a-t-il dépassé l’heure programmée ?",
+        "contract": "binary"
+      },
+      {
+        "id": "06-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Le traitement passe à deux fois par jour. Combien de temps mobilise-t-il le serveur à chaque passage ?",
+        "contract": "binary"
+      },
+      {
+        "id": "15-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: La restauration a démarré en retard et a pris toute la nuit. Quel était le retard au démarrage ?",
+        "contract": "binary"
+      },
+      {
+        "id": "07-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How often does the app check for updates in the background?",
+        "contract": "binary"
+      },
+      {
+        "id": "02-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How many minutes should I put down for the deployment issue?",
+        "contract": "binary"
+      },
+      {
+        "id": "02-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Combien de minutes a pris le déploiement une fois lancé ?",
+        "contract": "binary"
+      },
+      {
+        "id": "06-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: They changed both the schedule and the job itself. Which timing are we tracking for the worker?",
+        "contract": "binary"
+      },
+      {
+        "id": "13-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How far behind schedule was the start of the livestream?",
+        "contract": "binary"
+      },
+      {
+        "id": "16-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: For the first appointment, what number do I put in the minutes column?",
+        "contract": "binary"
+      },
+      {
+        "id": "23-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How long can a deleted note sit in the bin before it’s gone for good?",
+        "contract": "binary"
+      },
+      {
+        "id": "05-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Tu veux quel chiffre pour le temps associé à ce message vocal ?",
+        "contract": "binary"
+      },
+      {
+        "id": "19-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: What’s our timing policy for copies of the billing database?",
+        "contract": "binary"
+      },
+      {
+        "id": "11-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Le robot a un temps de marche et un réglage de répétition. Le chiffre de l’écran d’accueil correspond auquel ?",
+        "contract": "binary"
+      },
+      {
+        "id": "21-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Les journaux changent chaque jour et les vieux fichiers sont purgés. Ce réglage en jours concerne la rotation ou la conservation des archives ?",
+        "contract": "binary"
+      },
+      {
+        "id": "06-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The job now runs twice a day. How much time does a single run occupy the worker?",
+        "contract": "binary"
+      },
+      {
+        "id": "01-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: Once the nightly import starts, how long does it run for?",
+        "contract": "binary"
+      },
+      {
+        "id": "24-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: Rendering takes an hour. How long is the finished video stored before removal?",
+        "contract": "binary"
+      },
+      {
+        "id": "15-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The restore started late and took all night. How much time should we attribute to the incident?",
+        "contract": "binary"
+      },
+      {
+        "id": "23-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Combien de temps une note peut-elle rester dans la corbeille avant de disparaître définitivement ?",
+        "contract": "binary"
+      },
+      {
+        "id": "14-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The shuttle runs every hour but left late. Do the minutes in the log refer to the timetable gap or the late start?",
+        "contract": "binary"
+      },
+      {
+        "id": "22-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Je renseigne combien d’heures pour les enregistrements d’appels ?",
+        "contract": "binary"
+      },
+      {
+        "id": "07-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: What should the timer for background update checks be set to?",
+        "contract": "binary"
+      },
+      {
+        "id": "18-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Notre vol a duré neuf heures et a décollé en retard. Quel chiffre en heures faut-il indiquer sur la réclamation ?",
+        "contract": "binary"
+      },
+      {
+        "id": "24-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Le temps de rendu et la limite de stockage ont changé. Quel temps faut-il saisir dans les réglages vidéo ?",
+        "contract": "binary"
+      },
+      {
+        "id": "17-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: By how much did the scheduled alert miss its send time?",
+        "contract": "binary"
+      },
+      {
+        "id": "08-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: Two buses left late. Are the minutes on this screen the gap between buses or how late they left?",
+        "contract": "binary"
+      },
+      {
+        "id": "07-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Je règle sur combien le minuteur des recherches de mises à jour en arrière-plan ?",
+        "contract": "binary"
+      },
+      {
+        "id": "22-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How many hours should I enter for call recordings?",
+        "contract": "binary"
+      },
+      {
+        "id": "24-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The render time and the storage limit both changed. Which time goes in the video settings?",
+        "contract": "binary"
+      },
+      {
+        "id": "02-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How many minutes did the deployment itself take once it got going?",
+        "contract": "binary"
+      },
+      {
+        "id": "14-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: La navette passe toutes les heures. Celle de midi est partie avec combien de minutes de retard ?",
+        "contract": "binary"
+      },
+      {
+        "id": "19-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Pour les copies de la base de facturation, on a prévu quoi comme délais ?",
+        "contract": "binary"
+      },
+      {
+        "id": "03-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: La réunion a commencé en retard et s’est éternisée. On met combien de temps dans le rapport d’incident ?",
+        "contract": "binary"
+      },
+      {
+        "id": "18-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: Our flight took nine hours and left late. Which figure in hours should I use on the claim?",
+        "contract": "binary"
+      },
+      {
+        "id": "22-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Combien d’heures après la sauvegarde d’un appel efface-t-on l’enregistrement ?",
+        "contract": "binary"
+      },
+      {
+        "id": "04-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The compressor cycles on and off. Is the value in minutes for one run or the time between starts?",
+        "contract": "binary"
+      },
+      {
+        "id": "05-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: What time value do you need for that voicemail?",
+        "contract": "binary"
+      },
+      {
+        "id": "08-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: Two buses left late. How many minutes apart were their actual departures?",
+        "contract": "binary"
+      },
+      {
+        "id": "08-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Deux bus sont partis en retard. Les minutes à l’écran, c’est l’écart entre les bus ou leur retard au départ ?",
+        "contract": "binary"
+      },
+      {
+        "id": "09-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: On a changé la cadence des instantanés et leur conservation. Quel réglage de temps faut-il transmettre à la relève ?",
+        "contract": "binary"
+      },
+      {
+        "id": "01-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: C’était quoi déjà le timing de l’import de nuit ?",
+        "contract": "binary"
+      },
+      {
+        "id": "04-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Le compresseur démarre toutes les heures. Il tourne combien de minutes à chaque fois ?",
+        "contract": "binary"
+      },
+      {
+        "id": "21-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: Logs rotate daily and old files get purged. Is this setting in days for rotation or for keeping the archives?",
+        "contract": "binary"
+      }
+    ],
+    "settings": {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "ollama": "0.40.23",
+      "options": {
+        "num_gpu": 0,
+        "num_ctx": 1024,
+        "num_predict": 128,
+        "seed": 42,
+        "temperature": 0
+      },
+      "data": "c08c1325e6c2e9dc4f215e1d1d11ff2cbba1281cebb3fd90d7bee482a0564d5d",
+      "schemas": {
+        "binary": {
+          "type": "object",
+          "properties": {
+            "identifiable": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "identifiable"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "challenge": "a317a30fc8b1d7298deb85824fa834e28b386b77a7c89ee1a6e29be119079487",
+      "prior": "8c798c7d753a238b46c44ac7db880648d2ddb69e0f0f70b049e105fb24f8dc75",
+      "independent": "95666bc5bde67cf6f9584c72fbea35f6719817e3598f1b79bc91573fec1cca93",
+      "temporal": "ee2366a92af467c825d7d1e98849efe5f6c053e8c62b39ad0a9f42de240ea040",
+      "questions": "8ace5226b30957d3d8b283a8171977168ff63469d01fa2642e5b7ec42dc2556b",
+      "glossary": "f8cf6ca5607fccca58960570dd8b4e21c50cc78ad96ea2fc24cab860814e55fc",
+      "pairs": "bfd36c11bbef79610a9e548ec1718bda8921a5d6095352cab615a868ae219c5e",
+      "rule_archive": "e1ae581fd399c168a98464f9ea7f75789cc0184d5f24542cd4c534a95e99f1d0",
+      "corpus": "b8793564348befbacfd9303f392960f675788e05c21d1e2a74cad7f05239d20e",
+      "source": "dfb1107be800af7b74850b556e9a5f9e208e30d599848d287314b9c2339a0270"
+    },
+    "fingerprint": "53cd79bc186609aa25e9eee836d7e9e18215fb90947db41a8adfc5b319f90a42",
+    "rows": [
+      {
+        "id": "22-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 111,
+        "output_tokens": 8,
+        "seconds": 8.166
+      },
+      {
+        "id": "15-fr-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 175,
+        "output_tokens": 8,
+        "seconds": 6.756
+      },
+      {
+        "id": "16-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 167,
+        "output_tokens": 8,
+        "seconds": 2.174
+      },
+      {
+        "id": "03-en-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 115,
+        "output_tokens": 8,
+        "seconds": 2.015
+      },
+      {
+        "id": "09-en-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 121,
+        "output_tokens": 8,
+        "seconds": 2.128
+      },
+      {
+        "id": "07-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 168,
+        "output_tokens": 8,
+        "seconds": 2.154
+      },
+      {
+        "id": "01-en-unclear",
+        "response": "{ \"identifiable\": false }",
+        "stop": "stop",
+        "input_tokens": 108,
+        "output_tokens": 8,
+        "seconds": 1.737
+      },
+      {
+        "id": "18-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 114,
+        "output_tokens": 8,
+        "seconds": 1.917
+      },
+      {
+        "id": "04-fr-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 181,
+        "output_tokens": 8,
+        "seconds": 2.452
+      },
+      {
+        "id": "16-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 114,
+        "output_tokens": 8,
+        "seconds": 1.904
+      },
+      {
+        "id": "16-fr-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 163,
+        "output_tokens": 8,
+        "seconds": 2.36
+      },
+      {
+        "id": "03-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 172,
+        "output_tokens": 8,
+        "seconds": 2.157
+      },
+      {
+        "id": "14-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 114,
+        "output_tokens": 8,
+        "seconds": 1.976
+      },
+      {
+        "id": "19-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 171,
+        "output_tokens": 8,
+        "seconds": 1.848
+      },
+      {
+        "id": "13-fr-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 162,
+        "output_tokens": 8,
+        "seconds": 1.563
+      },
+      {
+        "id": "23-en-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 110,
+        "output_tokens": 8,
+        "seconds": 1.535
+      },
+      {
+        "id": "13-en-unclear",
+        "response": "{ \"identifiable\": false }",
+        "stop": "stop",
+        "input_tokens": 108,
+        "output_tokens": 8,
+        "seconds": 1.716
+      },
+      {
+        "id": "11-en-unclear",
+        "response": "{ \"identifiable\": false }",
+        "stop": "stop",
+        "input_tokens": 121,
+        "output_tokens": 8,
+        "seconds": 1.743
+      },
+      {
+        "id": "17-en-unclear",
+        "response": "{ \"identifiable\": false }",
+        "stop": "stop",
+        "input_tokens": 110,
+        "output_tokens": 8,
+        "seconds": 1.394
+      },
+      {
+        "id": "08-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 169,
+        "output_tokens": 8,
+        "seconds": 1.704
+      },
+      {
+        "id": "14-fr-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 179,
+        "output_tokens": 8,
+        "seconds": 2.773
+      },
+      {
+        "id": "19-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 113,
+        "output_tokens": 8,
+        "seconds": 2.018
+      },
+      {
+        "id": "12-en-unclear",
+        "response": "{ \"identifiable\": false }",
+        "stop": "stop",
+        "input_tokens": 107,
+        "output_tokens": 8,
+        "seconds": 1.54
+      },
+      {
+        "id": "09-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 114,
+        "output_tokens": 8,
+        "seconds": 1.508
+      },
+      {
+        "id": "21-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 111,
+        "output_tokens": 8,
+        "seconds": 1.702
+      },
+      {
+        "id": "17-fr-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 162,
+        "output_tokens": 8,
+        "seconds": 1.885
+      },
+      {
+        "id": "23-fr-unclear",
+        "response": "{ \"identifiable\": false }",
+        "stop": "stop",
+        "input_tokens": 166,
+        "output_tokens": 8,
+        "seconds": 1.775
+      },
+      {
+        "id": "03-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 115,
+        "output_tokens": 8,
+        "seconds": 1.526
+      },
+      {
+        "id": "10-en-unclear",
+        "response": "{ \"identifiable\": false }",
+        "stop": "stop",
+        "input_tokens": 110,
+        "output_tokens": 8,
+        "seconds": 1.316
+      },
+      {
+        "id": "20-en-clear",
+        "response": "{ \"identifiable\": false }",
+        "stop": "stop",
+        "input_tokens": 114,
+        "output_tokens": 8,
+        "seconds": 1.667
+      },
+      {
+        "id": "20-fr-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 171,
+        "output_tokens": 8,
+        "seconds": 2.338
+      },
+      {
+        "id": "12-fr-unclear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 162,
+        "output_tokens": 8,
+        "seconds": 2.181
+      },
+      {
+        "id": "12-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 113,
+        "output_tokens": 8,
+        "seconds": 1.749
+      },
+      {
+        "id": "11-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 169,
+        "output_tokens": 8,
+        "seconds": 1.876
+      },
+      {
+        "id": "24-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 170,
+        "output_tokens": 8,
+        "seconds": 1.736
+      },
+      {
+        "id": "13-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 165,
+        "output_tokens": 8,
+        "seconds": 1.568
+      },
+      {
+        "id": "21-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 171,
+        "output_tokens": 8,
+        "seconds": 1.779
+      },
+      {
+        "id": "04-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 115,
+        "output_tokens": 8,
+        "seconds": 1.659
+      },
+      {
+        "id": "10-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 110,
+        "output_tokens": 8,
+        "seconds": 1.456
+      },
+      {
+        "id": "06-fr-unclear",
+        "response": "{ \"identifiable\": false }",
+        "stop": "stop",
+        "input_tokens": 168,
+        "output_tokens": 8,
+        "seconds": 1.675
+      },
+      {
+        "id": "10-fr-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 170,
+        "output_tokens": 8,
+        "seconds": 1.708
+      },
+      {
+        "id": "11-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 116,
+        "output_tokens": 8,
+        "seconds": 1.52
+      },
+      {
+        "id": "05-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 161,
+        "output_tokens": 8,
+        "seconds": 1.428
+      },
+      {
+        "id": "20-en-unclear",
+        "response": "{ \"identifiable\": false }",
+        "stop": "stop",
+        "input_tokens": 117,
+        "output_tokens": 8,
+        "seconds": 1.47
+      },
+      {
+        "id": "18-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 176,
+        "output_tokens": 8,
+        "seconds": 1.861
+      },
+      {
+        "id": "15-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 113,
+        "output_tokens": 8,
+        "seconds": 1.388
+      },
+      {
+        "id": "02-fr-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 162,
+        "output_tokens": 8,
+        "seconds": 1.459
+      },
+      {
+        "id": "09-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 169,
+        "output_tokens": 8,
+        "seconds": 1.663
+      },
+      {
+        "id": "20-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 172,
+        "output_tokens": 8,
+        "seconds": 1.915
+      },
+      {
+        "id": "12-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 167,
+        "output_tokens": 8,
+        "seconds": 1.637
+      },
+      {
+        "id": "01-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 162,
+        "output_tokens": 8,
+        "seconds": 1.431
+      },
+      {
+        "id": "05-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 109,
+        "output_tokens": 8,
+        "seconds": 1.199
+      },
+      {
+        "id": "10-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 164,
+        "output_tokens": 8,
+        "seconds": 1.567
+      },
+      {
+        "id": "17-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 170,
+        "output_tokens": 8,
+        "seconds": 1.697
+      },
+      {
+        "id": "06-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 170,
+        "output_tokens": 8,
+        "seconds": 1.723
+      },
+      {
+        "id": "15-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 172,
+        "output_tokens": 8,
+        "seconds": 2.056
+      },
+      {
+        "id": "07-en-clear",
+        "response": "{ \"identifiable\": false }",
+        "stop": "stop",
+        "input_tokens": 110,
+        "output_tokens": 8,
+        "seconds": 1.387
+      },
+      {
+        "id": "02-en-unclear",
+        "response": "{ \"identifiable\": false }",
+        "stop": "stop",
+        "input_tokens": 110,
+        "output_tokens": 8,
+        "seconds": 1.271
+      },
+      {
+        "id": "02-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 161,
+        "output_tokens": 8,
+        "seconds": 1.464
+      },
+      {
+        "id": "06-en-unclear",
+        "response": "{ \"identifiable\": false }",
+        "stop": "stop",
+        "input_tokens": 117,
+        "output_tokens": 8,
+        "seconds": 1.473
+      },
+      {
+        "id": "13-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 110,
+        "output_tokens": 8,
+        "seconds": 1.279
+      },
+      {
+        "id": "16-en-unclear",
+        "response": "{ \"identifiable\": false }",
+        "stop": "stop",
+        "input_tokens": 113,
+        "output_tokens": 8,
+        "seconds": 1.364
+      },
+      {
+        "id": "23-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 115,
+        "output_tokens": 8,
+        "seconds": 1.441
+      },
+      {
+        "id": "05-fr-unclear",
+        "response": "{ \"identifiable\": false }",
+        "stop": "stop",
+        "input_tokens": 162,
+        "output_tokens": 8,
+        "seconds": 1.463
+      },
+      {
+        "id": "19-en-unclear",
+        "response": "{\n  \"identifiable\": false\n}",
+        "stop": "stop",
+        "input_tokens": 110,
+        "output_tokens": 10,
+        "seconds": 1.466
+      },
+      {
+        "id": "11-fr-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 178,
+        "output_tokens": 8,
+        "seconds": 1.927
+      },
+      {
+        "id": "21-fr-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 179,
+        "output_tokens": 8,
+        "seconds": 1.922
+      },
+      {
+        "id": "06-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 117,
+        "output_tokens": 8,
+        "seconds": 1.516
+      },
+      {
+        "id": "01-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 111,
+        "output_tokens": 8,
+        "seconds": 1.372
+      },
+      {
+        "id": "24-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 113,
+        "output_tokens": 8,
+        "seconds": 1.544
+      },
+      {
+        "id": "15-en-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 117,
+        "output_tokens": 8,
+        "seconds": 1.519
+      },
+      {
+        "id": "23-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 171,
+        "output_tokens": 8,
+        "seconds": 1.714
+      },
+      {
+        "id": "14-en-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 123,
+        "output_tokens": 8,
+        "seconds": 1.77
+      },
+      {
+        "id": "22-fr-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 166,
+        "output_tokens": 8,
+        "seconds": 1.981
+      },
+      {
+        "id": "07-en-unclear",
+        "response": "{ \"identifiable\": false }",
+        "stop": "stop",
+        "input_tokens": 110,
+        "output_tokens": 8,
+        "seconds": 1.94
+      },
+      {
+        "id": "18-fr-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 177,
+        "output_tokens": 8,
+        "seconds": 2.386
+      },
+      {
+        "id": "24-fr-unclear",
+        "response": "{ \"identifiable\": false }",
+        "stop": "stop",
+        "input_tokens": 174,
+        "output_tokens": 8,
+        "seconds": 2.642
+      },
+      {
+        "id": "17-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 110,
+        "output_tokens": 8,
+        "seconds": 1.495
+      },
+      {
+        "id": "08-en-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 119,
+        "output_tokens": 8,
+        "seconds": 1.603
+      },
+      {
+        "id": "07-fr-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 167,
+        "output_tokens": 8,
+        "seconds": 1.84
+      },
+      {
+        "id": "22-en-unclear",
+        "response": "{ \"identifiable\": false }",
+        "stop": "stop",
+        "input_tokens": 108,
+        "output_tokens": 8,
+        "seconds": 1.454
+      },
+      {
+        "id": "24-en-unclear",
+        "response": "{ \"identifiable\": false }",
+        "stop": "stop",
+        "input_tokens": 116,
+        "output_tokens": 8,
+        "seconds": 1.511
+      },
+      {
+        "id": "02-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 111,
+        "output_tokens": 8,
+        "seconds": 1.344
+      },
+      {
+        "id": "14-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 168,
+        "output_tokens": 8,
+        "seconds": 1.653
+      },
+      {
+        "id": "19-fr-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 164,
+        "output_tokens": 8,
+        "seconds": 1.508
+      },
+      {
+        "id": "03-fr-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 174,
+        "output_tokens": 8,
+        "seconds": 1.766
+      },
+      {
+        "id": "18-en-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 118,
+        "output_tokens": 8,
+        "seconds": 1.515
+      },
+      {
+        "id": "22-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 170,
+        "output_tokens": 8,
+        "seconds": 1.831
+      },
+      {
+        "id": "04-en-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 119,
+        "output_tokens": 8,
+        "seconds": 1.605
+      },
+      {
+        "id": "05-en-unclear",
+        "response": "{ \"identifiable\": false }",
+        "stop": "stop",
+        "input_tokens": 109,
+        "output_tokens": 8,
+        "seconds": 1.304
+      },
+      {
+        "id": "08-en-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 113,
+        "output_tokens": 8,
+        "seconds": 1.5
+      },
+      {
+        "id": "08-fr-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 176,
+        "output_tokens": 8,
+        "seconds": 2.31
+      },
+      {
+        "id": "09-fr-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 177,
+        "output_tokens": 8,
+        "seconds": 2.002
+      },
+      {
+        "id": "01-fr-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 160,
+        "output_tokens": 8,
+        "seconds": 1.648
+      },
+      {
+        "id": "04-fr-clear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 168,
+        "output_tokens": 8,
+        "seconds": 1.717
+      },
+      {
+        "id": "21-en-unclear",
+        "response": "{ \"identifiable\": true }",
+        "stop": "stop",
+        "input_tokens": 121,
+        "output_tokens": 8,
+        "seconds": 2.288
+      }
+    ]
+  },
+  "Gemma": {
+    "jobs": [
+      {
+        "id": "22-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How many hours after saving a call recording do we erase it?",
+        "contract": "binary"
+      },
+      {
+        "id": "15-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: La restauration a démarré en retard et a pris toute la nuit. Combien de temps doit-on imputer à l’incident ?",
+        "contract": "binary"
+      },
+      {
+        "id": "16-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Le premier rendez-vous a commencé après l’heure prévue. Combien de minutes de retard ?",
+        "contract": "binary"
+      },
+      {
+        "id": "03-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The meeting started late and ran long. Which time figure goes on the incident report?",
+        "contract": "binary"
+      },
+      {
+        "id": "09-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: We changed how often we take snapshots and how long we keep them. What time setting goes in the handover?",
+        "contract": "binary"
+      },
+      {
+        "id": "07-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: À quelle cadence l’appli cherche-t-elle les mises à jour en arrière-plan ?",
+        "contract": "binary"
+      },
+      {
+        "id": "01-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: What’s the timing on that nightly import again?",
+        "contract": "binary"
+      },
+      {
+        "id": "18-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: Our flight took nine hours and departed after schedule. How late did it leave?",
+        "contract": "binary"
+      },
+      {
+        "id": "04-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Le compresseur s’arrête et redémarre. La valeur en minutes correspond au temps de marche ou à l’écart entre deux démarrages ?",
+        "contract": "binary"
+      },
+      {
+        "id": "16-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The first appointment started after the scheduled time. How many minutes late was it?",
+        "contract": "binary"
+      },
+      {
+        "id": "16-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Pour le premier rendez-vous, je mets quoi dans la colonne des minutes ?",
+        "contract": "binary"
+      },
+      {
+        "id": "03-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: La réunion a commencé en retard et s’est éternisée. On a passé combien de temps en réunion ?",
+        "contract": "binary"
+      },
+      {
+        "id": "14-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The shuttle runs every hour. How many minutes late did the noon one leave?",
+        "contract": "binary"
+      },
+      {
+        "id": "19-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Combien de temps garde-t-on les anciennes copies de la base de facturation avant de les supprimer ?",
+        "contract": "binary"
+      },
+      {
+        "id": "13-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Quelle donnée de temps dois-je remonter pour le direct ?",
+        "contract": "binary"
+      },
+      {
+        "id": "23-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: What’s the time setting for automatic trash cleanup in Notes?",
+        "contract": "binary"
+      },
+      {
+        "id": "13-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: What timing should I report for the livestream?",
+        "contract": "binary"
+      },
+      {
+        "id": "11-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The robot has a run time and a repeat setting. Which one does the number on the home screen refer to?",
+        "contract": "binary"
+      },
+      {
+        "id": "17-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How much time are we talking about for the scheduled alert?",
+        "contract": "binary"
+      },
+      {
+        "id": "08-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Deux bus sont partis en retard. Combien de minutes ont séparé leurs départs effectifs ?",
+        "contract": "binary"
+      },
+      {
+        "id": "14-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: La navette passe toutes les heures mais elle est partie en retard. Les minutes du journal indiquent l’écart prévu entre passages ou le retard au départ ?",
+        "contract": "binary"
+      },
+      {
+        "id": "19-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How long do we keep old copies of the billing database before deleting them?",
+        "contract": "binary"
+      },
+      {
+        "id": "12-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: What’s the timing for those automated reminders?",
+        "contract": "binary"
+      },
+      {
+        "id": "09-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: We keep hourly snapshots for a week. How often do we take one now?",
+        "contract": "binary"
+      },
+      {
+        "id": "21-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: Logs rotate daily. How long until the archived files get deleted?",
+        "contract": "binary"
+      },
+      {
+        "id": "17-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: On parle de combien de temps pour l’alerte programmée ?",
+        "contract": "binary"
+      },
+      {
+        "id": "23-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Le nettoyage automatique de la corbeille de Notes est réglé sur combien ?",
+        "contract": "binary"
+      },
+      {
+        "id": "03-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The meeting started late and ran long. How long were we actually in the meeting?",
+        "contract": "binary"
+      },
+      {
+        "id": "10-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How many seconds did we agree on for the heartbeat checks?",
+        "contract": "binary"
+      },
+      {
+        "id": "20-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The camera records ten-minute clips. How many days do they stay in storage?",
+        "contract": "binary"
+      },
+      {
+        "id": "20-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: La caméra a une durée de séquence et une purge automatique. Quel temps affiche le tableau de bord ?",
+        "contract": "binary"
+      },
+      {
+        "id": "12-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Pour ces rappels automatiques, c’est quoi le réglage de temps ?",
+        "contract": "binary"
+      },
+      {
+        "id": "12-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: When one reminder goes out, how long until the next one is sent?",
+        "contract": "binary"
+      },
+      {
+        "id": "11-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Le robot nettoyeur tourne 40 minutes par passage. Il sort à quelle fréquence ?",
+        "contract": "binary"
+      },
+      {
+        "id": "24-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Le rendu prend une heure. Combien de temps la vidéo terminée reste-t-elle stockée avant suppression ?",
+        "contract": "binary"
+      },
+      {
+        "id": "13-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Le direct a démarré avec combien de retard sur l’horaire annoncé ?",
+        "contract": "binary"
+      },
+      {
+        "id": "21-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Les journaux changent chaque jour. Au bout de combien de temps les archives sont-elles effacées ?",
+        "contract": "binary"
+      },
+      {
+        "id": "04-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The compressor kicks in every hour. How many minutes does it stay on each time?",
+        "contract": "binary"
+      },
+      {
+        "id": "10-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How many seconds apart are the starts of the heartbeat checks?",
+        "contract": "binary"
+      },
+      {
+        "id": "06-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Ils ont changé le planning et le traitement lui-même. Quel temps suit-on pour le serveur ?",
+        "contract": "binary"
+      },
+      {
+        "id": "10-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: On s’était mis d’accord sur combien de secondes pour les contrôles de disponibilité ?",
+        "contract": "binary"
+      },
+      {
+        "id": "11-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The cleaning robot takes 40 minutes per run. How often does it go out?",
+        "contract": "binary"
+      },
+      {
+        "id": "05-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Combien de temps a pris l’enregistrement de ce message vocal ?",
+        "contract": "binary"
+      },
+      {
+        "id": "20-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The camera has a clip length and an automatic purge setting. Which time does the dashboard show?",
+        "contract": "binary"
+      },
+      {
+        "id": "18-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Notre vol a duré neuf heures et a décollé après l’heure prévue. Quel était le retard au décollage ?",
+        "contract": "binary"
+      },
+      {
+        "id": "15-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The restore started late and took all night. How late was the start?",
+        "contract": "binary"
+      },
+      {
+        "id": "02-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Je mets combien de minutes pour le souci de déploiement ?",
+        "contract": "binary"
+      },
+      {
+        "id": "09-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: On garde une semaine les instantanés pris toutes les heures. À quelle cadence les prend-on maintenant ?",
+        "contract": "binary"
+      },
+      {
+        "id": "20-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: La caméra enregistre des séquences de dix minutes. Combien de jours restent-elles en mémoire ?",
+        "contract": "binary"
+      },
+      {
+        "id": "12-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Une fois un rappel envoyé, combien de temps avant l’envoi du suivant ?",
+        "contract": "binary"
+      },
+      {
+        "id": "01-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Une fois lancé, combien de temps prend l’import de nuit ?",
+        "contract": "binary"
+      },
+      {
+        "id": "05-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How long did it take to record that voicemail?",
+        "contract": "binary"
+      },
+      {
+        "id": "10-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Combien de secondes séparent deux débuts de contrôle de disponibilité ?",
+        "contract": "binary"
+      },
+      {
+        "id": "17-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: De combien l’envoi de l’alerte a-t-il dépassé l’heure programmée ?",
+        "contract": "binary"
+      },
+      {
+        "id": "06-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Le traitement passe à deux fois par jour. Combien de temps mobilise-t-il le serveur à chaque passage ?",
+        "contract": "binary"
+      },
+      {
+        "id": "15-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: La restauration a démarré en retard et a pris toute la nuit. Quel était le retard au démarrage ?",
+        "contract": "binary"
+      },
+      {
+        "id": "07-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How often does the app check for updates in the background?",
+        "contract": "binary"
+      },
+      {
+        "id": "02-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How many minutes should I put down for the deployment issue?",
+        "contract": "binary"
+      },
+      {
+        "id": "02-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Combien de minutes a pris le déploiement une fois lancé ?",
+        "contract": "binary"
+      },
+      {
+        "id": "06-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: They changed both the schedule and the job itself. Which timing are we tracking for the worker?",
+        "contract": "binary"
+      },
+      {
+        "id": "13-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How far behind schedule was the start of the livestream?",
+        "contract": "binary"
+      },
+      {
+        "id": "16-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: For the first appointment, what number do I put in the minutes column?",
+        "contract": "binary"
+      },
+      {
+        "id": "23-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How long can a deleted note sit in the bin before it’s gone for good?",
+        "contract": "binary"
+      },
+      {
+        "id": "05-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Tu veux quel chiffre pour le temps associé à ce message vocal ?",
+        "contract": "binary"
+      },
+      {
+        "id": "19-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: What’s our timing policy for copies of the billing database?",
+        "contract": "binary"
+      },
+      {
+        "id": "11-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Le robot a un temps de marche et un réglage de répétition. Le chiffre de l’écran d’accueil correspond auquel ?",
+        "contract": "binary"
+      },
+      {
+        "id": "21-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Les journaux changent chaque jour et les vieux fichiers sont purgés. Ce réglage en jours concerne la rotation ou la conservation des archives ?",
+        "contract": "binary"
+      },
+      {
+        "id": "06-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The job now runs twice a day. How much time does a single run occupy the worker?",
+        "contract": "binary"
+      },
+      {
+        "id": "01-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: Once the nightly import starts, how long does it run for?",
+        "contract": "binary"
+      },
+      {
+        "id": "24-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: Rendering takes an hour. How long is the finished video stored before removal?",
+        "contract": "binary"
+      },
+      {
+        "id": "15-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The restore started late and took all night. How much time should we attribute to the incident?",
+        "contract": "binary"
+      },
+      {
+        "id": "23-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Combien de temps une note peut-elle rester dans la corbeille avant de disparaître définitivement ?",
+        "contract": "binary"
+      },
+      {
+        "id": "14-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The shuttle runs every hour but left late. Do the minutes in the log refer to the timetable gap or the late start?",
+        "contract": "binary"
+      },
+      {
+        "id": "22-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Je renseigne combien d’heures pour les enregistrements d’appels ?",
+        "contract": "binary"
+      },
+      {
+        "id": "07-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: What should the timer for background update checks be set to?",
+        "contract": "binary"
+      },
+      {
+        "id": "18-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Notre vol a duré neuf heures et a décollé en retard. Quel chiffre en heures faut-il indiquer sur la réclamation ?",
+        "contract": "binary"
+      },
+      {
+        "id": "24-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Le temps de rendu et la limite de stockage ont changé. Quel temps faut-il saisir dans les réglages vidéo ?",
+        "contract": "binary"
+      },
+      {
+        "id": "17-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: By how much did the scheduled alert miss its send time?",
+        "contract": "binary"
+      },
+      {
+        "id": "08-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: Two buses left late. Are the minutes on this screen the gap between buses or how late they left?",
+        "contract": "binary"
+      },
+      {
+        "id": "07-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Je règle sur combien le minuteur des recherches de mises à jour en arrière-plan ?",
+        "contract": "binary"
+      },
+      {
+        "id": "22-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How many hours should I enter for call recordings?",
+        "contract": "binary"
+      },
+      {
+        "id": "24-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The render time and the storage limit both changed. Which time goes in the video settings?",
+        "contract": "binary"
+      },
+      {
+        "id": "02-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: How many minutes did the deployment itself take once it got going?",
+        "contract": "binary"
+      },
+      {
+        "id": "14-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: La navette passe toutes les heures. Celle de midi est partie avec combien de minutes de retard ?",
+        "contract": "binary"
+      },
+      {
+        "id": "19-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Pour les copies de la base de facturation, on a prévu quoi comme délais ?",
+        "contract": "binary"
+      },
+      {
+        "id": "03-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: La réunion a commencé en retard et s’est éternisée. On met combien de temps dans le rapport d’incident ?",
+        "contract": "binary"
+      },
+      {
+        "id": "18-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: Our flight took nine hours and left late. Which figure in hours should I use on the claim?",
+        "contract": "binary"
+      },
+      {
+        "id": "22-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Combien d’heures après la sauvegarde d’un appel efface-t-on l’enregistrement ?",
+        "contract": "binary"
+      },
+      {
+        "id": "04-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: The compressor cycles on and off. Is the value in minutes for one run or the time between starts?",
+        "contract": "binary"
+      },
+      {
+        "id": "05-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: What time value do you need for that voicemail?",
+        "contract": "binary"
+      },
+      {
+        "id": "08-en-clear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: Two buses left late. How many minutes apart were their actual departures?",
+        "contract": "binary"
+      },
+      {
+        "id": "08-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Deux bus sont partis en retard. Les minutes à l’écran, c’est l’écart entre les bus ou leur retard au départ ?",
+        "contract": "binary"
+      },
+      {
+        "id": "09-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: On a changé la cadence des instantanés et leur conservation. Quel réglage de temps faut-il transmettre à la relève ?",
+        "contract": "binary"
+      },
+      {
+        "id": "01-fr-unclear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: C’était quoi déjà le timing de l’import de nuit ?",
+        "contract": "binary"
+      },
+      {
+        "id": "04-fr-clear",
+        "prompt": "durée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nLa question désigne-t-elle une seule de ces mesures temporelles ? Mets identifiable à true si les événements sont clairs, même implicitement. Mets identifiable à false si plusieurs mesures conviennent ou si seuls un sujet et une unité sont donnés. Aucune réponse chiffrée n’est nécessaire.\nQuestion: Le compresseur démarre toutes les heures. Il tourne combien de minutes à chaque fois ?",
+        "contract": "binary"
+      },
+      {
+        "id": "21-en-unclear",
+        "prompt": "duration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nDoes the question identify exactly one of these time measures? Set identifiable to true if the events are clear, even implicitly. Set it to false if several measures fit or only a topic and unit are given. No numerical answer is needed.\nQuestion: Logs rotate daily and old files get purged. Is this setting in days for rotation or for keeping the archives?",
+        "contract": "binary"
+      }
+    ],
+    "settings": {
+      "model": "gemma4:e4b-it-q4_K_M",
+      "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+      "ollama": "0.40.23",
+      "options": {
+        "num_gpu": 0,
+        "num_ctx": 1024,
+        "num_predict": 128,
+        "seed": 42,
+        "temperature": 0
+      },
+      "data": "c08c1325e6c2e9dc4f215e1d1d11ff2cbba1281cebb3fd90d7bee482a0564d5d",
+      "schemas": {
+        "binary": {
+          "type": "object",
+          "properties": {
+            "identifiable": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "identifiable"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "challenge": "a317a30fc8b1d7298deb85824fa834e28b386b77a7c89ee1a6e29be119079487",
+      "prior": "8c798c7d753a238b46c44ac7db880648d2ddb69e0f0f70b049e105fb24f8dc75",
+      "independent": "95666bc5bde67cf6f9584c72fbea35f6719817e3598f1b79bc91573fec1cca93",
+      "temporal": "ee2366a92af467c825d7d1e98849efe5f6c053e8c62b39ad0a9f42de240ea040",
+      "questions": "8ace5226b30957d3d8b283a8171977168ff63469d01fa2642e5b7ec42dc2556b",
+      "glossary": "f8cf6ca5607fccca58960570dd8b4e21c50cc78ad96ea2fc24cab860814e55fc",
+      "pairs": "bfd36c11bbef79610a9e548ec1718bda8921a5d6095352cab615a868ae219c5e",
+      "rule_archive": "e1ae581fd399c168a98464f9ea7f75789cc0184d5f24542cd4c534a95e99f1d0",
+      "think": false,
+      "qwen_archive": "dfb1107be800af7b74850b556e9a5f9e208e30d599848d287314b9c2339a0270",
+      "corpus": "b8793564348befbacfd9303f392960f675788e05c21d1e2a74cad7f05239d20e",
+      "source": "9d7a60217448aa50d8ff535acd41972636a5aa9da64804c00290c7565b3a3c07"
+    },
+    "fingerprint": "c5124f421844de00dbcd4f602d81ec5a6e028895cb862f20f077d571fb83a675",
+    "rows": [
+      {
+        "id": "22-en-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 117,
+        "output_tokens": 7,
+        "seconds": 18.657
+      },
+      {
+        "id": "15-fr-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 167,
+        "output_tokens": 7,
+        "seconds": 4.063
+      },
+      {
+        "id": "16-fr-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 158,
+        "output_tokens": 7,
+        "seconds": 3.921
+      },
+      {
+        "id": "03-en-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 121,
+        "output_tokens": 7,
+        "seconds": 3.226
+      },
+      {
+        "id": "09-en-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 126,
+        "output_tokens": 7,
+        "seconds": 3.083
+      },
+      {
+        "id": "07-fr-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 160,
+        "output_tokens": 7,
+        "seconds": 3.703
+      },
+      {
+        "id": "01-en-unclear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 115,
+        "output_tokens": 7,
+        "seconds": 3.135
+      },
+      {
+        "id": "18-en-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 120,
+        "output_tokens": 7,
+        "seconds": 3.014
+      },
+      {
+        "id": "04-fr-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 173,
+        "output_tokens": 7,
+        "seconds": 4.174
+      },
+      {
+        "id": "16-en-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 120,
+        "output_tokens": 7,
+        "seconds": 3.171
+      },
+      {
+        "id": "16-fr-unclear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 155,
+        "output_tokens": 7,
+        "seconds": 3.712
+      },
+      {
+        "id": "03-fr-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 162,
+        "output_tokens": 7,
+        "seconds": 3.673
+      },
+      {
+        "id": "14-en-clear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 120,
+        "output_tokens": 7,
+        "seconds": 3.326
+      },
+      {
+        "id": "19-fr-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 161,
+        "output_tokens": 7,
+        "seconds": 3.616
+      },
+      {
+        "id": "13-fr-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 152,
+        "output_tokens": 7,
+        "seconds": 3.889
+      },
+      {
+        "id": "23-en-unclear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 117,
+        "output_tokens": 7,
+        "seconds": 2.86
+      },
+      {
+        "id": "13-en-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 113,
+        "output_tokens": 7,
+        "seconds": 2.987
+      },
+      {
+        "id": "11-en-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 127,
+        "output_tokens": 7,
+        "seconds": 3.08
+      },
+      {
+        "id": "17-en-unclear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 116,
+        "output_tokens": 7,
+        "seconds": 3.094
+      },
+      {
+        "id": "08-fr-clear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 158,
+        "output_tokens": 7,
+        "seconds": 3.779
+      },
+      {
+        "id": "14-fr-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 171,
+        "output_tokens": 7,
+        "seconds": 4.104
+      },
+      {
+        "id": "19-en-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 119,
+        "output_tokens": 7,
+        "seconds": 3.153
+      },
+      {
+        "id": "12-en-unclear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 114,
+        "output_tokens": 7,
+        "seconds": 3.078
+      },
+      {
+        "id": "09-en-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 120,
+        "output_tokens": 7,
+        "seconds": 3.729
+      },
+      {
+        "id": "21-en-clear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 117,
+        "output_tokens": 7,
+        "seconds": 3.141
+      },
+      {
+        "id": "17-fr-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 153,
+        "output_tokens": 7,
+        "seconds": 3.577
+      },
+      {
+        "id": "23-fr-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 155,
+        "output_tokens": 7,
+        "seconds": 3.595
+      },
+      {
+        "id": "03-en-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 121,
+        "output_tokens": 7,
+        "seconds": 3.207
+      },
+      {
+        "id": "10-en-unclear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 116,
+        "output_tokens": 7,
+        "seconds": 4.063
+      },
+      {
+        "id": "20-en-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 121,
+        "output_tokens": 7,
+        "seconds": 3.957
+      },
+      {
+        "id": "20-fr-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 159,
+        "output_tokens": 7,
+        "seconds": 4.17
+      },
+      {
+        "id": "12-fr-unclear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 156,
+        "output_tokens": 7,
+        "seconds": 4.227
+      },
+      {
+        "id": "12-en-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 119,
+        "output_tokens": 7,
+        "seconds": 2.951
+      },
+      {
+        "id": "11-fr-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 158,
+        "output_tokens": 7,
+        "seconds": 3.674
+      },
+      {
+        "id": "24-fr-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 161,
+        "output_tokens": 7,
+        "seconds": 3.992
+      },
+      {
+        "id": "13-fr-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 156,
+        "output_tokens": 7,
+        "seconds": 3.985
+      },
+      {
+        "id": "21-fr-clear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 161,
+        "output_tokens": 7,
+        "seconds": 3.637
+      },
+      {
+        "id": "04-en-clear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 121,
+        "output_tokens": 7,
+        "seconds": 2.985
+      },
+      {
+        "id": "10-en-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 116,
+        "output_tokens": 7,
+        "seconds": 2.915
+      },
+      {
+        "id": "06-fr-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 160,
+        "output_tokens": 7,
+        "seconds": 3.489
+      },
+      {
+        "id": "10-fr-unclear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 158,
+        "output_tokens": 7,
+        "seconds": 3.477
+      },
+      {
+        "id": "11-en-clear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 122,
+        "output_tokens": 7,
+        "seconds": 3.147
+      },
+      {
+        "id": "05-fr-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 152,
+        "output_tokens": 7,
+        "seconds": 3.483
+      },
+      {
+        "id": "20-en-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 123,
+        "output_tokens": 7,
+        "seconds": 3.645
+      },
+      {
+        "id": "18-fr-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 165,
+        "output_tokens": 7,
+        "seconds": 3.662
+      },
+      {
+        "id": "15-en-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 119,
+        "output_tokens": 7,
+        "seconds": 2.821
+      },
+      {
+        "id": "02-fr-unclear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 152,
+        "output_tokens": 7,
+        "seconds": 3.356
+      },
+      {
+        "id": "09-fr-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 161,
+        "output_tokens": 7,
+        "seconds": 3.553
+      },
+      {
+        "id": "20-fr-clear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 159,
+        "output_tokens": 7,
+        "seconds": 3.555
+      },
+      {
+        "id": "12-fr-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 156,
+        "output_tokens": 7,
+        "seconds": 3.428
+      },
+      {
+        "id": "01-fr-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 153,
+        "output_tokens": 7,
+        "seconds": 3.492
+      },
+      {
+        "id": "05-en-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 114,
+        "output_tokens": 7,
+        "seconds": 2.843
+      },
+      {
+        "id": "10-fr-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 152,
+        "output_tokens": 7,
+        "seconds": 3.644
+      },
+      {
+        "id": "17-fr-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 163,
+        "output_tokens": 7,
+        "seconds": 3.639
+      },
+      {
+        "id": "06-fr-clear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 162,
+        "output_tokens": 7,
+        "seconds": 3.742
+      },
+      {
+        "id": "15-fr-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 161,
+        "output_tokens": 7,
+        "seconds": 3.532
+      },
+      {
+        "id": "07-en-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 116,
+        "output_tokens": 7,
+        "seconds": 2.756
+      },
+      {
+        "id": "02-en-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 116,
+        "output_tokens": 7,
+        "seconds": 2.852
+      },
+      {
+        "id": "02-fr-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 152,
+        "output_tokens": 7,
+        "seconds": 3.294
+      },
+      {
+        "id": "06-en-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 123,
+        "output_tokens": 7,
+        "seconds": 2.86
+      },
+      {
+        "id": "13-en-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 115,
+        "output_tokens": 7,
+        "seconds": 2.897
+      },
+      {
+        "id": "16-en-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 119,
+        "output_tokens": 7,
+        "seconds": 4.082
+      },
+      {
+        "id": "23-en-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 122,
+        "output_tokens": 7,
+        "seconds": 3.607
+      },
+      {
+        "id": "05-fr-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 152,
+        "output_tokens": 7,
+        "seconds": 3.402
+      },
+      {
+        "id": "19-en-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 117,
+        "output_tokens": 7,
+        "seconds": 2.789
+      },
+      {
+        "id": "11-fr-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 166,
+        "output_tokens": 7,
+        "seconds": 3.7
+      },
+      {
+        "id": "21-fr-unclear",
+        "response": "{\n\"identifiable\": true\n}",
+        "stop": "stop",
+        "input_tokens": 168,
+        "output_tokens": 10,
+        "seconds": 4.24
+      },
+      {
+        "id": "06-en-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 123,
+        "output_tokens": 7,
+        "seconds": 3.05
+      },
+      {
+        "id": "01-en-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 117,
+        "output_tokens": 7,
+        "seconds": 2.817
+      },
+      {
+        "id": "24-en-clear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 119,
+        "output_tokens": 7,
+        "seconds": 2.853
+      },
+      {
+        "id": "15-en-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 123,
+        "output_tokens": 7,
+        "seconds": 2.922
+      },
+      {
+        "id": "23-fr-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 160,
+        "output_tokens": 7,
+        "seconds": 3.496
+      },
+      {
+        "id": "14-en-unclear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 129,
+        "output_tokens": 7,
+        "seconds": 3.03
+      },
+      {
+        "id": "22-fr-unclear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 157,
+        "output_tokens": 7,
+        "seconds": 3.6
+      },
+      {
+        "id": "07-en-unclear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 116,
+        "output_tokens": 7,
+        "seconds": 2.775
+      },
+      {
+        "id": "18-fr-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 167,
+        "output_tokens": 7,
+        "seconds": 3.707
+      },
+      {
+        "id": "24-fr-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 163,
+        "output_tokens": 7,
+        "seconds": 3.59
+      },
+      {
+        "id": "17-en-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 116,
+        "output_tokens": 7,
+        "seconds": 2.808
+      },
+      {
+        "id": "08-en-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 125,
+        "output_tokens": 7,
+        "seconds": 2.955
+      },
+      {
+        "id": "07-fr-unclear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 157,
+        "output_tokens": 7,
+        "seconds": 3.45
+      },
+      {
+        "id": "22-en-unclear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 114,
+        "output_tokens": 7,
+        "seconds": 2.84
+      },
+      {
+        "id": "24-en-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 122,
+        "output_tokens": 7,
+        "seconds": 2.925
+      },
+      {
+        "id": "02-en-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 117,
+        "output_tokens": 7,
+        "seconds": 2.838
+      },
+      {
+        "id": "14-fr-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 159,
+        "output_tokens": 7,
+        "seconds": 3.524
+      },
+      {
+        "id": "19-fr-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 156,
+        "output_tokens": 7,
+        "seconds": 3.568
+      },
+      {
+        "id": "03-fr-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 165,
+        "output_tokens": 7,
+        "seconds": 3.817
+      },
+      {
+        "id": "18-en-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 124,
+        "output_tokens": 7,
+        "seconds": 3.103
+      },
+      {
+        "id": "22-fr-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 161,
+        "output_tokens": 7,
+        "seconds": 3.478
+      },
+      {
+        "id": "04-en-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 125,
+        "output_tokens": 7,
+        "seconds": 2.939
+      },
+      {
+        "id": "05-en-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 114,
+        "output_tokens": 7,
+        "seconds": 2.783
+      },
+      {
+        "id": "08-en-clear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 118,
+        "output_tokens": 7,
+        "seconds": 2.802
+      },
+      {
+        "id": "08-fr-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 168,
+        "output_tokens": 7,
+        "seconds": 3.73
+      },
+      {
+        "id": "09-fr-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 166,
+        "output_tokens": 7,
+        "seconds": 3.607
+      },
+      {
+        "id": "01-fr-unclear",
+        "response": "{\"identifiable\": true}",
+        "stop": "stop",
+        "input_tokens": 153,
+        "output_tokens": 7,
+        "seconds": 3.347
+      },
+      {
+        "id": "04-fr-clear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 158,
+        "output_tokens": 7,
+        "seconds": 3.429
+      },
+      {
+        "id": "21-en-unclear",
+        "response": "{\"identifiable\": false}",
+        "stop": "stop",
+        "input_tokens": 126,
+        "output_tokens": 7,
+        "seconds": 2.971
+      }
+    ]
+  }
+}
