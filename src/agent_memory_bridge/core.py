@@ -621,6 +621,10 @@ def record_memory(
     kind: str = "fact",
     evidence: Optional[str] = None,
     links: Optional[List[str]] = None,
+    context: Optional[str] = None,
+    hypothesis: Optional[str] = None,
+    limits: Optional[str] = None,
+    swap_test: str = "unsure",
 ) -> Dict[str, Any]:
     """
     Record a persistent memory note in the neutral store with structured frontmatter.
@@ -653,7 +657,7 @@ def record_memory(
     if clean_scope != "shared" and not re.match(r"^project:[a-zA-Z0-9_\-]+$", clean_scope):
         raise ValueError(f"Invalid scope '{scope}'. Allowed: 'shared' or 'project:<valid_id>'.")
 
-    valid_kinds = {"fact", "preference", "convention"}
+    valid_kinds = {"fact", "preference", "convention", "attempt"}
     if clean_kind not in valid_kinds:
         raise ValueError(f"Invalid kind '{kind}'. Allowed: {sorted(valid_kinds)}.")
 
@@ -679,6 +683,15 @@ def record_memory(
         "kind": clean_kind,
         "evidence": clean_evidence,
     }
+    warnings = []
+    if clean_kind == "attempt":
+        from .attempts import draft, prepare
+        content, warnings = prepare(meta, content, context, hypothesis, limits, swap_test)
+        clean_evidence = meta["evidence"]
+        if swap_test == "unsure":
+            return draft(meta, content, warnings)
+    elif any(x is not None for x in (context, hypothesis, limits)) or swap_test != "unsure":
+        raise ValueError("Attempt fields require kind=attempt.")
     if links:
         # Validated against the catalog before anything is written.
         from .graph.links import related_line
@@ -739,6 +752,7 @@ def record_memory(
     return {
         "status": "success",
         "graph": graph_report,
+        **({"maturity": "observed", "warnings": warnings} if clean_kind == "attempt" else {}),
         "file": str(note_path),
         "filename": filename,
         "title": clean_title,

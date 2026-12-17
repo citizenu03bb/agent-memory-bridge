@@ -59,6 +59,10 @@ Print the full body of a specific memory file across all stores.
 - Qualified ID: `claude:global/<slug>`, `claude:<project>/<slug>`, `codex:<slug>`, `codex:rollout/<name>`, or `neutral:<slug>`.
 - Naked slug: resolved automatically via strict total order (exact cwd match $\to$ exact global Claude $\to$ exact unique Neutral/Codex $\to$ unique substring match).
 
+### `agent-memory-bridge record-attempt --tried ACTION --context CONDITIONS --outcome RESULT --evidence REF`
+
+Use for reusable observations. Add `--limits` and `--hypothesis` when known. Default is an unindexed draft. Use `--swap-test yes` only after the Swap Test passes. Skip trivial incidents. MCP equivalents are `record_attempt` and `review_attempt`. Review with distinct evidence and a reason. Reproduction requires comparable conditions. Never generalize a single failed run.
+
 ### `agent-memory-bridge record --title "<title>" --evidence "<evidence>" [--scope "shared"] [--kind "fact"] [--agent "<agent>"] [--tags "<t1,t2>"] [--body "<text>"]`
 Save a new persistent memory note in the neutral store with structured YAML frontmatter and atomic indexing.
 

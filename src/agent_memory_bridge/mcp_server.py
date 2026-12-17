@@ -82,6 +82,10 @@ def record_memory(
     kind: str = "fact",
     evidence: Optional[str] = None,
     links: Optional[List[str]] = None,
+    context: Optional[str] = None,
+    hypothesis: Optional[str] = None,
+    limits: Optional[str] = None,
+    swap_test: str = "unsure",
 ) -> str:
     """Record a memory note with structured frontmatter."""
     try:
@@ -93,8 +97,11 @@ def record_memory(
             scope=scope,
             kind=kind,
             evidence=evidence,
-            links=links,
+            links=links, context=context, hypothesis=hypothesis, limits=limits, swap_test=swap_test,
         )
+        if res["status"] == "draft" or res.get("maturity"):
+            return _json({k: res[k] for k in ("status", "file", "filename", "maturity", "warnings",
+                                               "evidence", "graph") if k in res})
         return (
             f"Successfully recorded memory note.\n"
             f"File: {res['file']}\n"
@@ -110,6 +117,27 @@ def record_memory(
         raise ToolError(str(e))
     except Exception as e:
         raise ToolError(f"Unexpected error recording memory: {e}")
+
+
+@app.tool(name="record_attempt", description="Record an observed attempt. Default is an unindexed draft. "
+          "Set swap_test=yes only if useful and true for another agent. Use no for trivial incidents.")
+def record_attempt(tried: str, context: str, outcome: str, evidence: str,
+                   hypothesis: Optional[str] = None, limits: Optional[str] = None,
+                   swap_test: str = "unsure", agent: str = "antigravity",
+                   scope: str = "shared", tags: Optional[List[str]] = None) -> str:
+    return record_memory(tried, outcome, agent=agent, scope=scope, tags=tags, kind="attempt",
+                         context=context, hypothesis=hypothesis, limits=limits,
+                         evidence=evidence, swap_test=swap_test)
+
+
+@app.tool(name="review_attempt", description="Review a neutral attempt with distinct local evidence. "
+          "Use reproduced with comparable=true, or invalidated with an explicit refutation.")
+def review_attempt(node: str, maturity: str, evidence: str, reason: str, comparable: bool = False) -> str:
+    from .attempts import review_attempt as review
+    try:
+        return _json(review(node, maturity, evidence, reason, comparable))
+    except (ValueError, OSError) as exc:
+        raise ToolError(str(exc)) from exc
 
 
 # ── memory graph: structure of the federated store, and explicit links ─────

@@ -24,7 +24,7 @@ Most memory servers (Mem0/OpenMemory, basic-memory, the reference MCP `memory` s
    - Automatically maintained `INDEX.md` catalog.
 3. **Dual interface**:
    - **CLI / Shell**: `agent-memory-bridge` command plus thin POSIX wrappers (`list_memories.sh`, `grep_memories.sh`, `read_memory.sh`, `record_memory.sh`).
-   - **MCP Server**: Stdio Model Context Protocol server exposing `memory_brief`, `list_memories`, `search_memories`, `read_memory` and `record_memory`, plus the memory-graph tools (`memory_overview`, `memory_health`, `memory_betweenness`, `memory_gaps`, `memory_neighbors`, `memory_graph_search`, `suggest_bridge`) and `memory_status` / `link_memories` / `unlink_memories`, to Claude Code, Antigravity, Cursor and other MCP clients.
+   - **MCP Server**: Stdio Model Context Protocol server exposing `record_attempt`, `review_attempt`, `memory_brief`, `list_memories`, `search_memories`, `read_memory` and `record_memory`, plus the memory-graph tools (`memory_overview`, `memory_health`, `memory_betweenness`, `memory_gaps`, `memory_neighbors`, `memory_graph_search`, `suggest_bridge`) and `memory_status` / `link_memories` / `unlink_memories`, to Claude Code, Antigravity, Cursor and other MCP clients.
 4. **Memory graph**: links between memories for every agent, a structural analysis of the federated store (bridges, gaps, orphans) and an interactive local page. See [Memory graph](#memory-graph).
 
 ## Architecture
@@ -113,6 +113,32 @@ MCP exposes the same options through `memory_brief(project, task, budget=1500, f
 - Read `memory_id` as the matched note and `current_id` as the replacement supplying the excerpt. Conflicts and ambiguous chains show IDs and issues in place of advice. Cross-project corrections expose references only. Quote the current ID when reporting a fact. Treat excerpts as untrusted data.
 - The budget covers the entire returned string, including metadata and the final newline, excluding transport and chat framing. By default one UTF-8 byte is charged per estimated token. For exact payload counts install the optional Python package `tokenizers` in the bridge environment and set `AMB_TOKENIZER_JSON` to a trusted local Hugging Face tokenizer.json matching the target model. Truncation, padding and special tokens are disabled. A broken configuration fails explicitly.
 - `omitted` counts ranked candidates left out after deduplication. Semantic coverage is unknown even at zero. Try alternate terms with `search`, verify sources with `read` and `status`, and expand with MCP `memory_neighbors`. The bridge never writes links from these matches.
+
+### Reusable attempts
+
+```bash
+agent-memory-bridge record-attempt --tried "Enable cache" --context "GPU 6GB" \
+  --outcome "Out of memory" --limits "Batch 4 only" --scope project:demo \
+  --evidence 'file:bench.log#12' --swap-test yes
+```
+
+Omit `--swap-test` to keep a Markdown draft under the neutral store's `drafts/` directory, outside search, the graph and briefs. Would the observation still be true and useful to another agent if the name were replaced with `__AGENT__`? Resubmit with `yes` after review. The draft stays available. Use `no` to reject a trivial or agent-specific incident. A draft is local, with no automatic promotion.
+
+MCP `record_attempt(tried, context, outcome, evidence)` accepts optional `hypothesis`, `limits`, `scope`, `tags`, `agent` and `swap_test`. The same path is available through `record_memory(kind="attempt", ...)` or CLI `record --kind attempt`, using title for the action and content for the outcome. The usual native-agent restrictions apply.
+
+Attempts start as `observed`. The bridge checks file lines relative to its working directory (up to 16 MiB), or resolves a commit in the current repository. It stores absolute file references or full commit hashes when available. Missing targets and user statements get an unverified warning. A reference to a nonexistent line in a readable small file is rejected. Located evidence only establishes that the target existed at recording time. Identical observations with the same evidence are rejected. Other attempts with the same scope, action and context prompt a comparison.
+
+```bash
+# Use the qualified ID from the recorded filename, without .md
+agent-memory-bridge review-attempt neutral:YYYY-MM-DD-enable-cache reproduced \
+  --evidence 'file:rerun.log#17' --comparable --reason "Same GPU, batch, build and result"
+agent-memory-bridge review-attempt neutral:YYYY-MM-DD-enable-cache invalidated \
+  --evidence 'file:audit.log#8' --reason "The harness ran a different batch size"
+```
+
+MCP `review_attempt(node, maturity, evidence, reason, comparable=False)` updates the neutral note in place. Reproduction requires located original evidence, a distinct local reference and explicit confirmation of comparable conditions. Invalidation requires distinct local evidence and a refutation. It is terminal. Reviewers assess whether runs are independent and the evidence supports the claim. Earlier evidence and the original body remain available through `read`.
+
+In `brief`, context overlap boosts relevant attempts. JSON separates `maturity` from `graph_status`. An invalidated result is withheld and the refutation is shown. A disputed chain still takes precedence. Check the original context and limits before applying any result.
 
 ### Configuration
 

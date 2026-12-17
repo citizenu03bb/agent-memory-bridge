@@ -36,6 +36,31 @@ def _scope(node, meta):
     return "global" if scope == "shared" else scope.removeprefix("project:")
 
 
+def _comparable(task, meta):
+    """Ranking hint only. Conflicting numeric settings veto a context boost."""
+    context = str(meta.get("context", "")).casefold()
+    numbers = set(re.findall(r"\d+", context))
+    requested = set(re.findall(r"\d+", task))
+    if numbers and requested and not requested <= numbers:
+        return False
+    return bool(set(_tokens(context)) & set(_tokens(task)) or numbers & requested)
+
+
+def _attempt(entry, meta, source):
+    maturity = meta.get("maturity", "unknown")
+    entry["graph_status"] = entry.pop("status")
+    entry["maturity"] = maturity
+    entry["source"] = source
+    entry["evidence_check"] = meta.get("evidence_check", "unverified")
+    entry["context"] = _line(meta.get("context", "unknown"))
+    entry["limits"] = _line(meta.get("limits", "recorded context only"))
+    if maturity in ("reproduced", "invalidated"):
+        entry["review_source"] = _line(meta.get(maturity + "_evidence", "unverified"))
+        entry["review_reason"] = _line(meta.get(maturity + "_reason", "unknown"))
+    if maturity in ("observed", "reproduced"):
+        entry["excerpt"] = f"Tried: {_line(meta.get('title', ''))}. Outcome: {_line(meta.get('outcome', ''))}"
+
+
 def _rank(graph, project, task):
     """Rank scoped lexical matches first, then expand one real graph hop."""
     terms = set(_tokens(task))
@@ -59,7 +84,7 @@ def _rank(graph, project, task):
 
     scores = {}
     for key, vector in tfidf(docs).items():
-        local, tags, _, _ = parsed[key]
+        local, tags, _, meta = parsed[key]
         # Keep a lexical floor even for a one-document corpus (zero IDF).
         hits = terms.intersection(vector)
         relevant_project = bool(project_terms) and project_terms <= vector.keys() | tags
@@ -70,6 +95,8 @@ def _rank(graph, project, task):
                 continue
         score = sum(vector[t] + 0.1 for t in sorted(hits))
         score += len(tags & terms)
+        if meta.get("kind") == "attempt" and score and _comparable(task, meta):
+            score *= 2
         if score or key in pinned:
             scores[key] = score * (1.5 if local or relevant_project else 1)
     for key, score in list(scores.items()):
@@ -100,6 +127,10 @@ def _rank(graph, project, task):
             if key not in pinned and fingerprint in seen:
                 continue
             seen.add(fingerprint)
+            if meta.get("kind") == "attempt":
+                _attempt(entry, meta, source)
+                yield entry
+                continue
             lines = [line.strip() for line in body.splitlines() if line.strip()]
             best = max(lines, key=lambda line: len(terms.intersection(_tokens(line))), default="")
             entry["source"] = source
@@ -113,14 +144,23 @@ def _json(value):
 
 
 def _text(entry):
-    label = ("PIN " if entry.get("pinned") else "") + entry["status"]
+    label = "attempt:" + entry["maturity"] if "maturity" in entry else entry["status"]
+    if entry.get("pinned"):
+        label = "PIN " + label
     line = f"[{label}] memory_id={_json(entry['id'])}"
     if "current" in entry:
         line += " -> current_id=" + _json(entry["current"])
     for field in ("conflicts", "issues"):
         if field in entry:
             line += f" {field}=" + _json(entry[field])
-    if "excerpt" in entry:
+    if "maturity" in entry:
+        if "excerpt" in entry:
+            line += " | " + _json(entry["excerpt"])
+        line += " | Observed only in: " + _json(entry["context"]) + " (" + _json(entry["limits"]) + ")"
+        for field in ("source", "evidence_check", "review_source", "review_reason"):
+            if field in entry:
+                line += f" | {field}=" + _json(entry[field])
+    elif "excerpt" in entry:
         if entry["source"] != entry.get("current", entry["id"]):
             line += " | source=" + _json(entry["source"])
         line += " | " + _json(entry["excerpt"])

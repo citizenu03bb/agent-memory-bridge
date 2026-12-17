@@ -55,16 +55,32 @@ def build_parser() -> argparse.ArgumentParser:
     read_parser.add_argument("slug", help="Memory slug, qualified ID, or substring.")
 
     # record
-    record_parser = subparsers.add_parser("record", help="Record a new memory in the neutral store.")
-    record_parser.add_argument("--title", required=True, help="Title of the memory.")
-    record_parser.add_argument("--content", dest="content", help="Body text of the memory. If omitted, read from stdin.")
-    record_parser.add_argument("--body", dest="body", help="Alias for --content.")
-    record_parser.add_argument("--agent", default="cli", help="Agent identifier (default: cli).")
-    record_parser.add_argument("--tags", nargs="*", default=[], help="List of tags (or comma-separated).")
-    record_parser.add_argument("--scope", default="shared", help="Scope: 'shared' or 'project:<id>'.")
-    record_parser.add_argument("--kind", default="fact", help="Kind: 'fact', 'preference', 'convention'.")
-    record_parser.add_argument("--evidence", required=False, help="Verifiable external proof ('file:...', 'commit:...', 'user:...').")
-    record_parser.add_argument("--links", nargs="*", default=[], help="Qualified ids of related memories (validated; adds a **Related:** line).")
+    record = subparsers.add_parser("record", help="Record a new memory in the neutral store.")
+    record.add_argument("--title", required=True)
+    record.add_argument("--content", "--body", help="Body text. Defaults to stdin.")
+    record.add_argument("--kind", default="fact", help="fact, preference, convention or attempt")
+    attempt = subparsers.add_parser("record-attempt", help="Document a reusable observation.")
+    attempt.add_argument("--tried", dest="title", required=True)
+    attempt.add_argument("--outcome", dest="content", required=True)
+    attempt.set_defaults(kind="attempt")
+    for record_parser in (record, attempt):
+        record_parser.add_argument("--agent", default="cli", help="Agent identifier (default: cli).")
+        record_parser.add_argument("--tags", nargs="*", default=[], help="List of tags (or comma-separated).")
+        record_parser.add_argument("--scope", default="shared", help="Scope: 'shared' or 'project:<id>'.")
+        record_parser.add_argument("--evidence", required=record_parser is attempt, help="Verifiable external proof ('file:...', 'commit:...', 'user:...').")
+        record_parser.add_argument("--links", nargs="*", default=[], help="Qualified ids of related memories (validated; adds a **Related:** line).")
+        record_parser.add_argument("--context", required=record_parser is attempt)
+        record_parser.add_argument("--hypothesis")
+        record_parser.add_argument("--limits")
+        record_parser.add_argument("--swap-test", choices=("yes", "no", "unsure"), default="unsure",
+                                   help="Still true and useful to another agent? Default: draft.")
+
+    review = subparsers.add_parser("review-attempt", help="Review an existing neutral attempt.")
+    review.add_argument("node")
+    review.add_argument("maturity", choices=("reproduced", "invalidated"))
+    review.add_argument("--evidence", required=True)
+    review.add_argument("--reason", required=True, help="Comparison or explicit refutation.")
+    review.add_argument("--comparable", action="store_true", help="Confirm comparable conditions.")
 
     # link / unlink / links
     for name, helptext in (("link", "Link two memories (append-only links.jsonl; a reason is required)."),
@@ -151,9 +167,19 @@ def main(argv: List[str] = None) -> int:
             print(f"Unexpected error: {e}", file=sys.stderr)
             return 1
 
-    elif args.subcommand == "record":
-        content = args.content or args.body
-        if not content:
+    elif args.subcommand == "review-attempt":
+        from .attempts import review_attempt
+        try:
+            print(json.dumps(review_attempt(args.node, args.maturity, args.evidence,
+                                            args.reason, args.comparable), ensure_ascii=False))
+            return 0
+        except (ValueError, OSError) as exc:
+            print(f"Error: {exc}", file=sys.stderr)
+            return 1
+
+    elif args.subcommand in ("record", "record-attempt"):
+        content = args.content
+        if not content and args.subcommand == "record":
             if sys.stdin.isatty():
                 print("Enter memory content (Ctrl-D when finished):", file=sys.stderr)
             content = sys.stdin.read()
@@ -173,7 +199,16 @@ def main(argv: List[str] = None) -> int:
                 kind=args.kind,
                 evidence=args.evidence,
                 links=parse_tag_args(args.links),
+                context=args.context, hypothesis=args.hypothesis, limits=args.limits,
+                swap_test=args.swap_test,
             )
+            for warning in res.get("warnings", []):
+                print(warning, file=sys.stderr)
+            if res["status"] == "draft":
+                print(f"Draft only (not indexed): {res['file']}")
+                return 0
+            if res.get("maturity"):
+                print("Maturity: " + res["maturity"])
             print("Recorded memory successfully.")
             print(f"File: {res['file']}")
             print(f"Slug: {res['filename']}")
