@@ -74,7 +74,25 @@ def active_links() -> Dict[Tuple[str, str], dict]:
     return state
 
 
+class _Locked:
+    """Exclusive lock on links.jsonl.lock: one writer at a time, across processes."""
+
+    def __enter__(self):
+        import fcntl
+        p = links_path()
+        p.parent.mkdir(parents=True, exist_ok=True)
+        self.fd = os.open(str(p) + ".lock", os.O_RDWR | os.O_CREAT, 0o644)
+        fcntl.flock(self.fd, fcntl.LOCK_EX)
+        return self
+
+    def __exit__(self, *exc):
+        import fcntl
+        fcntl.flock(self.fd, fcntl.LOCK_UN)
+        os.close(self.fd)
+
+
 def _append(rec: dict) -> None:
+    """Append one record as a single write (callers hold _Locked)."""
     p = links_path()
     p.parent.mkdir(parents=True, exist_ok=True)
     line = json.dumps(rec, ensure_ascii=False) + "\n"
@@ -104,11 +122,12 @@ def link(src: str, dst: str, reason: str, agent: str = "cli") -> dict:
     s, d = canonical(src, ids), canonical(dst, ids)
     if s == d:
         raise ValueError("Cannot link a memory to itself.")
-    if (s, d) in active_links():
-        raise ValueError(f"Already linked: {s} -> {d}.")
     rec = {"op": "link", "src": s, "dst": d, "reason": reason, "agent": agent,
            "ts": datetime.now().astimezone().isoformat(timespec="seconds")}
-    _append(rec)
+    with _Locked():                      # check and append atomically
+        if (s, d) in active_links():
+            raise ValueError(f"Already linked: {s} -> {d}.")
+        _append(rec)
     return rec
 
 
@@ -118,11 +137,12 @@ def unlink(src: str, dst: str, reason: str, agent: str = "cli") -> dict:
     ids = canonical_ids()
     s = ids.get(src.strip(), src.strip())
     d = ids.get(dst.strip(), dst.strip())
-    if (s, d) not in active_links():
-        raise ValueError(f"No such link: {s} -> {d}.")
     rec = {"op": "unlink", "src": s, "dst": d, "reason": reason, "agent": agent,
            "ts": datetime.now().astimezone().isoformat(timespec="seconds")}
-    _append(rec)
+    with _Locked():
+        if (s, d) not in active_links():
+            raise ValueError(f"No such link: {s} -> {d}.")
+        _append(rec)
     return rec
 
 

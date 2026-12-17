@@ -580,12 +580,16 @@ def parse_bridge(out, trace=""):
 
     verdict = field("VERDICT", "REASON|TITLE|IDEA|WHY|RATING").upper()
     title = field("TITLE", "IDEA|WHY|RATING")[:80]
-    if (verdict.startswith("NONE") or re.match(r'\s*NONE\b', out, re.I)
-            or (not title and not verdict.startswith("BRIDGE")) or title.upper() == "NONE"):
+    idea = field("IDEA", "WHY|RATING")[:320]
+    if (verdict.startswith("NONE") or re.match(r'\s*NONE\b', out, re.I) or title.upper() == "NONE"):
         reason = field("REASON", "VERDICT|TITLE|IDEA|WHY|RATING")[:320]
         return {"none": True, "reason": reason, "trace": re.sub(r'\s+', ' ', trace)[:2200]}
-    return {"title": title or "Untitled bridge",
-            "idea": field("IDEA", "WHY|RATING")[:320] or clean(out)[:320],
+    if not (title and idea):
+        # A bridge needs at least a title and an idea; anything else is not a bridge.
+        return {"none": True, "reason": "the model's answer was not in the expected format",
+                "malformed": True, "trace": re.sub(r'\s+', ' ', trace)[:2200]}
+    return {"title": title,
+            "idea": idea,
             "why": field("WHY", "RATING")[:320],
             "rating": (re.search(r'RATING:\s*([1-5])', out) or [None, "?"])[1],
             "trace": re.sub(r'\s+', ' ', trace)[:2200]}
