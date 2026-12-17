@@ -19,19 +19,15 @@ The user can also **shift-click any two stars** to make the model reflect *live*
 
 1. **Regenerate** (always rebuild so it reflects the latest memory):
    ```bash
-   python3 ~/.claude/skills/memory-graph/build_memory_graph.py
+   agent-memory-bridge graph build
    ```
-   It writes `~/memory_graph.html` and prints `nodes · edges · communities`, the top 3 `hubs`, the `orphans` count, and the `spark ✦` line (or why it was skipped). The spark (Codex by default) takes ~10–20 s; the local fallback ~30–50 s.
+   It writes `~/.local/share/agent-memory-bridge/memory_graph.html` and prints `nodes · links · communities`, the top 3 `hubs`, the `orphans` count, and the `spark` line (or why it was skipped).
 
-2. **Serve & open.** The live shift-click reflection (and the shelf→quorum sync) need an http origin, so serve via `memgraph_server.py` and open *that* URL. The `/api/verdicts` probe detects *this* server specifically (a plain `http.server` won't answer it), so a stale plain server gets replaced:
+2. **Serve & open.** Live reflection and the shelf→quorum sync need an http origin:
    ```bash
-   curl -s -o /dev/null -m 2 http://127.0.0.1:8731/api/verdicts || {
-     PID=$(ss -ltnp 2>/dev/null | grep ':8731' | grep -oP 'pid=\K[0-9]+' | head -1); [ -n "$PID" ] && kill "$PID" && sleep 1
-     nohup python3 ~/.claude/skills/memory-graph/memgraph_server.py 8731 >/tmp/memgraph_server.log 2>&1 &
-   }
-   sleep 1; xdg-open http://127.0.0.1:8731/memory_graph.html
+   agent-memory-bridge graph serve --background --open
    ```
-   If there's no display / `xdg-open` fails, tell the user the URL. The graph + build-time spark also work by opening `~/memory_graph.html` directly via `file://`, but the *live* reflection and the shelf→quorum sync only work over the http server.
+   It reuses a server that already answers on the port. If no browser opens, give the user the printed URL.
 
 3. **Report** the builder's one-line stats: node/edge count, top hubs, and the spark (its title + rating, if one was generated). **If `orphans > 0`, flag it** — those memories have no `[[wikilinks]]` and are invisible to the graph's structure. Offer to stitch honest `**Related:**` links and re-run.
 
@@ -45,7 +41,7 @@ The user can also **shift-click any two stars** to make the model reflect *live*
 ## Shelf → quorum pipeline (deepen a local spark with frontier models)
 The local gemma spark is breadth (free, every build); a **frontier quorum** (Gemini · Codex/GPT · DeepSeek, via the `quorum` skill) is the on-demand depth escalation, fed from the watch-later shelf. It is **agent-mediated by design** — the quorum skill forbids voting, requires the synthesizer (Claude) to write the synthesis, and mandates a question-audit before firing — so the browser is only the input hopper + verdict display:
 1. In the viz, a saved spark's **⚖ send to quorum** button POSTs it to `/api/queue` (or `⚖ to quorum` in the ★ saved list).
-2. When the user asks to deepen, drive `memgraph_deepen.py`:
+2. When the user asks to deepen, drive `agent-memory-bridge graph deepen`:
    - `list` — saved + queued sparks (index, sig, title, A ⇄ B, whether a verdict exists).
    - `compose <sig|idx>` — assembles both anchors' **authoritative** context PLUS every note they `[[link]]` to (1-hop), each with a summary + an excerpt that surfaces **revision/supersession signals from anywhere in the body** (so a linked note that *corrects* an anchor shows up in the audit, not just the two anchor notes). Plus the local spark, into a **draft** quorum question with the mandatory reframe clause, written to the temp dir.
    - **AUDIT** the draft per the quorum pre-launch checklist (verify cluster terms against the real notes; keep the reframe clause), then run the quorum command (`MEMORY_GRAPH_QUORUM_CMD`, default `~/.claude/skills/quorum/quorum.sh`) on the draft.

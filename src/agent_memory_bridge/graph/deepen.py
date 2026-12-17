@@ -9,7 +9,7 @@ tool only does the mechanical parts around those judgment steps:
   list                 show saved + queued sparks (index, sig, title, A ⇄ B,
                        and whether a verdict already exists).
   compose <sig|idx>    assemble both clusters' AUTHORITATIVE context (real note
-                       text via memgraph_core) + the local model's proposed
+                       text via graph.core) + the local model's proposed
                        bridge into a DRAFT quorum question carrying the mandatory
                        reframe clause, write it to /tmp, and print it. You then
                        AUDIT it per the quorum pre-launch checklist and run
@@ -26,9 +26,7 @@ import json
 import time
 import re
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-import memgraph_core as core
+from . import core
 
 STATE = core.STATE_DIR
 QUORUM_CMD = os.environ.get("MEMORY_GRAPH_QUORUM_CMD", "~/.claude/skills/quorum/quorum.sh")
@@ -148,7 +146,7 @@ def linked_context(g, anchors, cap=10):
 def compose(ref):
     e = find(ref)
     if not e:
-        print("no spark matches %r (try: memgraph_deepen.py list)" % ref, file=sys.stderr)
+        print("no spark matches %r (try: agent-memory-bridge graph deepen list)" % ref, file=sys.stderr)
         sys.exit(1)
     g = core.Graph()
     a, b = e.get("a"), e.get("b")
@@ -190,7 +188,7 @@ def compose(ref):
     print("(verify the cluster terms against the real notes; keep the reframe clause), then:")
     print("  " + QUORUM_CMD, path)
     print("read the 3 outputs, write the 4-layer synthesis to a .md, then:")
-    print("  memgraph_deepen.py verdict %r <synthesis.md>" % (e.get("sig"),))
+    print("  agent-memory-bridge graph deepen verdict %r <synthesis.md>" % (e.get("sig"),))
 
 
 def verdict(sig, mdfile, models=None):
@@ -229,26 +227,23 @@ def listing():
         print("      sig: %s" % e.get("sig"))
 
 
-USAGE = "usage: memgraph_deepen.py {list | compose <sig|idx> | verdict <sig> <md-file> [models]}"
+USAGE = "usage: agent-memory-bridge graph deepen {list | compose <sig|idx> | verdict <sig> <md-file> [models]}"
 
 
-def main():
-    if len(sys.argv) < 2:
+def main(argv=None):
+    argv = ["deepen"] + list(sys.argv[1:] if argv is None else argv)
+    if len(argv) < 2:
         print(USAGE); sys.exit(1)
-    cmd = sys.argv[1]
+    cmd = argv[1]
     if cmd == "list":
         listing()
     elif cmd == "compose":
-        if len(sys.argv) < 3:
+        if len(argv) < 3:
             print(USAGE); sys.exit(1)
-        compose(sys.argv[2])
+        compose(argv[2])
     elif cmd == "verdict":
-        if len(sys.argv) < 4:
+        if len(argv) < 4:
             print(USAGE); sys.exit(1)
-        verdict(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
+        verdict(argv[2], argv[3], argv[4] if len(argv) > 4 else None)
     else:
         print(USAGE); sys.exit(1)
-
-
-if __name__ == "__main__":
-    main()

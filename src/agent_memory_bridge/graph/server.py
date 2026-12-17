@@ -30,12 +30,9 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import memgraph_core as core  # noqa: E402
+from . import core
 
-ROOT = os.path.expanduser("~")
 STATE = core.STATE_DIR
-os.makedirs(STATE, exist_ok=True)
 
 
 def _path(name):
@@ -59,7 +56,7 @@ def _save(name, data):
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k):
-        super().__init__(*a, directory=ROOT, **k)
+        super().__init__(*a, directory=core.OUT_DIR, **k)
 
     def _json(self, code, obj):
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
@@ -99,7 +96,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if p in ("/", "/memory_graph.html"):
             if p == "/":
                 self.path = "/memory_graph.html"
-            return super().do_GET()       # the one page, from ~
+            return super().do_GET()       # the one page, from OUT_DIR
         return self._json(404, {"error": "not found"})
 
     def do_POST(self):
@@ -135,7 +132,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if not all(isinstance(x, str) and x for x in (a, b, model)):
                 return self._json(400, {"error": "a, b and model are required"})
             build = _load("last_build.json", {})       # same notes and ids as the page
-            nodes = core.Graph(build.get("memdir") or core.find_memory_dir(),
+            nodes = core.Graph(build.get("memdir") or core.home_memory_dir(),
                                source=build.get("source")).nodes
             return self._json(200, core.reflect_pair(nodes, a, b, model, bool(data.get("deepen"))))
 
@@ -145,8 +142,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         pass                              # quiet (no per-request stderr spam)
 
 
-def main():
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8731
+def main(port=8731):
+    os.makedirs(STATE, exist_ok=True)
     httpd = http.server.ThreadingHTTPServer(("127.0.0.1", port), Handler)
     sys.stderr.write("[memgraph-server] http://127.0.0.1:%d  (state: %s)\n" % (port, STATE))
     sys.stderr.flush()
@@ -154,7 +151,3 @@ def main():
         httpd.serve_forever()
     except KeyboardInterrupt:
         pass
-
-
-if __name__ == "__main__":
-    main()

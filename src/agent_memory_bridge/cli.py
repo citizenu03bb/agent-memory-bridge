@@ -60,6 +60,10 @@ def build_parser() -> argparse.ArgumentParser:
     migrate_parser = subparsers.add_parser("migrate", help="Audit and normalize frontmatters in neutral store.")
     migrate_parser.add_argument("--apply", action="store_true", help="Apply fixes to frontmatters and rebuild index.")
 
+    # graph
+    from .graph.cli import add_parser as add_graph_parser
+    add_graph_parser(subparsers)
+
     return parser
 
 
@@ -140,6 +144,10 @@ def main(argv: List[str] = None) -> int:
         except Exception as e:
             print(f"Error recording memory: {e}", file=sys.stderr)
             return 1
+
+    elif args.subcommand == "graph":
+        from .graph.cli import run as run_graph
+        return run_graph(args)
 
     elif args.subcommand == "migrate":
         notes_dir = get_neutral_notes_dir(create=False)

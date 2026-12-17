@@ -17,86 +17,67 @@ a convenience wrapper for standalone callers (MCP, hook).
 Pure Python, no third-party deps (Brandes betweenness, label-propagation
 communities, TF-IDF). Optional: Ollama for suggest_bridge (the spark).
 """
-import os, re, json, glob, math, random, collections, urllib.request
+import os, re, json, math, random, collections, urllib.request
 
 
-# ──────────────────────────── memory dir + parse ────────────────────────────
-def find_memory_dir():
-    """Locate THIS project's auto-memory dir without hardcoding the cwd-encoding.
-
-    Claude Code names each project dir under <config>/projects/ by the project
-    root's absolute path with '/' -> '-' (e.g. /home/me -> -home-me). Sessions
-    run with cwd = the project root, so we encode that (and $HOME, since these
-    sessions start from ~/). If the guess misses, discover it by glob.
-    """
-    config = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude")
-    projects = os.path.join(config, "projects")
-    for root in (os.getcwd(), os.path.expanduser("~")):
-        cand = os.path.join(projects, os.path.abspath(root).replace("/", "-"), "memory")
-        if os.path.isdir(cand):
-            return cand
-    found = [d for d in glob.glob(os.path.join(projects, "*", "memory")) if os.path.isdir(d)]
-    if found:                       # ambiguous: prefer the most-populated memory dir
-        return max(found, key=lambda d: len(glob.glob(os.path.join(d, "*.md"))))
-    raise SystemExit("No Claude Code project memory directory found under " + projects)
-
-
+# ──────────────────────────── paths + catalog ───────────────────────────────
 def norm(s):
     return re.sub(r'[_\s]+', '-', s.strip().lower())
 
 
-# ──────────────────────────── loading notes (one or all stores) ─────────────
-# source "claude": the Claude Code memory dir only (bare ids = file stems).
-# source "all" (default): the consolidated store as agent-memory-bridge sees it
-# (all Claude Code project memories, Codex session summaries, the neutral shared
-# notes). Notes of the home Claude memory keep bare ids, so saved sparks, quorum
-# verdicts, the hook and the MCP tools still match; the rest get qualified ids
-# ("claude:<project>/<slug>", "codex:rollout/<slug>", "neutral:<slug>").
-_REPO = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+def home_memory_dir():
+    """The home Claude Code memory dir, as the bridge resolves it."""
+    from agent_memory_bridge.config import get_claude_memory_dir
+    return str(get_claude_memory_dir())
 
 
-def _bridge_python():
-    """A Python that can import agent_memory_bridge: env override, then this
-    checkout's .venv, then the `uv tool` / pipx install, then the current one."""
-    env = os.environ.get("MEMORY_GRAPH_BRIDGE_PYTHON")
-    if env:
-        return os.path.expanduser(env)
-    for cand in (os.path.join(_REPO, ".venv", "bin", "python"),
-                 os.path.expanduser("~/.local/share/uv/tools/agent-memory-bridge/bin/python"),
-                 os.path.expanduser("~/.local/pipx/venvs/agent-memory-bridge/bin/python")):
-        if os.access(cand, os.X_OK):
-            return cand
-    import sys
-    return sys.executable
+def _xdg(var, default):
+    return os.path.expanduser(os.environ.get(var) or default)
 
 
-BRIDGE_PYTHON = _bridge_python()
-
-# Runtime state (saved sparks, quorum queue + verdicts, last build) lives outside
-# the checkout, next to the bridge's other state.
+# Runtime state (saved sparks, quorum queue + verdicts, last build).
 STATE_DIR = os.path.expanduser(os.environ.get("MEMORY_GRAPH_STATE_DIR") or os.path.join(
-    os.environ.get("XDG_STATE_HOME") or "~/.local/state", "agent-memory-bridge", "memory-graph"))
+    _xdg("XDG_STATE_HOME", "~/.local/state"), "agent-memory-bridge", "memory-graph"))
+# The rendered page (it inlines every note's text: local viewing only).
+OUT_DIR = os.path.join(_xdg("XDG_DATA_HOME", "~/.local/share"), "agent-memory-bridge")
+OUT_HTML = os.path.join(OUT_DIR, "memory_graph.html")
 # Codex aggregates: the session summaries carry the same content as separate notes.
 FEDERATED_SKIP = {"codex:MEMORY", "codex:memory_summary", "codex:raw_memories"}
 
 
+def graph_title():
+    return os.environ.get("MEMORY_GRAPH_TITLE", "Agent memory")
+
+
+def spark_models():
+    """Models to try, in order, for the build-time spark ([] = off)."""
+    if os.environ.get("MEMORY_GRAPH_NO_SPARK"):
+        return []
+    if os.environ.get("MEMORY_GRAPH_MODEL"):
+        return [os.environ["MEMORY_GRAPH_MODEL"]]
+    return ["cloud:codex", "gemma4:latest"]
+
+
+def reflect_models():
+    """Model ids offered first in the page's live-reflection menu."""
+    return []
+
+
+def linkable(node):
+    """Whether a note's store uses [[links]] (orphans are only counted there)."""
+    return node.get("store") == "claude"
+
+
 def federated_catalog():
-    """[(qualified_id, path)] from agent-memory-bridge's build_catalog(), one id per file."""
-    import subprocess
-    code = ("import json; from agent_memory_bridge import core; "
-            "print(json.dumps([[k, str(v)] for k, v in core.build_catalog().items()]))")
-    env = dict(os.environ)   # a checkout without an install: import from src/
-    env["PYTHONPATH"] = os.pathsep.join(filter(None, [os.path.join(_REPO, "src"), env.get("PYTHONPATH")]))
-    p = subprocess.run([BRIDGE_PYTHON, "-c", code], capture_output=True, text=True, timeout=60, env=env)
-    if p.returncode != 0:
-        raise RuntimeError("agent-memory-bridge catalog failed: " + p.stderr.strip()[-200:])
+    """[(qualified_id, path)] from the bridge's build_catalog(), one id per file."""
+    from agent_memory_bridge.core import build_catalog
     seen, out = set(), []
-    for qid, path in json.loads(p.stdout):
+    for qid, path in build_catalog().items():
         real = os.path.realpath(path)
         if real in seen:            # the bridge also lists short aliases of project dirs
             continue
         seen.add(real)
-        out.append((qid, path))
+        out.append((qid, str(path)))
     return out
 
 
@@ -112,16 +93,18 @@ def _claude_note(key, txt, scope, label=None):
                 label=label or key.replace("_", " "), text=txt)
 
 
-def load_notes(memdir=None, source=None):
+def load_notes(memdir=None, source=None, paths=None):
     """{id: node} and {id: [raw wikilink targets]} for the chosen source."""
     source = source or os.environ.get("MEMORY_GRAPH_SOURCE", "all")
-    memdir = memdir or find_memory_dir()
+    memdir = memdir or home_memory_dir()
     nodes, raw = {}, {}
     for fn in sorted(os.listdir(memdir)):
         if fn.endswith(".md") and fn != "MEMORY.md":
             key = fn[:-3]
             txt = open(os.path.join(memdir, fn), encoding="utf-8").read()
             nodes[key] = _claude_note(key, txt, "home")
+            if paths is not None:
+                paths[key] = os.path.join(memdir, fn)
     if source == "all":
         home = os.path.realpath(memdir)
         for qid, path in federated_catalog():
@@ -133,6 +116,8 @@ def load_notes(memdir=None, source=None):
                 txt = open(path, encoding="utf-8").read()
             except OSError:
                 continue
+            if paths is not None:
+                paths[qid] = path
             store, _, rest = qid.partition(":")
             if store == "claude":
                 proj, _, slug = rest.partition("/")
@@ -153,11 +138,19 @@ def load_notes(memdir=None, source=None):
                 nodes[qid] = dict(id=qid, type="shared", store="shared", scope="neutral", name=title,
                                   desc=body[:220], label=nice[:60], text=txt)
     for key, d in nodes.items():
-        raw[key] = re.findall(r'\[\[([a-z0-9_-]+)\]\]', d["text"]) if d["store"] == "claude" else []
+        raw[key] = wikilinks(d["text"]) if d["store"] == "claude" else []
     return nodes, raw
 
 
-def link_edges(nodes, raw):
+_CODE_RE = re.compile(r"```[\s\S]*?```|`[^`\n]*`")
+
+
+def wikilinks(text):
+    """[[link]] targets written in a note, ignoring code spans and fenced blocks."""
+    return re.findall(r'\[\[([a-z0-9_-]+)\]\]', _CODE_RE.sub(" ", text))
+
+
+def link_edges(nodes, raw, dead=None):
     """(undirected, directed) edge sets from [[wikilinks]]. A link resolves in its
     note's own scope (a Claude project) first, then in the home memory."""
     by_scope = {}
@@ -193,6 +186,8 @@ def link_edges(nodes, raw):
             if dst and dst != src:
                 und.add(tuple(sorted((src, dst))))
                 dirs.add((src, dst))
+            elif dst is None and dead is not None:
+                dead.setdefault(src, []).append(t)
     return und, dirs
 
 
@@ -216,10 +211,12 @@ class Graph:
     """Parsed memory graph + lazily-computed analysis."""
 
     def __init__(self, memdir=None, source=None):
-        self.memdir = memdir or find_memory_dir()
+        self.memdir = memdir or home_memory_dir()
         self.source = source or os.environ.get("MEMORY_GRAPH_SOURCE", "all")
         self.nodes = {}            # key -> {id,type,store,scope,name,desc,label,text}
         self.raw_links = {}        # key -> [link targets, as written]
+        self.paths = {}            # key -> file path
+        self.dead_links = {}       # key -> [link targets that resolve to no note]
         self.edges = set()         # undirected, sorted tuples (springs, degree, communities)
         self.directed = set()      # (src, dst) — src references dst
         self.adj = {}              # key -> set(undirected neighbours)
@@ -231,8 +228,8 @@ class Graph:
         self._parse()
 
     def _parse(self):
-        self.nodes, self.raw_links = load_notes(self.memdir, self.source)
-        self.edges, self.directed = link_edges(self.nodes, self.raw_links)
+        self.nodes, self.raw_links = load_notes(self.memdir, self.source, self.paths)
+        self.edges, self.directed = link_edges(self.nodes, self.raw_links, self.dead_links)
 
         self.adj = {k: set() for k in self.nodes}
         self.deg = {k: 0 for k in self.nodes}
@@ -780,8 +777,3 @@ def analyze(memdir=None, top_gaps=5):
                  for gp in g.gaps(top=top_gaps)],
         "near_duplicates": [d for d in g.near_duplicates(thr=0.55) if not d["linked"]][:5],
     }
-
-
-if __name__ == "__main__":
-    import sys
-    print(json.dumps(analyze(), indent=2, ensure_ascii=False))
