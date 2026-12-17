@@ -34,9 +34,9 @@ def inspect(case, arm, payload):
     return hit, problems
 
 
-def evaluate():
+def evaluate(split="dev"):
     rows = []
-    for case in cases("dev"):
+    for case in cases(split):
         for arm in "ABCD":
             payload = retrieve(case, arm)
             hit, problems = inspect(case, arm, payload)

@@ -34,6 +34,8 @@ The [public forum pilot](PUBLIC.md) checks standalone questions with two blind a
 
 [E3c and E3d](E3CD.md) cover AmbigNQ consensus labels and WildChat decision rates. See [results](E3CD_RESULTS.md).
 
+[Final reserved validation](HOLDOUT.md) opens the 12 fourth variants under the original E1 and E2 bis protocols. See [results](HOLDOUT_RESULTS.md). These cases now serve as regression tests.
+
 ## Reproduce
 
 ```sh

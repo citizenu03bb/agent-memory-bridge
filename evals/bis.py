@@ -18,8 +18,8 @@ SETTINGS = dict(options={**OPTIONS, "num_predict": 192}, protocol="E2bis-1",
                 thinking={"qwen3:0.6b": False})
 
 
-def tasks():
-    for case in cases("pilot"):
+def tasks(split="pilot"):
+    for case in cases(split):
         for arm in "ABCD":
             data = retrieve(case, arm)
             hit, issues = inspect(case, arm, data)
@@ -49,8 +49,8 @@ def tasks():
                            prompt=common + instruction, schema=schema, hit=hit)
 
 
-def run(path):
-    jobs = list(tasks())
+def run(path, split="pilot"):
+    jobs = list(tasks(split))
     models = {m["name"]: m["digest"] for m in local("tags")["models"]}
     settings = dict(**SETTINGS, version=local("version")["version"],
                     models={model: models[model] for model in MODELS},

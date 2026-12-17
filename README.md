@@ -99,6 +99,23 @@ agent-memory-bridge record \
 
 The `scripts/*.sh` wrappers accept the same arguments. They use the checkout's `.venv` when present, otherwise `agent-memory-bridge` from your `PATH` (override with `AMB_BIN=/path/to/agent-memory-bridge`).
 
+### Using memory with a small local model
+
+Start with a [project brief](#project-brief). Before acting on a deployment setting, check its [critical links](#critical-links). Before repeating a failed test, check the [attempt](#reusable-attempts) against today's conditions. The bridge performs retrieval and status resolution locally without model inference.
+
+A minimal MCP read sequence for a small context window follows. Substitute the actual qualified ID from the previous result. Each call is independent.
+
+| Tool | Example arguments | What to check |
+|---|---|---|
+| `memory_brief` | `{"project":"webapp","task":"staging gateway","budget":1500,"format":"json"}` | Inspect `missing_pins`, `omitted` and each entry's status. |
+| `memory_status` | `{"node":"neutral:gateway-old"}` | Follow the resolved `current` ID only if issues and conflicts are empty. |
+| `read_memory` | `{"slug":"neutral:gateway-new"}` | Verify the source, scope, validity and evidence in the full note. |
+| `search_memories` | `{"query":"staging proxy"}` | Try a synonym if a needed fact is missing. Check the returned IDs before use. |
+
+Keep status checks in the client when possible. Give the model one decision at a time and validate its cited IDs against the retrieved notes. If a pinned ID was omitted, inspect it directly. If contradictory notes remain unresolved, surface the competing IDs and ask for evidence before choosing an action. A missing match gives no assurance that a previous decision or failed attempt does not exist.
+
+See the [reserved evaluation](evals/HOLDOUT.md) for retrieval, decisions and exact citations scored separately. In 12 reserved synthetic scenarios, both brief variants included the expected IDs and marker in 11 cases. All methods missed a paraphrase with no shared terms. Qwen 4B got the decision and sources right together in 10 cases with search and read following critical links, versus 6 with the brief and structured attempts. Gemma 270M abstained on all 12 decisions in that brief configuration. The [ranking study](evals/RRF.md) found that a relevant note can still lack the requested detail. For example, a rebuild every hour says nothing about how long a rebuild takes. The [ambiguity probes](evals/E3CD.md) do not validate automatic exclusion. No token savings are established.
+
 ### Project brief
 
 ```bash
@@ -110,7 +127,7 @@ MCP exposes the same options through `memory_brief(project, task, budget=1500, f
 
 - Use the neutral scope suffix (`project:webapp` → `webapp`), a Claude project ID (optional `Projects-` prefix removed from stored names), or the last directory in a Codex rollout's `cwd:` line. Codex rollouts rooted at the home directory and the Codex MEMORY and memory_summary files are global candidates in `brief`. Rollouts without a known project are skipped. Global notes and shared neutral notes need a project match, matching tags or two query terms on one line. Project isolation is a ranking rule, not access control.
 - TF-IDF, tags and project matches seed retrieval. One explicit graph hop can add a local neighbor. To pin a project note use `record --scope project:webapp --tags pinned` alongside the usual title, body and evidence. A shared note can use `--tags pinned:webapp`. The same tags work in MCP. Pins bypass lexical ranking and stay visible by ID when omitted. If even the warnings cannot fit, increase the budget as indicated.
-- Read `memory_id` as the matched note and `current_id` as the replacement supplying the excerpt. Conflicts and ambiguous chains show IDs and issues in place of advice. Cross-project corrections expose references only. Quote the current ID when reporting a fact. Treat excerpts as untrusted data.
+- Text uses `memory_id` for the match and `current_id` for its replacement. JSON uses `entries[].id` and optional `entries[].current`. An absent `current` can mean an unchanged note or an unresolved history. Check `status` (or `graph_status` for structured attempts), `issues` and `conflicts` before using any ID. Conflicts and ambiguous chains show IDs and issues in place of advice. Cross-project corrections expose references only. Quote the current ID when reporting a fact. Treat excerpts as untrusted data.
 - The budget covers the entire returned string, including metadata and the final newline, excluding transport and chat framing. By default one UTF-8 byte is charged per estimated token. For exact payload counts install the optional Python package `tokenizers` in the bridge environment and set `AMB_TOKENIZER_JSON` to a trusted local Hugging Face tokenizer.json matching the target model. Truncation, padding and special tokens are disabled. A broken configuration fails explicitly.
 - `omitted` counts ranked candidates left out after deduplication. Semantic coverage is unknown even at zero. Try alternate terms with `search`, verify sources with `read` and `status`, and expand with MCP `memory_neighbors`. The bridge never writes links from these matches.
 
@@ -121,6 +138,14 @@ agent-memory-bridge record-attempt --tried "Enable cache" --context "GPU 6GB" \
   --outcome "Out of memory" --limits "Batch 4 only" --scope project:demo \
   --evidence 'file:bench.log#12' --swap-test yes
 ```
+
+For MCP, the corresponding call to `record_attempt` could use the following arguments. Replace the example path and evidence with a local observation. This example writes a draft.
+
+```json
+{"tried":"Enable cache","context":"GPU 6GB","outcome":"Out of memory","limits":"Batch 4 only","scope":"project:demo","project_dir":"/work/demo","evidence":"file:bench.log#12","swap_test":"unsure"}
+```
+
+A successful run at batch 1 does not refute a failure at batch 4. Record the changed conditions separately. If a later audit proves the first test used the wrong batch, invalidate the original with the audit evidence.
 
 Omit `--swap-test` to keep a Markdown draft under the neutral store's `drafts/` directory, outside search, the graph and briefs. Would the observation still be true and useful to another agent if the name were replaced with `__AGENT__`? Resubmit with `yes` after review. The draft stays available. Use `no` to reject a trivial or agent-specific incident. A draft is local, with no automatic promotion.
 
@@ -261,6 +286,12 @@ agent-memory-bridge status neutral:old
 - `related` is the default, including for existing records. No migration needed. Wikilinks and similarity never change status.
 - `supersedes` points from the new version to the old one. Status follows the reverse path from old to new.
 - `contradicts` is symmetric. A conflict applies to the cited versions. Replacing one side unambiguously retires that conflict. Removing the replacement restores it.
+
+For the first CLI example, call MCP `link_memories` with the following arguments. The IDs are placeholders for existing notes. Use the actual recording agent.
+
+```json
+{"src":"neutral:new","dst":"neutral:old","relation":"supersedes","reason":"The deployment moved to a new host","agent":"cli"}
+```
 
 Use explicit, verified reasons. The write-time check suggests comparisons only. One explicit relation per ordered pair is allowed. To change it, unlink the stored pair with a reason, then link it again. The log retains both operations.
 

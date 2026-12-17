@@ -13,8 +13,8 @@ ARCHIVE = ROOT / "bis-20261217.json"
 FIELDS = ("model", "case", "arm", "part", "response", "seconds", "input_tokens", "output_tokens", "stop")
 
 
-def compact(path):
-    jobs = list(tasks())
+def compact(path, split="pilot"):
+    jobs = list(tasks(split))
     index = {(j["case"], j["arm"], j["part"]): j for j in jobs}
     rows = []
     settings = None
@@ -52,12 +52,12 @@ def decode(job, raw):
     return None
 
 
-def paired(archive):
+def paired(archive, split="pilot"):
     jobs = archive["jobs"]
     if signature(jobs, archive["settings"]) != archive["fingerprint"]:
         raise ValueError("Pilot input mismatch")
     lookup = {(j["case"], j["arm"], j["part"]): j for j in jobs}
-    design = {(c["id"], arm, p) for c in cases("pilot") for arm in "ABCD" for p in PARTS}
+    design = {(c["id"], arm, p) for c in cases(split) for arm in "ABCD" for p in PARTS}
     if set(lookup) != design or len(lookup) != len(jobs):
         raise ValueError("Unexpected job design")
     expected = {(m, *k) for m in MODELS for k in lookup}
@@ -72,7 +72,7 @@ def paired(archive):
         raise ValueError(f"{len(expected)} missing results")
     pairs = []
     for model in MODELS:
-        for case in cases("pilot"):
+        for case in cases(split):
             for arm in "ABCD":
                 key = model, case["id"], arm
                 calls = [results[key + (p,)] for p in PARTS]
