@@ -141,7 +141,9 @@ Antigravity's `brain/` artifacts and conversation databases are deliberately not
 
 ## Skill Installation & Symlinks
 
-The repo ships a `consult-memory` skill in two flavours: read-write (`skill/`) for agents without native memory, and read-only (`skill-readonly/`) for Claude Code and Codex, which record through their own mechanism. To link it into every installed agent:
+The repo ships a `consult-memory` skill in two flavours: read-write (`skill/`) for agents without native memory, and read-only (`skill-readonly/`) for Claude Code and Codex, which record through their own mechanism. It also ships `memory-graph/`, a Claude Code skill (`/memory-graph`) that renders the federated store as an interactive, offline HTML constellation: notes as stars, `[[wikilinks]]` as edges, with bridge nodes, structural gaps and an optional LLM-proposed bridge between distant clusters. It needs only the standard library; see [`memory-graph/SKILL.md`](memory-graph/SKILL.md).
+
+To link the skills into every installed agent:
 
 ```bash
 # Preview changes

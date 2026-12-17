@@ -6,6 +6,7 @@ set -e
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SKILL_RW="$REPO_DIR/skill"
 SKILL_RO="$REPO_DIR/skill-readonly"
+SKILL_GRAPH="$REPO_DIR/memory-graph"
 
 TARGETS_RW=(
   "$HOME/.gemini/config/skills/consult-memory"
@@ -17,6 +18,11 @@ TARGETS_RO=(
   "$HOME/.claude/skills/consult-memory"
   "$HOME/.codex/skills/consult-memory"
   "$HOME/.agents/skills/consult-memory"
+)
+
+# The memory-graph skill (interactive constellation of the federated store).
+TARGETS_GRAPH=(
+  "$HOME/.claude/skills/memory-graph"
 )
 
 APPLY=false
@@ -41,6 +47,7 @@ done
 echo "Agent Memory Bridge - Symlink Installer"
 echo "Read-Write skill: $SKILL_RW"
 echo "Read-Only skill:  $SKILL_RO"
+echo "Memory graph:     $SKILL_GRAPH"
 echo "Mode: $( [ "$APPLY" = true ] && echo "APPLY" || echo "DRY-RUN (use --apply to execute)" )"
 echo ""
 
@@ -94,6 +101,11 @@ done
 echo "=== 2. Read-Only Targets (Claude Code, Codex, Shared Agents) ==="
 for target in "${TARGETS_RO[@]}"; do
   _install_target "$target" "$SKILL_RO" "Read-Only"
+done
+
+echo "=== 3. Memory graph (Claude Code) ==="
+for target in "${TARGETS_GRAPH[@]}"; do
+  _install_target "$target" "$SKILL_GRAPH" "Memory graph"
 done
 
 if [ "$APPLY" = true ]; then
