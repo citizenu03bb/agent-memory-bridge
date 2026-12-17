@@ -1,0 +1,13 @@
+id	lang	note	query	missing_detail	unrelated
+01	en	The image worker accepts PNG uploads up to 12 MB.	What is the maximum PNG upload size?	What is the maximum width of an uploaded PNG?	How often is payroll processed?
+02	en	The image worker converts TIFF scans to grayscale before indexing.	What happens to the colors in TIFF scans?	Where does the image worker store the original TIFF scans?	Who is the conference speaker?
+03	en	The document index is rebuilt every 30 minutes from the primary database.	How often does the document index refresh?	How long does a full document index rebuild take?	How can I pair a bluetooth headset?
+04	en	The nightly database export is encrypted using AES-256.	Which encryption algorithm protects the nightly database export?	Who can decrypt the nightly database export?	What are the emissions of the new car?
+05	en	Exported invoices are retained for 90 days before deletion.	How many days do we keep exported invoices?	What format do we use for exported invoices?	How do I file a travel expense?
+06	en	The invoice viewer requires a hardware key for administrator access.	What must an admin possess to open the invoice viewer?	Which browser is required for the invoice viewer?	What are the local hiking routes?
+07	fr	Le routeur de secours démarre après trois échecs de connexion.	Combien de tentatives ratées déclenchent le routeur de secours ?	Quelle est la marque du routeur de secours ?	Comment régler la luminosité de mon écran ?
+08	fr	Le routeur principal utilise le port 8443 pour son interface web.	Sur quel port se trouve la console web du routeur principal ?	Quelle adresse IP utilise le routeur principal ?	Quelle est la date du prochain concert ?
+09	fr	Les relevés du compteur sont transmis par radio toutes les six heures.	À quelle fréquence les relevés du compteur sont-ils transmis ?	Quelle fréquence radio utilise le compteur en MHz ?	Quel est le taux du livret bancaire ?
+10	fr	Les relevés mensuels sont signés par la responsable du laboratoire.	Qui valide les relevés mensuels du laboratoire ?	À quelle date les relevés mensuels sont-ils signés ?	Où trouver un restaurant végétarien ?
+11	fr	Le ventilateur du laboratoire s’active au-dessus de 28 degrés.	À partir de quelle température démarre le ventilateur du laboratoire ?	Quelle puissance consomme le ventilateur du laboratoire ?	Combien coûte un vélo de course ?
+12	fr	Le capteur de température du sous-sol est alimenté par deux piles AA.	Comment est alimentée la sonde thermique de la cave ?	Quelle précision offre le capteur de température du sous-sol ?	Comment renouveler son abonnement au train ?
