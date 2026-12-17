@@ -110,3 +110,34 @@ def test_migrate_rewrites_short_ids_idempotently(capsys):
     capsys.readouterr()
     migrate.run(apply=True)
     assert "Nothing to migrate" in capsys.readouterr().out
+
+
+def test_record_memory_reports_graph_check():
+    from agent_memory_bridge.core import record_memory
+    res = record_memory(title="Lonely fact", content="Webapp staging GPU note.", agent="pi",
+                        evidence="user:asked in test")
+    assert res["graph"]["orphan"] is True
+    assert res["graph"]["id"].startswith("neutral:")
+
+
+def test_slow_graph_check_never_blocks_the_write(monkeypatch):
+    import time
+    from agent_memory_bridge import core as bcore
+    monkeypatch.setattr(check, "check", lambda target, graph=None: time.sleep(5))
+    monkeypatch.setattr(bcore, "GRAPH_CHECK_TIMEOUT", 0.2)
+    t0 = time.monotonic()
+    res = bcore.record_memory(title="Fast write", content="x", agent="pi", evidence="user:asked in test")
+    assert time.monotonic() - t0 < 2
+    assert "longer than" in res["graph"]["skipped"]
+    assert Path(res["file"]).exists()
+
+
+def test_failing_graph_check_is_reported_not_raised(monkeypatch):
+    from agent_memory_bridge.core import record_memory
+
+    def bad(target, graph=None):
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(check, "check", bad)
+    res = record_memory(title="Still written", content="x", agent="pi", evidence="user:asked in test")
+    assert "boom" in res["graph"]["skipped"]

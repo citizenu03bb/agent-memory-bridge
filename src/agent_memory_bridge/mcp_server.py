@@ -13,6 +13,8 @@ from .core import (
     search_memories as core_search,
 )
 
+from .graph.check import report_text
+
 app = MCPServer("agent-memory-bridge")
 
 
@@ -66,6 +68,7 @@ def record_memory(
     scope: str = "shared",
     kind: str = "fact",
     evidence: Optional[str] = None,
+    links: Optional[List[str]] = None,
 ) -> str:
     """Record a memory note with structured frontmatter."""
     try:
@@ -77,6 +80,7 @@ def record_memory(
             scope=scope,
             kind=kind,
             evidence=evidence,
+            links=links,
         )
         return (
             f"Successfully recorded memory note.\n"
@@ -87,6 +91,7 @@ def record_memory(
             f"Evidence: {res['evidence']}\n"
             f"Agent: {res['agent']}\n"
             f"Date: {res['date']}"
+            + (("\n\n" + graph_note) if (graph_note := report_text(res.get("graph"))) else "")
         )
     except (ValueError, FileExistsError) as e:
         raise ToolError(str(e))

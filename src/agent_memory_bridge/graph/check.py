@@ -101,6 +101,15 @@ def as_text(rep):
     return '[memory-graph] After writing "%s":\n- %s' % (rep["name"], "\n- ".join(lines))
 
 
+def report_text(rep):
+    """One block for a record_memory result: the actionable report, or why it was skipped."""
+    if not rep:
+        return ""
+    if rep.get("skipped"):
+        return "[memory-graph] " + rep["skipped"]
+    return as_text(rep)
+
+
 def claude_hook(stdin_text):
     """Claude Code PostToolUse adapter: event JSON in, hookSpecificOutput out ("" = silent)."""
     try:
@@ -117,6 +126,29 @@ def claude_hook(stdin_text):
     if not text:
         return ""
     return json.dumps({"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": text}})
+
+
+def check_with_timeout(target, timeout=2.0):
+    """check() in a daemon thread: never raises, never waits past `timeout`.
+
+    Returns the report, {} when the target is not a note, or {"skipped": why}."""
+    import threading
+    box = {}
+
+    def work():
+        try:
+            box["rep"] = check(target)
+        except Exception as e:          # the write already happened; only report
+            box["err"] = str(e)[:160]
+
+    t = threading.Thread(target=work, daemon=True)
+    t.start()
+    t.join(timeout)
+    if t.is_alive():
+        return {"skipped": f"graph check took longer than {timeout:g}s"}
+    if "err" in box:
+        return {"skipped": "graph check failed: " + box["err"]}
+    return box.get("rep", {})
 
 
 _ID_RE = re.compile(r"^[a-z]+:")

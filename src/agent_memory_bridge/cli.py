@@ -150,6 +150,10 @@ def main(argv: List[str] = None) -> int:
             print(f"Scope: {res['scope']}")
             print(f"Kind: {res['kind']}")
             print(f"Evidence: {res['evidence']}")
+            from .graph.check import report_text
+            note = report_text(res.get("graph"))
+            if note:
+                print(note)
             return 0
         except ValueError as e:
             print(f"Error: {e}", file=sys.stderr)

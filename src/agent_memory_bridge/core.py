@@ -601,6 +601,9 @@ def is_native_memory_agent(agent_name: Optional[str]) -> bool:
     return bool(NATIVE_AGENT_REGEX.search(clean))
 
 
+GRAPH_CHECK_TIMEOUT = float(os.environ.get("AMB_GRAPH_CHECK_TIMEOUT", "2"))
+
+
 def record_memory(
     title: str,
     content: str,
@@ -718,8 +721,16 @@ def record_memory(
             note_path.unlink()
         raise
 
+    # Write-time graph check: after the write, never blocking it (~2 s at most).
+    try:
+        from .graph.check import check_with_timeout
+        graph_report = check_with_timeout(str(note_path), timeout=GRAPH_CHECK_TIMEOUT)
+    except Exception as e:
+        graph_report = {"skipped": f"graph check unavailable: {e}"}
+
     return {
         "status": "success",
+        "graph": graph_report,
         "file": str(note_path),
         "filename": filename,
         "title": clean_title,
