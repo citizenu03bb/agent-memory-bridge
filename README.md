@@ -24,7 +24,7 @@ Most memory servers (Mem0/OpenMemory, basic-memory, the reference MCP `memory` s
    - Automatically maintained `INDEX.md` catalog.
 3. **Dual interface**:
    - **CLI / Shell**: `agent-memory-bridge` command plus thin POSIX wrappers (`list_memories.sh`, `grep_memories.sh`, `read_memory.sh`, `record_memory.sh`).
-   - **MCP Server**: Stdio Model Context Protocol server exposing `list_memories`, `search_memories`, `read_memory`, and `record_memory` to Antigravity, Cursor, and other MCP clients.
+   - **MCP Server**: Stdio Model Context Protocol server exposing `list_memories`, `search_memories`, `read_memory` and `record_memory`, plus the memory-graph tools (`memory_overview`, `memory_health`, `memory_betweenness`, `memory_gaps`, `memory_neighbors`, `memory_graph_search`, `suggest_bridge`) and `link_memories` / `unlink_memories`, to Claude Code, Antigravity, Cursor and other MCP clients.
 4. **Memory graph**: links between memories for every agent, a structural analysis of the federated store (bridges, gaps, orphans) and an interactive local page. See [Memory graph](#memory-graph).
 
 ## Architecture
@@ -42,7 +42,17 @@ Most memory servers (Mem0/OpenMemory, basic-memory, the reference MCP `memory` s
      */memory/)           memories/)        agent-memory/)
    - MEMORY.md           - memory_summary    - INDEX.md
    - *.md notes          - rollouts/*.md     - notes/*.md
+     (read-only)           (read-only)       - links.jsonl
+          │                   │                   │
+          └───────────────────┼───────────────────┘
+                              ▼
+                        Memory graph
+          ~/.local/share/agent-memory-bridge/memory_graph.html  (page)
+          ~/.local/state/agent-memory-bridge/memory-graph/      (shelf, verdicts)
+          ~/.config/agent-memory-bridge/graph.yaml              (models, optional)
 ```
+
+The bridge writes only to the neutral store (notes, `INDEX.md`, `links.jsonl`) and to its own page, state and config paths; Claude Code and Codex files are never modified.
 
 ## Installation
 
@@ -58,11 +68,12 @@ uv tool install .        # or: pipx install .
 
 This provides two commands: `agent-memory-bridge` (CLI) and `agent-memory-mcp` (MCP stdio server).
 
-For development, use an in-repo virtualenv instead:
+For development, use an in-repo virtualenv for the tests, and install the commands in editable mode so changes to the checkout apply without reinstalling:
 
 ```bash
 uv venv
 uv pip install -e ".[dev]"
+uv tool install -e . --force     # agent-memory-bridge / agent-memory-mcp run the checkout's code
 ```
 
 ## Quick Start (CLI)
@@ -98,6 +109,20 @@ Store locations default to the standard paths and can be overridden with environ
 | `AMB_CODEX_DIR` | `~/.codex/memories` |
 | `AMB_NEUTRAL_DIR` | `$XDG_DATA_HOME/agent-memory` or `~/.local/share/agent-memory` |
 
+The memory graph adds these (all optional):
+
+| Variable | Default | Effect |
+| :------- | :------ | :----- |
+| `AMB_GRAPH_CONFIG` | `$XDG_CONFIG_HOME/agent-memory-bridge/graph.yaml` | Model configuration file. |
+| `AMB_GRAPH_CHECK_TIMEOUT` | `2` | Seconds the write-time check may take in `record_memory`. |
+| `MEMORY_GRAPH_STATE_DIR` | `$XDG_STATE_HOME/agent-memory-bridge/memory-graph` | Saved sparks, quorum queue, verdicts, server log. |
+| `MEMORY_GRAPH_SOURCE` | `all` | `claude` limits the graph to the home Claude Code memory (`claude:global/*`). |
+| `MEMORY_GRAPH_MODEL` | from `graph.yaml` | Spark model for one run (a model name, or `ollama:<tag>`). |
+| `MEMORY_GRAPH_NO_SPARK` | unset | `1` skips the spark. |
+| `MEMORY_GRAPH_TITLE` | `title` in `graph.yaml`, else "Agent memory" | Page title. |
+| `MEMORY_GRAPH_CLOUD_EXCLUDE` | `cloud_exclude` in `graph.yaml` | Regex of note ids never sent to a cloud model. |
+| `MEMORY_GRAPH_QUORUM_CMD` | `quorum_command` in `graph.yaml` | Command printed by `graph deepen compose`. |
+
 ## MCP Server Configuration
 
 Register the server in any MCP client. For Antigravity, add this entry to `~/.gemini/config/mcp_config.json`:
@@ -110,6 +135,12 @@ Register the server in any MCP client. For Antigravity, add this entry to `~/.ge
     }
   }
 }
+```
+
+For Claude Code (all projects):
+
+```bash
+claude mcp add agent-memory --scope user -- agent-memory-mcp
 ```
 
 If the client does not inherit your shell `PATH`, use the absolute path printed by `command -v agent-memory-mcp`.
@@ -152,6 +183,15 @@ agent-memory-bridge graph check <path|id>             # one note against the gra
 agent-memory-bridge graph models                      # configured models, reachable, local or cloud
 ```
 
+Options:
+
+- `graph build [--no-spark] [--open] [--out FILE]`: skip the model-proposed bridge, open the page as `file://`, or write it elsewhere.
+- `graph serve [--port N] [--background] [--open]`: live reflection and the quorum shelf need the page served over http. An existing server on the port is reused; a port held by another program is an error.
+- `graph check <path|id> [--format text|json|claude-hook]`: `claude-hook` reads a Claude Code `PostToolUse` event on stdin instead of a target.
+- `graph deepen …` and `graph migrate [--apply]`: see below.
+
+In the page: click a star to read the note (its links are clickable, explicit links show their reason), search, filter by type, ⌗ lists the gaps. With a reflect model configured, shift-click two stars to ask whether they genuinely meet; ☆ keeps a spark on the shelf, ⚖ queues it for a quorum.
+
 The analysis finds communities, **bridge** memories (betweenness centrality), **structural gaps** (sizeable, distant clusters with no links between them), a **health** read (focused, diversified, dispersed, biased) and **orphans**. The page (`$XDG_DATA_HOME/agent-memory-bridge/memory_graph.html`) is a dependency-free canvas graph: click a star to read the note, search, filter, browse the gaps. Notes without any link are placed next to their most similar notes with dashed, layout-only edges.
 
 ### Links
@@ -171,7 +211,24 @@ agent-memory-bridge record --title "…" --evidence "user:…" --links claude:gl
 
 A reason is required, both ids must exist, and nothing is linked automatically: similarity and model suggestions only ever propose. MCP clients get the same through `link_memories`, `unlink_memories` and `record_memory(links=…)`.
 
-Every `record_memory` call checks the new note against the graph after writing it (never blocking it, 2 s at most, `AMB_GRAPH_CHECK_TIMEOUT`) and returns what to act on: orphan with notes to link, unlinked near-duplicates, dead links. For Claude Code's own memory, a `PostToolUse` hook on `Write|Edit` running `agent-memory-bridge graph check --format claude-hook` does the same.
+Every `record_memory` call checks the new note against the graph after writing it (never blocking it, 2 s at most, `AMB_GRAPH_CHECK_TIMEOUT`) and returns what to act on: orphan with notes to link, unlinked near-duplicates, dead links.
+
+Claude Code writes its memory itself, so the same check runs as a hook. In `~/.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [{ "type": "command", "command": "agent-memory-bridge graph check --format claude-hook" }]
+      }
+    ]
+  }
+}
+```
+
+It returns immediately, silently, for any file outside the memory stores, and adds a note to Claude's context only when there is something to act on.
 
 The MCP server also exposes `memory_overview`, `memory_health`, `memory_betweenness`, `memory_gaps`, `memory_neighbors`, `memory_graph_search` and `suggest_bridge`.
 
@@ -209,11 +266,26 @@ quorum_command: ~/bin/quorum.sh # used by `graph deepen compose`
 ```
 
 - `ollama` and `openai` providers are local when their URL is a loopback address; a `cli` provider is cloud unless it says `local: true`. Anything not local is cloud.
-- `cli` runs the command in an empty temporary directory with a minimal environment (`HOME`, `PATH`, locale, plus the names in `env_keys`); the prompt comes on stdin, the answer is stdout or the `{output_file}` it writes.
-- API keys are never written in the file. Prefer `api_key_cmd`: a command that prints the key, run at each call (a keyring lookup such as `secret-tool`, `pass show …`, `op read …`), so the key is held in memory for one request and never sits in an environment that agents and their shells inherit. `api_key_env` reads it from an environment variable instead. `graph models` checks that the command exists but never runs it.
+- `cli` runs the command in an empty temporary directory with a minimal environment (`HOME`, `PATH`, locale, plus the names in `env_keys`); the prompt comes on stdin, the answer is stdout or the `{output_file}` it writes. `{model}` in the command is replaced by the model's `model` value, so one CLI provider can serve several models.
+- API keys are never written in the file. Prefer `api_key_cmd`: a command that prints the key, run at each call (a keyring lookup such as `secret-tool`, `pass show …`, `op read …`), so the key is held in memory for one request and never sits in an environment that agents and their shells inherit. `api_key_env` reads it from an environment variable instead. `graph models` checks that the command exists but never runs it. Surrounding whitespace is stripped; a command that fails, prints nothing or takes more than 15 s (a locked keyring) is reported without echoing its output.
   To put a key in the GNOME keyring: `secret-tool store --label="DeepSeek API" service deepseek account api` (it prompts for the value).
 - A cloud model receives the note text described above. Ids matching `cloud_exclude` are never sent to one, neither as anchors nor as cluster members.
 - `MEMORY_GRAPH_MODEL` (a model name, or `ollama:<tag>`) and `MEMORY_GRAPH_NO_SPARK=1` override the spark for one run.
+
+- An invalid `graph.yaml` (unknown provider type, model without a provider, role naming an unknown model, bad regex) is reported by `graph models` with the reason.
+
+### Shelf → quorum
+
+A spark kept on the shelf (☆) can be sent for a deeper, multi-model verdict. The bridge only prepares and stores; running the quorum and writing the synthesis stay with the agent or the person:
+
+```bash
+agent-memory-bridge graph deepen list                    # saved and queued sparks, with their signatures
+agent-memory-bridge graph deepen compose <sig|index>     # draft question: both notes, their linked notes, the spark
+# audit the draft, run your quorum command on it, write a synthesis (.md)
+agent-memory-bridge graph deepen verdict <sig> synthesis.md   # the page shows it on that spark
+```
+
+The draft includes the linked notes so that a note which corrects or supersedes one side is seen. A verdict, like a spark, is never written as a link.
 
 ### Privacy and state
 
@@ -235,7 +307,9 @@ bash scripts/install_symlinks.sh --apply
 
 - Search is line-based text/regex matching, not semantic search. It is fast and predictable at personal scale, not designed for very large corpora.
 - Claude Code and Codex memory layouts are internal formats; a vendor release can change them and break discovery until the bridge is updated.
-- Native stores are read-only through the bridge by design; only the neutral store is written.
+- Native stores are read-only through the bridge by design. It writes only to the neutral store (notes, `INDEX.md`, `links.jsonl`) and to the memory graph's page, state and config paths.
+- Memory graph: note similarity (inferred edges, near-duplicates, link suggestions, gap distance) is TF-IDF word overlap, not semantic. Communities come from label propagation, which tends to merge clusters, so health can read "biased" on a store with one dense topic.
+- Most neutral notes and all Codex summaries were written without links, so a federated store starts with many unlinked notes. Orphans are counted for Claude Code and neutral notes only; `graph check` suggests what to link, and linking stays a deliberate act.
 
 ## Testing
 
