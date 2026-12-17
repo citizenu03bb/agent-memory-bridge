@@ -58,9 +58,9 @@ def check(target, graph=None):
            "orphan": False, "suggestions": [], "near_duplicates": [],
            "bridge_clusters": 0, "dead_links": list(g.dead_links.get(key, []))}
 
-    if deg == 0 and core.linkable(g.nodes[key]):
-        rep["orphan"] = True
-        sims = sorted(((core.cos(g.vecs[key], g.vecs[o]), o) for o in g.nodes if o != key), reverse=True)
+    if core.linkable(g.nodes[key]):
+        rep["orphan"] = deg == 0
+        sims = sorted(((core.cos(g.vecs[key], g.vecs[o]), o) for o in g.nodes if o != key and o not in g.adj[key]), reverse=True)
         rep["suggestions"] = [{"id": o, "name": g.label(o), "cos": round(s, 2)} for s, o in sims[:3] if s > 0.08]
 
     for d in g.near_duplicates(thr=0.5):
@@ -78,7 +78,7 @@ def check(target, graph=None):
 
 
 def actionable(rep):
-    return bool(rep) and bool(rep["orphan"] or rep["near_duplicates"] or rep["bridge_clusters"]
+    return bool(rep) and bool(rep["orphan"] or rep["suggestions"] or rep["near_duplicates"] or rep["bridge_clusters"]
                               or rep["dead_links"])
 
 
@@ -87,9 +87,10 @@ def as_text(rep):
         return ""
     lines = []
     if rep["orphan"]:
+        lines.append("ORPHAN: no links, so it is invisible to the graph's structure.")
+    if rep["suggestions"]:
         sug = ", ".join("[[%s]]" % s["id"] for s in rep["suggestions"])
-        lines.append("ORPHAN: no links, so it is invisible to the graph's structure."
-                     + (" Nearest by content: " + sug + "." if sug else ""))
+        lines.append("Compare with " + sug + ". Similarity alone does not establish a correction or conflict.")
     for d in rep["near_duplicates"]:
         lines.append('HIGH SIMILARITY (%.2f) to "%s", not linked: a duplicate, or a missing [[%s]] link?'
                      % (d["cos"], d["name"], d["id"]))

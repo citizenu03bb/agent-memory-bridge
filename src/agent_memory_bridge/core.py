@@ -252,10 +252,18 @@ def resolve_memory_path(slug: str, cwd: Optional[Path] = None) -> Tuple[str, Pat
     )
 
 
-def read_memory(slug: str, cwd: Optional[Path] = None) -> str:
+def read_memory(slug: str, cwd: Optional[Path] = None, *, warn: bool = False) -> str:
     """Read the full content of a memory file by slug or qualified ID."""
-    _, path = resolve_memory_path(slug, cwd=cwd)
-    return path.read_text(encoding="utf-8")
+    key, path = resolve_memory_path(slug, cwd=cwd)
+    content = path.read_text(encoding="utf-8")
+    if warn:
+        import json
+        from .graph.links import memory_status
+        info = memory_status(key)
+        if info["status"] != "active":
+            info.pop("relations")
+            return "[memory-status] " + json.dumps(info, ensure_ascii=False) + "\n" + content
+    return content
 
 
 # ---------------------------------------------------------------------------

@@ -1,6 +1,7 @@
 """Command-line interface for Agent Memory Bridge."""
 
 import argparse
+import json
 import os
 from pathlib import Path
 import stat
@@ -23,6 +24,7 @@ from .core import (
     serialize_frontmatter,
     validate_evidence,
 )
+from .graph.links import RELATIONS, memory_status
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -65,6 +67,11 @@ def build_parser() -> argparse.ArgumentParser:
         lp.add_argument("dst", help="Qualified id of the target memory.")
         lp.add_argument("--reason", required=True, help="Why these two memories belong together (or no longer).")
         lp.add_argument("--agent", default="cli", help="Agent identifier (default: cli).")
+        if name == "link":
+            lp.add_argument("--relation", choices=RELATIONS, default="related",
+                            help="supersedes means SRC replaces DST; contradicts is symmetric.")
+    status = subparsers.add_parser("status", help="Resolve a memory's explicit critical links.")
+    status.add_argument("id", help="Qualified memory id.")
     links_parser = subparsers.add_parser("links", help="List links made with `link`.")
     links_parser.add_argument("id", nargs="?", help="Only links touching this memory id.")
 
@@ -109,9 +116,17 @@ def main(argv: List[str] = None) -> int:
         print(search_memories(args.query, case_sensitive=case_sensitive, regex=regex))
         return 0
 
+    elif args.subcommand == "status":
+        try:
+            print(json.dumps(memory_status(args.id), ensure_ascii=False))
+            return 0
+        except ValueError as e:
+            print(f"Error: {e}", file=sys.stderr)
+            return 1
+
     elif args.subcommand == "read":
         try:
-            content = read_memory(args.slug)
+            content = read_memory(args.slug, warn=True)
             print(content, end="" if content.endswith("\n") else "\n")
             return 0
         except (AmbiguousMemoryError, MemoryNotFoundError, ValueError) as e:
@@ -166,12 +181,14 @@ def main(argv: List[str] = None) -> int:
         from .graph import links as graph_links
         fn = graph_links.link if args.subcommand == "link" else graph_links.unlink
         try:
-            rec = fn(args.src, args.dst, reason=args.reason, agent=args.agent)
+            opts = {"relation": args.relation} if args.subcommand == "link" else {}
+            rec = fn(args.src, args.dst, reason=args.reason, agent=args.agent, **opts)
         except ValueError as e:
             print(f"Error: {e}", file=sys.stderr)
             return 1
         verb = "Linked" if args.subcommand == "link" else "Unlinked"
-        print(f"{verb} {rec['src']} -> {rec['dst']} ({rec['reason']})")
+        label = f" [{rec['relation']}]" if "relation" in rec else ""
+        print(f"{verb}{label} {rec['src']} -> {rec['dst']} ({rec['reason']})")
         return 0
 
     elif args.subcommand == "links":
@@ -180,7 +197,7 @@ def main(argv: List[str] = None) -> int:
         if not rows:
             print("No links.")
         for r in rows:
-            print(f"{r['src']} -> {r['dst']}  [{r['agent']}, {r['ts'][:10]}] {r['reason']}")
+            print(f"{r['src']} -> {r['dst']}  [{r['relation']}, {r['agent']}, {r['ts'][:10]}] {r['reason']}")
         return 0
 
     elif args.subcommand == "graph":

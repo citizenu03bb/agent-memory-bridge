@@ -13,6 +13,8 @@ import random
 from importlib import resources
 
 from . import core
+from .critical import CriticalIndex
+from .links import active_links
 
 
 def _edge_records(undirected, directed, reasons=None):
@@ -55,7 +57,12 @@ def build(out=None, no_spark=False, quiet=False):
 
     # edge_set: undirected (degree, communities, springs); dir_set: (src references dst)
     edge_set, dir_set = core.link_edges(nodes, raw_links)
-    reasons = core.file_links(nodes, edge_set, dir_set)
+    records = active_links()
+    index = CriticalIndex(nodes, records)
+    for key, node in nodes.items():
+        node["critical"] = index.resolve(key)
+        node["relations"] = index.relations.get(key, [])
+    reasons = core.file_links(nodes, edge_set, dir_set, records=records)
 
     deg = {k: 0 for k in nodes}
     indeg = {k: 0 for k in nodes}

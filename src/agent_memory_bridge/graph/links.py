@@ -16,6 +16,7 @@ import os
 from datetime import datetime
 from typing import Dict, List, Optional, Tuple
 
+RELATIONS = ("related", "supersedes", "contradicts")
 MAX_REASON = 500
 
 
@@ -57,7 +58,7 @@ def _read_log() -> List[dict]:
             rec = json.loads(line)
         except ValueError:
             continue
-        if isinstance(rec, dict) and rec.get("src") and rec.get("dst"):
+        if isinstance(rec, dict) and all(isinstance(rec.get(k), str) and rec[k] for k in ("src", "dst")):
             out.append(rec)
     return out
 
@@ -70,6 +71,7 @@ def active_links() -> Dict[Tuple[str, str], dict]:
         if rec.get("op") == "unlink":
             state.pop(key, None)
         elif rec.get("op") == "link":
+            rec.setdefault("relation", "related")
             state[key] = rec
     return state
 
@@ -116,16 +118,20 @@ def _clean(reason: str, agent: str) -> Tuple[str, str]:
     return reason, agent
 
 
-def link(src: str, dst: str, reason: str, agent: str = "cli") -> dict:
+def link(src: str, dst: str, reason: str, agent: str = "cli", relation: str = "related") -> dict:
+    if relation not in RELATIONS:
+        raise ValueError("relation must be one of: " + ", ".join(RELATIONS))
     reason, agent = _clean(reason, agent)
     ids = canonical_ids()
     s, d = canonical(src, ids), canonical(dst, ids)
     if s == d:
         raise ValueError("Cannot link a memory to itself.")
-    rec = {"op": "link", "src": s, "dst": d, "reason": reason, "agent": agent,
+    rec = {"op": "link", "relation": relation, "src": s, "dst": d, "reason": reason, "agent": agent,
            "ts": datetime.now().astimezone().isoformat(timespec="seconds")}
     with _Locked():                      # check and append atomically
-        if (s, d) in active_links():
+        existing = active_links()
+        if (s, d) in existing or (relation == "contradicts" and
+                                  existing.get((d, s), {}).get("relation") == relation):
             raise ValueError(f"Already linked: {s} -> {d}.")
         _append(rec)
     return rec
@@ -140,10 +146,21 @@ def unlink(src: str, dst: str, reason: str, agent: str = "cli") -> dict:
     rec = {"op": "unlink", "src": s, "dst": d, "reason": reason, "agent": agent,
            "ts": datetime.now().astimezone().isoformat(timespec="seconds")}
     with _Locked():
-        if (s, d) not in active_links():
-            raise ValueError(f"No such link: {s} -> {d}.")
+        existing = active_links()
+        if (s, d) not in existing:
+            if existing.get((d, s), {}).get("relation") != "contradicts":
+                raise ValueError(f"No such link: {s} -> {d}.")
+            rec["src"], rec["dst"] = d, s
         _append(rec)
     return rec
+
+
+def memory_status(note_id: str) -> dict:
+    from .critical import CriticalIndex
+    ids = canonical_ids()
+    key = canonical(note_id, ids)
+    index = CriticalIndex(set(ids.values()), active_links())
+    return {**index.resolve(key), "relations": index.relations.get(key, [])}
 
 
 def list_links(note_id: Optional[str] = None) -> List[dict]:

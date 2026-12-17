@@ -91,8 +91,12 @@ let DPR = Math.min(window.devicePixelRatio||1, 2), W=0, H=0;
 const nodes = DATA.nodes.map(n => ({...n, x:0, y:0, vx:0, vy:0, fx:null, fy:null}));
 const byId = new Map(nodes.map(n => [n.id, n]));
 const edges = DATA.edges.map(e => ({s:byId.get(e.s), t:byId.get(e.t), bi:e.bi, sim:!!e.sim}));
-// reasons of links asserted through `agent-memory-bridge link` (links.jsonl)
-const REASONS = new Map(); DATA.edges.forEach(e => { if(e.reason){ REASONS.set(e.s+'|'+e.t, e.reason); REASONS.set(e.t+'|'+e.s, e.reason); } });
+function relationLabel(n, id){
+  return n.relations.filter(r => r.src===id || r.dst===id).map(r => {
+    const label = r.relation==='supersedes' && r.dst===n.id ? 'superseded by' : r.relation;
+    return label+' — '+r.reason;
+  }).join(' · ');
+}
 const adj = new Map(nodes.map(n => [n.id, new Set()]));
 const outAdj = new Map(nodes.map(n => [n.id, new Set()]));
 const inAdj = new Map(nodes.map(n => [n.id, new Set()]));
@@ -365,9 +369,13 @@ function openPanel(n){
   const from = n.store==='codex' ? 'Codex session summary' : n.store==='shared' ? 'shared agent memory'
     : (n.scope && n.scope!=='home' ? 'Claude · '+n.scope.replace(/^Projects-/,'') : '');
   document.getElementById('p-deg').textContent=n.deg+(n.deg===1?' link':' links')+((n.outdeg||n.indeg)?` · ${n.outdeg}→ ${n.indeg}←`:'')+(from?' · '+from:'');
-  document.getElementById('p-body').innerHTML=renderNote(n.text);
+  const c=n.critical;
+  const details=[c.status, c.path.length>1 ? c.path.join(' → ') : '',
+    ...c.conflicts.map(pair=>pair.join(' contradicts ')),
+    ...c.issues.map(issue=>JSON.stringify(issue))].filter(Boolean).join(' · ');
+  document.getElementById('p-body').innerHTML='<b>'+esc(details)+'</b><br>'+renderNote(n.text);
   const nb=document.getElementById('p-nbr'); const ns=[...adj.get(n.id)].filter(id=>!simAdj.get(n.id).has(id)), sims=[...simAdj.get(n.id)];
-  nb.innerHTML = (ns.length ? '<b>connected to</b><br>'+ns.map(id=>{ const o=outAdj.get(n.id).has(id), i=inAdj.get(n.id).has(id), ar=o&&i?'↔':o?'→':'←'; const rs=REASONS.get(n.id+'|'+id); return `<a data-id="${id}"><span style="color:#7fb0ff">${ar}</span> ${esc(byId.get(id).label)}</a>` + (rs ? `<div style="color:#8a92ad;font-size:11px;margin:0 0 4px 16px">${esc(rs)}</div>` : ''); }).join('') : '<b>no links yet</b>')
+  nb.innerHTML = (ns.length ? '<b>connected to</b><br>'+ns.map(id=>{ const o=outAdj.get(n.id).has(id), i=inAdj.get(n.id).has(id), ar=o&&i?'↔':o?'→':'←'; const rs=relationLabel(n,id); return `<a data-id="${id}"><span style="color:#7fb0ff">${ar}</span> ${esc(byId.get(id).label)}</a>` + (rs ? `<div style="color:#8a92ad;font-size:11px;margin:0 0 4px 16px">${esc(rs)}</div>` : ''); }).join('') : '<b>no links yet</b>')
     + (sims.length ? '<br><br><b>similar content</b> <span style="color:#8a92ad;font-size:12px">(inferred, not a link)</span><br>'+sims.map(id=>`<a data-id="${id}"><span style="color:#a6e36a">≈</span> ${esc(byId.get(id).label)}</a>`).join('') : '');
   panel.scrollTop=0;
   panel.classList.add('open');

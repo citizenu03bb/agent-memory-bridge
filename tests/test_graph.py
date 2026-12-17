@@ -142,3 +142,20 @@ def test_failing_graph_check_is_reported_not_raised(monkeypatch):
     monkeypatch.setattr(check, "check", bad)
     res = record_memory(title="Still written", content="x", agent="pi", evidence="user:asked in test")
     assert "boom" in res["graph"]["skipped"]
+
+
+def test_critical_panel_data_and_write_suggestions(no_llm, tmp_path):
+    from agent_memory_bridge.graph import build, links
+    a, b = "claude:global/webapp_project", "claude:global/npm_global_prefix"
+    links.link(a, b, "conflicting advice", relation="contradicts")
+    out = tmp_path / "g.html"
+    build.build(out=str(out), quiet=True)
+    data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', out.read_text(), re.S).group(1))
+    node = next(n for n in data["nodes"] if n["id"] == b)
+    assert node["critical"]["status"] == "disputed"
+    assert node["relations"][0]["relation"] == "contradicts"
+    (_global_mem() / "extra.md").write_text("Webapp staging GPU deployed. [[npm_global_prefix]]")
+    rep = check.check("claude:global/extra")
+    assert not rep["orphan"] and a in {s["id"] for s in rep["suggestions"]}
+    assert "Compare with" in check.as_text(rep)
+    assert len(links.list_links()) == 1

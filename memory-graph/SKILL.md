@@ -36,6 +36,8 @@ Native stores (Claude Code, Codex) are never written by the bridge. Links go two
 - While recording a neutral note: `agent-memory-bridge record … --links claude:global/<slug> neutral:<slug>` (MCP: `record_memory(links=[…])`) adds a validated `**Related:**` line.
 - Between existing notes: `agent-memory-bridge link <src-id> <dst-id> --reason "why they belong together" --agent <your name>` (MCP: `link_memories`). `unlink` removes one, also with a reason; `agent-memory-bridge links [id]` lists them.
 
+- Check `agent-memory-bridge status <id>` (MCP `memory_status`) before relying on an old note. Inspect conflicts and issues even when a successor exists. Use `--relation supersedes` only when the source replaces the destination, or `--relation contradicts` for verified conflicting claims. MCP uses `relation`. The default is `related`.
+
 Rules: link only what you verified belongs together, always with a concrete reason; never link just because the check or the spark suggested it. Both ids must exist (`agent-memory-bridge list`). Agents with native memory may also write `[[slug]]` or `[[<full id>]]` in their own notes.
 
 Every `record_memory` already runs the check and returns its findings (non-blocking, ~2 s at most): act on an orphan or a near-duplicate it reports.

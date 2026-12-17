@@ -11,12 +11,17 @@ def _signature():
     paths = [p for _, p in core.federated_catalog()]
     lp = str(links_path())
     mt = []
-    for p in paths + [lp]:
+    for p in paths:
         try:
             mt.append(os.path.getmtime(p))
         except OSError:
             pass
-    return (len(paths), max(mt, default=0))
+    try:
+        st = os.stat(lp)
+        log = (st.st_mtime_ns, st.st_size, st.st_ino)
+    except OSError:
+        log = None
+    return (len(paths), max(mt, default=0), log)
 
 
 def get_graph():
@@ -75,6 +80,7 @@ def neighbors(node, hops=2):
     nb = g.neighbors(key, hops=hops)
     out = sorted(nb.items(), key=lambda kv: (kv[1], -g.deg[kv[0]]))
     return {"node": key, "name": g.label(key),
+            "critical": g.critical.resolve(key), "relations": g.critical.relations.get(key, []),
             "neighbors": [{"id": k, "name": g.label(k), "hops": h, "degree": g.deg[k],
                            **({"reason": g.link_reasons.get((key, k)) or g.link_reasons.get((k, key))}
                               if (key, k) in g.link_reasons or (k, key) in g.link_reasons else {})}
@@ -93,7 +99,7 @@ def graph_search(query, k=6):
             scored.append((s, key))
     scored.sort(reverse=True)
     return [{"id": key, "name": g.label(key), "store": g.nodes[key]["store"],
-             "description": g.nodes[key]["desc"], "score": round(s, 3)} for s, key in scored[:k]]
+             "critical": g.critical.resolve(key), "description": g.nodes[key]["desc"], "score": round(s, 3)} for s, key in scored[:k]]
 
 
 def suggest_bridge(a, b, model=None):

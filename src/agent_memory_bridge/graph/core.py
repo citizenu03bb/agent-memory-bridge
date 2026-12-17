@@ -160,14 +160,18 @@ def wikilinks(text):
     return re.findall(r'\[\[([A-Za-z0-9_./:-]+)\]\]', _CODE_RE.sub(" ", text))
 
 
-def file_links(nodes, edges, directed, dead=None):
+def file_links(nodes, edges, directed, dead=None, *, records=None):
     """Merge links.jsonl into the edge sets. Returns {(src, dst): reason}."""
     from .links import active_links
     reasons = {}
-    for (src, dst), rec in active_links().items():
+    if records is None:
+        records = active_links()
+    for (src, dst), rec in records.items():
         if src in nodes and dst in nodes:
             edges.add(tuple(sorted((src, dst))))
             directed.add((src, dst))
+            if rec["relation"] == "contradicts":
+                directed.add((dst, src))
             reasons[(src, dst)] = rec.get("reason", "")
         elif src in nodes and dead is not None:
             dead.setdefault(src, []).append(dst)
@@ -256,7 +260,11 @@ class Graph:
     def _parse(self):
         self.nodes, self.raw_links = load_notes(self.source, self.paths)
         self.edges, self.directed = link_edges(self.nodes, self.raw_links, self.dead_links)
-        self.link_reasons = file_links(self.nodes, self.edges, self.directed, self.dead_links)
+        from .critical import CriticalIndex
+        from .links import active_links
+        records = active_links()
+        self.critical = CriticalIndex(self.nodes, records)
+        self.link_reasons = file_links(self.nodes, self.edges, self.directed, self.dead_links, records=records)
 
         self.adj = {k: set() for k in self.nodes}
         self.deg = {k: 0 for k in self.nodes}

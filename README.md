@@ -24,7 +24,7 @@ Most memory servers (Mem0/OpenMemory, basic-memory, the reference MCP `memory` s
    - Automatically maintained `INDEX.md` catalog.
 3. **Dual interface**:
    - **CLI / Shell**: `agent-memory-bridge` command plus thin POSIX wrappers (`list_memories.sh`, `grep_memories.sh`, `read_memory.sh`, `record_memory.sh`).
-   - **MCP Server**: Stdio Model Context Protocol server exposing `list_memories`, `search_memories`, `read_memory` and `record_memory`, plus the memory-graph tools (`memory_overview`, `memory_health`, `memory_betweenness`, `memory_gaps`, `memory_neighbors`, `memory_graph_search`, `suggest_bridge`) and `link_memories` / `unlink_memories`, to Claude Code, Antigravity, Cursor and other MCP clients.
+   - **MCP Server**: Stdio Model Context Protocol server exposing `list_memories`, `search_memories`, `read_memory` and `record_memory`, plus the memory-graph tools (`memory_overview`, `memory_health`, `memory_betweenness`, `memory_gaps`, `memory_neighbors`, `memory_graph_search`, `suggest_bridge`) and `memory_status` / `link_memories` / `unlink_memories`, to Claude Code, Antigravity, Cursor and other MCP clients.
 4. **Memory graph**: links between memories for every agent, a structural analysis of the federated store (bridges, gaps, orphans) and an interactive local page. See [Memory graph](#memory-graph).
 
 ## Architecture
@@ -199,7 +199,7 @@ The analysis finds communities, **bridge** memories (betweenness centrality), **
 Native stores stay read-only, so links are written in two places only:
 
 - `[[slug]]` or `[[<full id>]]` inside notes. They are read in every store; a short slug resolves in its own project first, then `claude:global`, then `neutral`. Links inside code spans are ignored.
-- `$XDG_DATA_HOME/agent-memory/links.jsonl`, an append-only log of `{op, src, dst, reason, agent, ts}`:
+- `$XDG_DATA_HOME/agent-memory/links.jsonl`, an append-only log of `{op, src, dst, relation, reason, agent, ts}`:
 
 ```bash
 agent-memory-bridge link claude:global/deploy_notes neutral:2026-10-21-ci-rules \
@@ -208,6 +208,28 @@ agent-memory-bridge links claude:global/deploy_notes
 agent-memory-bridge unlink claude:global/deploy_notes neutral:2026-10-21-ci-rules --reason "rules replaced" --agent pi
 agent-memory-bridge record --title "…" --evidence "user:…" --links claude:global/deploy_notes   # adds **Related:**
 ```
+
+### Critical links
+
+```bash
+agent-memory-bridge link neutral:new neutral:old --relation supersedes --reason "The deployment moved to a new host"
+agent-memory-bridge link neutral:new neutral:audit --relation contradicts --reason "The audit lists a different host"
+agent-memory-bridge status neutral:old
+```
+
+- `related` is the default, including for existing records. No migration needed. Wikilinks and similarity never change status.
+- `supersedes` points from the new version to the old one. Status follows the reverse path from old to new.
+- `contradicts` is symmetric. A conflict applies to the cited versions. Replacing one side unambiguously retires that conflict. Removing the replacement restores it.
+
+Use explicit, verified reasons. The write-time check suggests comparisons only. One explicit relation per ordered pair is allowed. To change it, unlink the stored pair with a reason, then link it again. The log retains both operations.
+
+CLI `status ID` and MCP `memory_status(node=ID)` return the path, current ID, conflicts, issues and direct relations. MCP `link_memories` accepts the same optional `relation` argument. The graph panel shows the status and labels each explicit relation. Rebuild static pages to refresh them.
+
+- `active` means no recorded objection or replacement. It cannot certify truth.
+- `superseded` identifies historical content. Check `conflicts` before using its successor.
+- `disputed` flags a conflict or unresolved history. Cycles, multiple successors and missing critical endpoints produce issues and a null current ID.
+
+CLI `read` and MCP `read_memory` prepend a `[memory-status]` JSON warning for non-active notes and still return the requested original text. Python `read_memory` preserves raw content by default (use `warn=True` for warnings).
 
 A reason is required, both ids must exist, and nothing is linked automatically: similarity and model suggestions only ever propose. MCP clients get the same through `link_memories`, `unlink_memories` and `record_memory(links=…)`.
 

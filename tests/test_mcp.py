@@ -89,3 +89,17 @@ async def test_mcp_graph_tools_and_links():
 async def test_mcp_suggest_bridge_without_config_says_so():
     res = await app.call_tool("suggest_bridge", {"a": "webapp_project", "b": "npm_global_prefix"})
     assert "no model configured" in res.content[0].text
+
+
+@pytest.mark.asyncio
+async def test_mcp_critical_links():
+    a, b = "claude:global/webapp_project", "claude:global/npm_global_prefix"
+    await app.call_tool("memory_neighbors", {"node": a})
+    await app.call_tool("link_memories", dict(src=a, dst=b, reason="different results",
+                                             agent="pi", relation="contradicts"))
+    for tool, args in [("memory_status", {"node": b}), ("memory_neighbors", {"node": b}),
+                       ("read_memory", {"slug": b})]:
+        text = (await app.call_tool(tool, args)).content[0].text
+        assert "disputed" in text and a in text and b in text
+    with pytest.raises(ToolError):
+        await app.call_tool("link_memories", dict(src=b, dst=a, reason="x", agent="pi", relation="unknown"))

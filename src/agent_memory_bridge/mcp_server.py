@@ -46,7 +46,7 @@ def search_memories(query: str, case_sensitive: bool = False, regex: bool = Fals
 def read_memory(slug: str) -> str:
     """Read full memory text."""
     try:
-        return core_read(slug)
+        return core_read(slug, warn=True)
     except (AmbiguousMemoryError, MemoryNotFoundError, ValueError) as e:
         raise ToolError(str(e))
     except Exception as e:
@@ -172,18 +172,26 @@ def suggest_bridge(a: str, b: str, model: Optional[str] = None) -> str:
     return _json(graph_tools.suggest_bridge(a, b, model))
 
 
+@app.tool(name="memory_status", description="Resolve a qualified id to its current version, issues and explicit relations.")
+def memory_status(node: str) -> str:
+    try:
+        return _json(graph_links.memory_status(node))
+    except ValueError as e:
+        raise ToolError(str(e))
+
+
 @app.tool(
     name="link_memories",
     description="Link two memories by qualified id (e.g. claude:global/<slug>, neutral:<slug>). A "
                 "reason is required. Only link what you have verified belongs together; never link "
-                "on similarity alone.",
+                "on similarity alone. relation: related (default), supersedes (src replaces dst), or contradicts (symmetric).",
 )
-def link_memories(src: str, dst: str, reason: str, agent: str) -> str:
+def link_memories(src: str, dst: str, reason: str, agent: str, relation: str = "related") -> str:
     try:
-        rec = graph_links.link(src, dst, reason=reason, agent=agent)
+        rec = graph_links.link(src, dst, reason=reason, agent=agent, relation=relation)
     except ValueError as e:
         raise ToolError(str(e))
-    return f"Linked {rec['src']} -> {rec['dst']} ({rec['reason']})"
+    return f"Linked [{relation}] {rec['src']} -> {rec['dst']} ({rec['reason']})"
 
 
 @app.tool(
