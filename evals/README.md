@@ -20,6 +20,8 @@ The [temporal question pilot](TEMPORAL.md) varies wording while holding event bo
 
 The [temporal glossary pilot](GLOSSARY.md) measures the effect of defining event pairs in the prompt. See [bilingual results](GLOSSARY_RESULTS.md).
 
+The [explicit abstention pilot](TEMPORAL_RULE.md) tests whether the temporal glossary benefits from a rule for underspecified questions. See [paired results](TEMPORAL_RULE_RESULTS.md).
+
 ## Reproduce
 
 ```sh

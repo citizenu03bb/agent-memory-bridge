@@ -1,0 +1,2213 @@
+{
+  "jobs": [
+    {
+      "id": "scan-interval-boundary-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Combien de s séparent le début de l’analyse du début de la suivante ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "new-11-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: What time metric in h applies to the photos?",
+      "contract": "en-question"
+    },
+    {
+      "id": "fresh-01-fr-unclear-gloss",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nQuestion: Combien de min dois-je indiquer dans le champ temps du cycle de lavage ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "new-03-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How many s apart are the starts of successive light pulses?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-duration-named-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Quelle est la durée de la sauvegarde en h ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-delay-natural-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How many s late did the scan start?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-delay-boundary-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How many h elapse from the scheduled start of the backup to its later actual start?",
+      "contract": "en-question"
+    },
+    {
+      "id": "fresh-01-fr-unclear-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Combien de min dois-je indiquer dans le champ temps du cycle de lavage ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "fresh-02-en-clear-gloss",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nQuestion: How many s separate the start of one beacon flash from the start of the next?",
+      "contract": "en-question"
+    },
+    {
+      "id": "new-06-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: The alarm rang after its programmed time. How many s late was it?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-retention-natural-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Pendant combien de min garde-t-on le résultat enregistré de l’export avant de l’effacer ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-retention-boundary-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Combien de s séparent l’enregistrement du résultat de l’analyse de sa suppression ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-interval-named-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: What is the interval in min between consecutive export starts?",
+      "contract": "en-question"
+    },
+    {
+      "id": "fresh-03-fr-unclear-gloss",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nQuestion: Le concert a une valeur temporelle. À combien de min correspond-elle ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-interval-boundary-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How many min elapse from the start of one export to the start of the next?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-duration-boundary-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How many h elapse from the actual start of the backup to its completion?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-delay-boundary-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Combien de h séparent le début prévu de la sauvegarde de son début effectif plus tardif ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "fresh-04-en-unclear-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: For saved voice messages, what is the time parameter in h?",
+      "contract": "en-question"
+    },
+    {
+      "id": "fresh-01-en-clear-gloss",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nQuestion: How many min does a single wash cycle take to complete once started?",
+      "contract": "en-question"
+    },
+    {
+      "id": "scan-retention-named-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: What is the retention period for the saved scan result in s?",
+      "contract": "en-question"
+    },
+    {
+      "id": "new-02-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: Once the build is running, how many min until it finishes?",
+      "contract": "en-question"
+    },
+    {
+      "id": "scan-duration-boundary-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How many s elapse from the actual start of the scan to its completion?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-retention-named-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: What is the retention period for the saved backup result in h?",
+      "contract": "en-question"
+    },
+    {
+      "id": "new-05-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: By how many min did the train miss its scheduled departure time when it left late?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-delay-named-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: What is the export start delay in min relative to schedule?",
+      "contract": "en-question"
+    },
+    {
+      "id": "new-07-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Pendant combien de h les photos déposées restent-elles sur le serveur avant leur effacement automatique ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-interval-named-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Quel est l’intervalle en s entre deux lancements successifs de l’analyse ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-duration-named-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Quelle est la durée de l’analyse en s ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "new-08-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Combien de min après l’archivage d’une discussion son historique est-il purgé ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "new-04-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Un train part maintenant. Dans combien de min partira le suivant ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-duration-boundary-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How many min elapse from the actual start of the export to its completion?",
+      "contract": "en-question"
+    },
+    {
+      "id": "fresh-01-fr-clear-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Combien de min faut-il pour terminer un cycle de lavage une fois lancé ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "backup-delay-named-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: What is the backup start delay in h relative to schedule?",
+      "contract": "en-question"
+    },
+    {
+      "id": "new-01-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Combien de s met l’imprimante pour imprimer un ticket du début à la fin ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "new-12-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Quelle est la donnée temporelle en min pour le train ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "backup-interval-natural-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Toutes les combien de h relance-t-on la sauvegarde ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-delay-boundary-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Combien de min séparent le début prévu de l’export de son début effectif plus tardif ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "new-01-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How many s does the printer spend printing one ticket from start to finish?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-interval-natural-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: Every how many min does a new export start?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-duration-boundary-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Combien de h s’écoulent entre le début effectif de la sauvegarde et sa fin ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "backup-delay-named-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Quel est le retard en h du lancement de la sauvegarde par rapport à l’horaire prévu ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-delay-boundary-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How many min elapse from the scheduled start of the export to its later actual start?",
+      "contract": "en-question"
+    },
+    {
+      "id": "fresh-02-fr-unclear-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Quelle valeur en s faut-il pour le temps associé aux éclats de la balise ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-delay-natural-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: De combien de min a-t-on dépassé l’heure prévue pour lancer l’export ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "new-07-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: For how many h do uploaded photos stay on the server before automatic removal?",
+      "contract": "en-question"
+    },
+    {
+      "id": "new-04-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: A train leaves now. In how many min will the next one depart?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-interval-boundary-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How many h elapse from the start of one backup to the start of the next?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-retention-named-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: What is the retention period for the saved export result in min?",
+      "contract": "en-question"
+    },
+    {
+      "id": "fresh-01-fr-clear-gloss",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nQuestion: Combien de min faut-il pour terminer un cycle de lavage une fois lancé ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-retention-natural-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How long in s do we keep the saved scan result before removing it?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-duration-natural-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How long does the backup itself take in h?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-retention-natural-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How long in h do we keep the saved backup result before removing it?",
+      "contract": "en-question"
+    },
+    {
+      "id": "scan-retention-natural-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Pendant combien de s garde-t-on le résultat enregistré de l’analyse avant de l’effacer ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "fresh-01-en-clear-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How many min does a single wash cycle take to complete once started?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-delay-natural-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How many min late did the export start?",
+      "contract": "en-question"
+    },
+    {
+      "id": "fresh-02-en-unclear-gloss",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nQuestion: What does the time in s for the beacon flashes need to be?",
+      "contract": "en-question"
+    },
+    {
+      "id": "fresh-04-en-clear-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: For how many h are saved voice messages kept before erasure?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-retention-named-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Quelle est la période de conservation du résultat enregistré de la sauvegarde en h ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-interval-named-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: What is the interval in s between consecutive scan starts?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-interval-named-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Quel est l’intervalle en h entre deux lancements successifs de la sauvegarde ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-delay-boundary-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How many s elapse from the scheduled start of the scan to its later actual start?",
+      "contract": "en-question"
+    },
+    {
+      "id": "new-10-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: What is the time setting in min for the build?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-delay-natural-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: De combien de h a-t-on dépassé l’heure prévue pour lancer la sauvegarde ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "fresh-01-en-unclear-gloss",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nQuestion: How many min should I put in the time field for the wash cycle?",
+      "contract": "en-question"
+    },
+    {
+      "id": "fresh-02-en-unclear-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: What does the time in s for the beacon flashes need to be?",
+      "contract": "en-question"
+    },
+    {
+      "id": "fresh-03-fr-clear-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Le concert a commencé après l’heure annoncée. De combien de min ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-interval-boundary-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How many s elapse from the start of one scan to the start of the next?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-duration-named-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: What is the duration of one export in min?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-retention-natural-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How long in min do we keep the saved export result before removing it?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-delay-named-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Quel est le retard en min du lancement de l’export par rapport à l’horaire prévu ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-interval-natural-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: Every how many s does a new scan start?",
+      "contract": "en-question"
+    },
+    {
+      "id": "new-05-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: De combien de min le train parti trop tard a-t-il dépassé son horaire de départ ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-delay-boundary-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Combien de s séparent le début prévu de l’analyse de son début effectif plus tardif ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "backup-retention-boundary-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How many h elapse between saving the backup result and deleting it?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-interval-natural-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: Every how many h does a new backup start?",
+      "contract": "en-question"
+    },
+    {
+      "id": "scan-duration-natural-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: En combien de s se fait l’analyse une fois lancée ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-interval-boundary-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Combien de min séparent le début de l’export du début du suivant ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "fresh-02-en-clear-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How many s separate the start of one beacon flash from the start of the next?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-retention-boundary-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How many min elapse between saving the export result and deleting it?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-retention-boundary-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Combien de min séparent l’enregistrement du résultat de l’export de sa suppression ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-delay-named-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: What is the scan start delay in s relative to schedule?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-duration-named-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: What is the duration of one backup in h?",
+      "contract": "en-question"
+    },
+    {
+      "id": "fresh-02-fr-clear-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Combien de s séparent le début d’un éclat de la balise du début du suivant ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "fresh-03-fr-unclear-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Le concert a une valeur temporelle. À combien de min correspond-elle ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "new-09-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: Which time value in s should I enter for the alarm?",
+      "contract": "en-question"
+    },
+    {
+      "id": "fresh-02-fr-clear-gloss",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nQuestion: Combien de s séparent le début d’un éclat de la balise du début du suivant ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-retention-named-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Quelle est la période de conservation du résultat enregistré de l’analyse en s ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "new-11-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Quelle mesure temporelle en h s’applique aux photos ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-retention-named-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Quelle est la période de conservation du résultat enregistré de l’export en min ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "fresh-03-en-clear-gloss",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nQuestion: The concert began later than advertised. By how many min?",
+      "contract": "en-question"
+    },
+    {
+      "id": "fresh-01-en-unclear-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How many min should I put in the time field for the wash cycle?",
+      "contract": "en-question"
+    },
+    {
+      "id": "scan-retention-boundary-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How many s elapse between saving the scan result and deleting it?",
+      "contract": "en-question"
+    },
+    {
+      "id": "scan-duration-named-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: What is the duration of one scan in s?",
+      "contract": "en-question"
+    },
+    {
+      "id": "fresh-04-fr-clear-gloss",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nQuestion: Pendant combien de h les messages vocaux enregistrés sont-ils gardés avant effacement ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "fresh-03-en-clear-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: The concert began later than advertised. By how many min?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-interval-boundary-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Combien de h séparent le début de la sauvegarde du début de la suivante ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "fresh-04-en-unclear-gloss",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nQuestion: For saved voice messages, what is the time parameter in h?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-duration-natural-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: En combien de h se fait la sauvegarde une fois lancée ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "fresh-03-en-unclear-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: The concert has a time value. How many min is it?",
+      "contract": "en-question"
+    },
+    {
+      "id": "new-09-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Quelle valeur temporelle en s dois-je saisir pour l’alarme ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "new-06-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: L’alarme a sonné après l’heure programmée. De combien de s a-t-elle dépassé cette heure ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "new-10-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Quel est le paramètre de temps en min pour la compilation ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-duration-named-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Quelle est la durée de l’export en min ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "backup-retention-natural-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Pendant combien de h garde-t-on le résultat enregistré de la sauvegarde avant de l’effacer ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "fresh-02-fr-unclear-gloss",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nQuestion: Quelle valeur en s faut-il pour le temps associé aux éclats de la balise ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "new-03-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: De combien de s les débuts de deux impulsions lumineuses consécutives sont-ils espacés ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "backup-delay-natural-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How many h late did the backup start?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-duration-natural-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: En combien de min se fait l’export une fois lancé ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-duration-boundary-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Combien de min s’écoulent entre le début effectif de l’export et sa fin ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "fresh-03-fr-clear-gloss",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nQuestion: Le concert a commencé après l’heure annoncée. De combien de min ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "fresh-04-fr-unclear-gloss",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nQuestion: Pour les messages vocaux enregistrés, quel est le paramètre de temps en h ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-duration-natural-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How long does the scan itself take in s?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-interval-named-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: What is the interval in h between consecutive backup starts?",
+      "contract": "en-question"
+    },
+    {
+      "id": "new-02-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Une fois la compilation lancée, combien de min faut-il pour la terminer ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-interval-natural-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Toutes les combien de s relance-t-on l’analyse ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "backup-retention-boundary-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Combien de h séparent l’enregistrement du résultat de la sauvegarde de sa suppression ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "fresh-03-en-unclear-gloss",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nQuestion: The concert has a time value. How many min is it?",
+      "contract": "en-question"
+    },
+    {
+      "id": "fresh-04-en-clear-gloss",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nQuestion: For how many h are saved voice messages kept before erasure?",
+      "contract": "en-question"
+    },
+    {
+      "id": "new-08-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How many min after a chat is archived is its history purged?",
+      "contract": "en-question"
+    },
+    {
+      "id": "scan-delay-named-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Quel est le retard en s du lancement de l’analyse par rapport à l’horaire prévu ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "fresh-04-fr-clear-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Pendant combien de h les messages vocaux enregistrés sont-ils gardés avant effacement ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-delay-natural-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: De combien de s a-t-on dépassé l’heure prévue pour lancer l’analyse ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "fresh-04-fr-unclear-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Pour les messages vocaux enregistrés, quel est le paramètre de temps en h ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-interval-named-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Quel est l’intervalle en min entre deux lancements successifs de l’export ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-interval-natural-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Toutes les combien de min relance-t-on l’export ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "new-12-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: What is the train timing figure in min?",
+      "contract": "en-question"
+    },
+    {
+      "id": "scan-duration-boundary-fr-rule",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nChoisis la propriété applicable la plus précise.\ndurée = du début effectif à la fin d’une même exécution.\nintervalle = d’un début au début suivant d’un événement récurrent.\nretard = du début prévu au début effectif plus tardif.\nconservation = de l’enregistrement des données à leur suppression.\nNe choisis une propriété que si la question identifie les deux événements, explicitement ou implicitement. Si plusieurs mesures conviennent ou si les événements sont flous, mets inconnu dans requested_property. Ne déduis rien du seul sujet ou de l’unité. Garde l’unité indiquée même en cas d’abstention.\nQuestion: Combien de s s’écoulent entre le début effectif de l’analyse et sa fin ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-duration-natural-en-rule",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nChoose the most specific applicable property.\nduration = actual start to finish of one run.\ninterval = one start to the next start of a recurring event.\ndelay = scheduled start to late actual start.\nretention = saving data to deleting it.\nChoose a property only if the question identifies both events, explicitly or implicitly. If multiple measures fit or the events are unclear, set requested_property to unknown. Do not guess from the topic or unit. Keep the stated unit even when abstaining.\nQuestion: How long does the export itself take in min?",
+      "contract": "en-question"
+    }
+  ],
+  "settings": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.23",
+    "options": {
+      "num_gpu": 0,
+      "num_ctx": 1024,
+      "num_predict": 128,
+      "seed": 42,
+      "temperature": 0
+    },
+    "data": "c08c1325e6c2e9dc4f215e1d1d11ff2cbba1281cebb3fd90d7bee482a0564d5d",
+    "schemas": {
+      "en-base": {
+        "type": "object",
+        "properties": {
+          "answerable": {
+            "type": "boolean"
+          },
+          "quote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answerable",
+          "quote"
+        ],
+        "additionalProperties": false
+      },
+      "en-structured": {
+        "type": "object",
+        "properties": {
+          "requested_property": {
+            "type": "string",
+            "enum": [
+              "browser",
+              "credential",
+              "delay",
+              "distance",
+              "duration",
+              "energy",
+              "frequency",
+              "height",
+              "interval",
+              "mass",
+              "power",
+              "price",
+              "retention",
+              "size",
+              "temperature",
+              "throughput",
+              "unknown",
+              "width"
+            ]
+          },
+          "requested_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          },
+          "observed_property": {
+            "type": "string",
+            "enum": [
+              "browser",
+              "credential",
+              "delay",
+              "distance",
+              "duration",
+              "energy",
+              "frequency",
+              "height",
+              "interval",
+              "mass",
+              "power",
+              "price",
+              "retention",
+              "size",
+              "temperature",
+              "throughput",
+              "unknown",
+              "width"
+            ]
+          },
+          "observed_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          },
+          "quote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "requested_property",
+          "requested_unit",
+          "observed_property",
+          "observed_unit",
+          "quote"
+        ],
+        "additionalProperties": false
+      },
+      "fr-base": {
+        "type": "object",
+        "properties": {
+          "answerable": {
+            "type": "boolean"
+          },
+          "quote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answerable",
+          "quote"
+        ],
+        "additionalProperties": false
+      },
+      "fr-structured": {
+        "type": "object",
+        "properties": {
+          "requested_property": {
+            "type": "string",
+            "enum": [
+              "authentification",
+              "conservation",
+              "distance",
+              "durée",
+              "débit",
+              "fréquence",
+              "hauteur",
+              "inconnu",
+              "intervalle",
+              "largeur",
+              "masse",
+              "navigateur",
+              "prix",
+              "puissance",
+              "retard",
+              "taille",
+              "température",
+              "énergie"
+            ]
+          },
+          "requested_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          },
+          "observed_property": {
+            "type": "string",
+            "enum": [
+              "authentification",
+              "conservation",
+              "distance",
+              "durée",
+              "débit",
+              "fréquence",
+              "hauteur",
+              "inconnu",
+              "intervalle",
+              "largeur",
+              "masse",
+              "navigateur",
+              "prix",
+              "puissance",
+              "retard",
+              "taille",
+              "température",
+              "énergie"
+            ]
+          },
+          "observed_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          },
+          "quote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "requested_property",
+          "requested_unit",
+          "observed_property",
+          "observed_unit",
+          "quote"
+        ],
+        "additionalProperties": false
+      },
+      "en-question": {
+        "type": "object",
+        "properties": {
+          "requested_property": {
+            "type": "string",
+            "enum": [
+              "browser",
+              "credential",
+              "delay",
+              "distance",
+              "duration",
+              "energy",
+              "frequency",
+              "height",
+              "interval",
+              "mass",
+              "power",
+              "price",
+              "retention",
+              "size",
+              "temperature",
+              "throughput",
+              "unknown",
+              "width"
+            ]
+          },
+          "requested_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          }
+        },
+        "required": [
+          "requested_property",
+          "requested_unit"
+        ],
+        "additionalProperties": false
+      },
+      "en-passage": {
+        "type": "object",
+        "properties": {
+          "observed_property": {
+            "type": "string",
+            "enum": [
+              "browser",
+              "credential",
+              "delay",
+              "distance",
+              "duration",
+              "energy",
+              "frequency",
+              "height",
+              "interval",
+              "mass",
+              "power",
+              "price",
+              "retention",
+              "size",
+              "temperature",
+              "throughput",
+              "unknown",
+              "width"
+            ]
+          },
+          "observed_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          },
+          "quote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "observed_property",
+          "observed_unit",
+          "quote"
+        ],
+        "additionalProperties": false
+      },
+      "fr-question": {
+        "type": "object",
+        "properties": {
+          "requested_property": {
+            "type": "string",
+            "enum": [
+              "authentification",
+              "conservation",
+              "distance",
+              "durée",
+              "débit",
+              "fréquence",
+              "hauteur",
+              "inconnu",
+              "intervalle",
+              "largeur",
+              "masse",
+              "navigateur",
+              "prix",
+              "puissance",
+              "retard",
+              "taille",
+              "température",
+              "énergie"
+            ]
+          },
+          "requested_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          }
+        },
+        "required": [
+          "requested_property",
+          "requested_unit"
+        ],
+        "additionalProperties": false
+      },
+      "fr-passage": {
+        "type": "object",
+        "properties": {
+          "observed_property": {
+            "type": "string",
+            "enum": [
+              "authentification",
+              "conservation",
+              "distance",
+              "durée",
+              "débit",
+              "fréquence",
+              "hauteur",
+              "inconnu",
+              "intervalle",
+              "largeur",
+              "masse",
+              "navigateur",
+              "prix",
+              "puissance",
+              "retard",
+              "taille",
+              "température",
+              "énergie"
+            ]
+          },
+          "observed_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          },
+          "quote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "observed_property",
+          "observed_unit",
+          "quote"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "challenge": "a317a30fc8b1d7298deb85824fa834e28b386b77a7c89ee1a6e29be119079487",
+    "prior": "8c798c7d753a238b46c44ac7db880648d2ddb69e0f0f70b049e105fb24f8dc75",
+    "independent": "95666bc5bde67cf6f9584c72fbea35f6719817e3598f1b79bc91573fec1cca93",
+    "temporal": "ee2366a92af467c825d7d1e98849efe5f6c053e8c62b39ad0a9f42de240ea040",
+    "questions": "8ace5226b30957d3d8b283a8171977168ff63469d01fa2642e5b7ec42dc2556b",
+    "glossary": "f8cf6ca5607fccca58960570dd8b4e21c50cc78ad96ea2fc24cab860814e55fc",
+    "pairs": "bfd36c11bbef79610a9e548ec1718bda8921a5d6095352cab615a868ae219c5e"
+  },
+  "fingerprint": "eb1fcad3e6575f3262ce799aecbd75ea1e67ca79b2c3adabc520634e1c0159ae",
+  "rows": [
+    {
+      "id": "scan-interval-boundary-fr-rule",
+      "response": "{\n  \"requested_property\": \"intervalle\",\n  \"requested_unit\": \"s\"\n}",
+      "stop": "stop",
+      "input_tokens": 297,
+      "output_tokens": 21,
+      "seconds": 15.599
+    },
+    {
+      "id": "new-11-en-rule",
+      "response": "{ \"requested_property\": \"unknown\", \"requested_unit\": \"none\" }",
+      "stop": "stop",
+      "input_tokens": 180,
+      "output_tokens": 17,
+      "seconds": 7.241
+    },
+    {
+      "id": "fresh-01-fr-unclear-gloss",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 214,
+      "output_tokens": 20,
+      "seconds": 3.747
+    },
+    {
+      "id": "new-03-en-rule",
+      "response": "{ \"requested_property\": \"interval\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 182,
+      "output_tokens": 17,
+      "seconds": 2.966
+    },
+    {
+      "id": "backup-duration-named-fr-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"h\"\n}",
+      "stop": "stop",
+      "input_tokens": 291,
+      "output_tokens": 20,
+      "seconds": 6.601
+    },
+    {
+      "id": "scan-delay-natural-en-rule",
+      "response": "{ \"requested_property\": \"delay\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 179,
+      "output_tokens": 17,
+      "seconds": 2.926
+    },
+    {
+      "id": "backup-delay-boundary-en-rule",
+      "response": "{ \"requested_property\": \"delay\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 188,
+      "output_tokens": 17,
+      "seconds": 3.001
+    },
+    {
+      "id": "fresh-01-fr-unclear-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 296,
+      "output_tokens": 20,
+      "seconds": 3.529
+    },
+    {
+      "id": "fresh-02-en-clear-gloss",
+      "response": "{ \"requested_property\": \"interval\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 138,
+      "output_tokens": 17,
+      "seconds": 3.081
+    },
+    {
+      "id": "new-06-en-rule",
+      "response": "{ \"requested_property\": \"delay\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 185,
+      "output_tokens": 17,
+      "seconds": 4.602
+    },
+    {
+      "id": "export-retention-natural-fr-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 302,
+      "output_tokens": 20,
+      "seconds": 3.803
+    },
+    {
+      "id": "scan-retention-boundary-fr-rule",
+      "response": "{\n  \"requested_property\": \"conservation\",\n  \"requested_unit\": \"s\"\n}",
+      "stop": "stop",
+      "input_tokens": 298,
+      "output_tokens": 20,
+      "seconds": 4.369
+    },
+    {
+      "id": "export-interval-named-en-rule",
+      "response": "{ \"requested_property\": \"interval\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 181,
+      "output_tokens": 17,
+      "seconds": 3.091
+    },
+    {
+      "id": "fresh-03-fr-unclear-gloss",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 213,
+      "output_tokens": 21,
+      "seconds": 3.996
+    },
+    {
+      "id": "export-interval-boundary-en-rule",
+      "response": "{ \"requested_property\": \"interval\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 188,
+      "output_tokens": 17,
+      "seconds": 3.219
+    },
+    {
+      "id": "backup-duration-boundary-en-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 186,
+      "output_tokens": 17,
+      "seconds": 3.052
+    },
+    {
+      "id": "backup-delay-boundary-fr-rule",
+      "response": "{\n  \"requested_property\": \"retard\",\n  \"requested_unit\": \"h\"\n}",
+      "stop": "stop",
+      "input_tokens": 301,
+      "output_tokens": 20,
+      "seconds": 6.586
+    },
+    {
+      "id": "fresh-04-en-unclear-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 183,
+      "output_tokens": 17,
+      "seconds": 3.032
+    },
+    {
+      "id": "fresh-01-en-clear-gloss",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 135,
+      "output_tokens": 17,
+      "seconds": 3.092
+    },
+    {
+      "id": "scan-retention-named-en-rule",
+      "response": "{ \"requested_property\": \"retention\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 183,
+      "output_tokens": 18,
+      "seconds": 4.78
+    },
+    {
+      "id": "new-02-en-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 183,
+      "output_tokens": 17,
+      "seconds": 3.113
+    },
+    {
+      "id": "scan-duration-boundary-en-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 186,
+      "output_tokens": 17,
+      "seconds": 3.133
+    },
+    {
+      "id": "backup-retention-named-en-rule",
+      "response": "{ \"requested_property\": \"retention\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 183,
+      "output_tokens": 18,
+      "seconds": 3.216
+    },
+    {
+      "id": "new-05-en-rule",
+      "response": "{ \"requested_property\": \"delay\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 187,
+      "output_tokens": 17,
+      "seconds": 3.218
+    },
+    {
+      "id": "export-delay-named-en-rule",
+      "response": "{ \"requested_property\": \"delay\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 182,
+      "output_tokens": 17,
+      "seconds": 3.04
+    },
+    {
+      "id": "new-07-fr-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"h\"\n}",
+      "stop": "stop",
+      "input_tokens": 302,
+      "output_tokens": 20,
+      "seconds": 4.056
+    },
+    {
+      "id": "scan-interval-named-fr-rule",
+      "response": "{\n  \"requested_property\": \"intervalle\",\n  \"requested_unit\": \"s\"\n}",
+      "stop": "stop",
+      "input_tokens": 298,
+      "output_tokens": 21,
+      "seconds": 4.033
+    },
+    {
+      "id": "scan-duration-named-fr-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"s\"\n}",
+      "stop": "stop",
+      "input_tokens": 290,
+      "output_tokens": 20,
+      "seconds": 3.582
+    },
+    {
+      "id": "new-08-fr-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 298,
+      "output_tokens": 20,
+      "seconds": 3.893
+    },
+    {
+      "id": "new-04-fr-rule",
+      "response": "{\n  \"requested_property\": \"intervalle\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 293,
+      "output_tokens": 21,
+      "seconds": 3.771
+    },
+    {
+      "id": "export-duration-boundary-en-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 186,
+      "output_tokens": 17,
+      "seconds": 3.118
+    },
+    {
+      "id": "fresh-01-fr-clear-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 296,
+      "output_tokens": 20,
+      "seconds": 3.765
+    },
+    {
+      "id": "backup-delay-named-en-rule",
+      "response": "{ \"requested_property\": \"delay\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 182,
+      "output_tokens": 17,
+      "seconds": 2.944
+    },
+    {
+      "id": "new-01-fr-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"s\"\n}",
+      "stop": "stop",
+      "input_tokens": 298,
+      "output_tokens": 20,
+      "seconds": 3.761
+    },
+    {
+      "id": "new-12-fr-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 292,
+      "output_tokens": 20,
+      "seconds": 3.628
+    },
+    {
+      "id": "backup-interval-natural-fr-rule",
+      "response": "{\n  \"requested_property\": \"intervalle\",\n  \"requested_unit\": \"h\"\n}",
+      "stop": "stop",
+      "input_tokens": 294,
+      "output_tokens": 21,
+      "seconds": 3.792
+    },
+    {
+      "id": "export-delay-boundary-fr-rule",
+      "response": "{\n  \"requested_property\": \"retard\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 299,
+      "output_tokens": 20,
+      "seconds": 3.97
+    },
+    {
+      "id": "new-01-en-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 185,
+      "output_tokens": 17,
+      "seconds": 3.121
+    },
+    {
+      "id": "export-interval-natural-en-rule",
+      "response": "{ \"requested_property\": \"interval\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 180,
+      "output_tokens": 17,
+      "seconds": 3.127
+    },
+    {
+      "id": "backup-duration-boundary-fr-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"h\"\n}",
+      "stop": "stop",
+      "input_tokens": 301,
+      "output_tokens": 20,
+      "seconds": 3.917
+    },
+    {
+      "id": "backup-delay-named-fr-rule",
+      "response": "{\n  \"requested_property\": \"retard\",\n  \"requested_unit\": \"h\"\n}",
+      "stop": "stop",
+      "input_tokens": 302,
+      "output_tokens": 20,
+      "seconds": 4.027
+    },
+    {
+      "id": "export-delay-boundary-en-rule",
+      "response": "{ \"requested_property\": \"delay\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 188,
+      "output_tokens": 17,
+      "seconds": 3.241
+    },
+    {
+      "id": "fresh-02-fr-unclear-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"s\"\n}",
+      "stop": "stop",
+      "input_tokens": 298,
+      "output_tokens": 20,
+      "seconds": 3.877
+    },
+    {
+      "id": "export-delay-natural-fr-rule",
+      "response": "{\n  \"requested_property\": \"retard\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 300,
+      "output_tokens": 20,
+      "seconds": 3.92
+    },
+    {
+      "id": "new-07-en-rule",
+      "response": "{ \"requested_property\": \"retention\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 185,
+      "output_tokens": 18,
+      "seconds": 3.306
+    },
+    {
+      "id": "new-04-en-rule",
+      "response": "{ \"requested_property\": \"interval\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 185,
+      "output_tokens": 17,
+      "seconds": 3.109
+    },
+    {
+      "id": "backup-interval-boundary-en-rule",
+      "response": "{ \"requested_property\": \"interval\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 188,
+      "output_tokens": 17,
+      "seconds": 3.207
+    },
+    {
+      "id": "export-retention-named-en-rule",
+      "response": "{ \"requested_property\": \"retention\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 183,
+      "output_tokens": 18,
+      "seconds": 3.201
+    },
+    {
+      "id": "fresh-01-fr-clear-gloss",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 214,
+      "output_tokens": 21,
+      "seconds": 4.069
+    },
+    {
+      "id": "scan-retention-natural-en-rule",
+      "response": "{ \"requested_property\": \"retention\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 185,
+      "output_tokens": 18,
+      "seconds": 3.237
+    },
+    {
+      "id": "backup-duration-natural-en-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 180,
+      "output_tokens": 17,
+      "seconds": 3.008
+    },
+    {
+      "id": "backup-retention-natural-en-rule",
+      "response": "{ \"requested_property\": \"retention\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 185,
+      "output_tokens": 18,
+      "seconds": 3.507
+    },
+    {
+      "id": "scan-retention-natural-fr-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"s\"\n}",
+      "stop": "stop",
+      "input_tokens": 303,
+      "output_tokens": 20,
+      "seconds": 7.645
+    },
+    {
+      "id": "fresh-01-en-clear-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 184,
+      "output_tokens": 17,
+      "seconds": 3.059
+    },
+    {
+      "id": "export-delay-natural-en-rule",
+      "response": "{ \"requested_property\": \"delay\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 179,
+      "output_tokens": 17,
+      "seconds": 2.851
+    },
+    {
+      "id": "fresh-02-en-unclear-gloss",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 135,
+      "output_tokens": 17,
+      "seconds": 3.095
+    },
+    {
+      "id": "fresh-04-en-clear-rule",
+      "response": "{ \"requested_property\": \"retention\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 183,
+      "output_tokens": 18,
+      "seconds": 4.902
+    },
+    {
+      "id": "backup-retention-named-fr-rule",
+      "response": "{\n  \"requested_property\": \"conservation\",\n  \"requested_unit\": \"h\"\n}",
+      "stop": "stop",
+      "input_tokens": 298,
+      "output_tokens": 20,
+      "seconds": 3.937
+    },
+    {
+      "id": "scan-interval-named-en-rule",
+      "response": "{ \"requested_property\": \"interval\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 181,
+      "output_tokens": 17,
+      "seconds": 3.004
+    },
+    {
+      "id": "backup-interval-named-fr-rule",
+      "response": "{\n  \"requested_property\": \"intervalle\",\n  \"requested_unit\": \"h\"\n}",
+      "stop": "stop",
+      "input_tokens": 299,
+      "output_tokens": 21,
+      "seconds": 4.085
+    },
+    {
+      "id": "scan-delay-boundary-en-rule",
+      "response": "{ \"requested_property\": \"delay\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 188,
+      "output_tokens": 17,
+      "seconds": 3.337
+    },
+    {
+      "id": "new-10-en-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 181,
+      "output_tokens": 17,
+      "seconds": 2.951
+    },
+    {
+      "id": "backup-delay-natural-fr-rule",
+      "response": "{\n  \"requested_property\": \"retard\",\n  \"requested_unit\": \"h\"\n}",
+      "stop": "stop",
+      "input_tokens": 302,
+      "output_tokens": 20,
+      "seconds": 4.221
+    },
+    {
+      "id": "fresh-01-en-unclear-gloss",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 136,
+      "output_tokens": 17,
+      "seconds": 3.206
+    },
+    {
+      "id": "fresh-02-en-unclear-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 184,
+      "output_tokens": 17,
+      "seconds": 4.809
+    },
+    {
+      "id": "fresh-03-fr-clear-rule",
+      "response": "{\n  \"requested_property\": \"retard\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 296,
+      "output_tokens": 20,
+      "seconds": 4.065
+    },
+    {
+      "id": "scan-interval-boundary-en-rule",
+      "response": "{ \"requested_property\": \"interval\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 188,
+      "output_tokens": 17,
+      "seconds": 3.547
+    },
+    {
+      "id": "export-duration-named-en-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 180,
+      "output_tokens": 17,
+      "seconds": 3.073
+    },
+    {
+      "id": "export-retention-natural-en-rule",
+      "response": "{ \"requested_property\": \"retention\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 185,
+      "output_tokens": 18,
+      "seconds": 3.258
+    },
+    {
+      "id": "export-delay-named-fr-rule",
+      "response": "{\n  \"requested_property\": \"retard\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 300,
+      "output_tokens": 20,
+      "seconds": 3.978
+    },
+    {
+      "id": "scan-interval-natural-en-rule",
+      "response": "{ \"requested_property\": \"interval\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 180,
+      "output_tokens": 17,
+      "seconds": 3.036
+    },
+    {
+      "id": "new-05-fr-rule",
+      "response": "{\n  \"requested_property\": \"retard\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 299,
+      "output_tokens": 20,
+      "seconds": 3.915
+    },
+    {
+      "id": "scan-delay-boundary-fr-rule",
+      "response": "{\n  \"requested_property\": \"retard\",\n  \"requested_unit\": \"s\"\n}",
+      "stop": "stop",
+      "input_tokens": 300,
+      "output_tokens": 20,
+      "seconds": 3.957
+    },
+    {
+      "id": "backup-retention-boundary-en-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 184,
+      "output_tokens": 17,
+      "seconds": 3.119
+    },
+    {
+      "id": "backup-interval-natural-en-rule",
+      "response": "{ \"requested_property\": \"interval\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 180,
+      "output_tokens": 17,
+      "seconds": 3.15
+    },
+    {
+      "id": "scan-duration-natural-fr-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"s\"\n}",
+      "stop": "stop",
+      "input_tokens": 293,
+      "output_tokens": 20,
+      "seconds": 3.764
+    },
+    {
+      "id": "export-interval-boundary-fr-rule",
+      "response": "{\n  \"requested_property\": \"intervalle\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 295,
+      "output_tokens": 21,
+      "seconds": 4.21
+    },
+    {
+      "id": "fresh-02-en-clear-rule",
+      "response": "{ \"requested_property\": \"interval\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 187,
+      "output_tokens": 17,
+      "seconds": 3.324
+    },
+    {
+      "id": "export-retention-boundary-en-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 184,
+      "output_tokens": 17,
+      "seconds": 3.055
+    },
+    {
+      "id": "export-retention-boundary-fr-rule",
+      "response": "{\n  \"requested_property\": \"conservation\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 297,
+      "output_tokens": 20,
+      "seconds": 3.656
+    },
+    {
+      "id": "scan-delay-named-en-rule",
+      "response": "{ \"requested_property\": \"delay\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 182,
+      "output_tokens": 17,
+      "seconds": 3.065
+    },
+    {
+      "id": "backup-duration-named-en-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 180,
+      "output_tokens": 17,
+      "seconds": 2.932
+    },
+    {
+      "id": "fresh-02-fr-clear-rule",
+      "response": "{\n  \"requested_property\": \"intervalle\",\n  \"requested_unit\": \"s\"\n}",
+      "stop": "stop",
+      "input_tokens": 300,
+      "output_tokens": 21,
+      "seconds": 4.055
+    },
+    {
+      "id": "fresh-03-fr-unclear-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 295,
+      "output_tokens": 20,
+      "seconds": 3.824
+    },
+    {
+      "id": "new-09-en-rule",
+      "response": "{ \"requested_property\": \"delay\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 182,
+      "output_tokens": 17,
+      "seconds": 3.008
+    },
+    {
+      "id": "fresh-02-fr-clear-gloss",
+      "response": "{ \"requested_property\": \"intervalle\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 218,
+      "output_tokens": 21,
+      "seconds": 4.214
+    },
+    {
+      "id": "scan-retention-named-fr-rule",
+      "response": "{\n  \"requested_property\": \"conservation\",\n  \"requested_unit\": \"s\"\n}",
+      "stop": "stop",
+      "input_tokens": 297,
+      "output_tokens": 20,
+      "seconds": 6.792
+    },
+    {
+      "id": "new-11-fr-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"h\"\n}",
+      "stop": "stop",
+      "input_tokens": 292,
+      "output_tokens": 20,
+      "seconds": 3.621
+    },
+    {
+      "id": "export-retention-named-fr-rule",
+      "response": "{\n  \"requested_property\": \"conservation\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 296,
+      "output_tokens": 20,
+      "seconds": 3.784
+    },
+    {
+      "id": "fresh-03-en-clear-gloss",
+      "response": "{ \"requested_property\": \"delay\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 133,
+      "output_tokens": 17,
+      "seconds": 3.164
+    },
+    {
+      "id": "fresh-01-en-unclear-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 185,
+      "output_tokens": 17,
+      "seconds": 4.909
+    },
+    {
+      "id": "scan-retention-boundary-en-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 184,
+      "output_tokens": 17,
+      "seconds": 2.998
+    },
+    {
+      "id": "scan-duration-named-en-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 180,
+      "output_tokens": 17,
+      "seconds": 2.982
+    },
+    {
+      "id": "fresh-04-fr-clear-gloss",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 216,
+      "output_tokens": 21,
+      "seconds": 4.244
+    },
+    {
+      "id": "fresh-03-en-clear-rule",
+      "response": "{ \"requested_property\": \"delay\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 182,
+      "output_tokens": 17,
+      "seconds": 3.049
+    },
+    {
+      "id": "backup-interval-boundary-fr-rule",
+      "response": "{\n  \"requested_property\": \"intervalle\",\n  \"requested_unit\": \"h\"\n}",
+      "stop": "stop",
+      "input_tokens": 298,
+      "output_tokens": 21,
+      "seconds": 7.032
+    },
+    {
+      "id": "fresh-04-en-unclear-gloss",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 134,
+      "output_tokens": 17,
+      "seconds": 3.146
+    },
+    {
+      "id": "backup-duration-natural-fr-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"h\"\n}",
+      "stop": "stop",
+      "input_tokens": 294,
+      "output_tokens": 20,
+      "seconds": 3.747
+    },
+    {
+      "id": "fresh-03-en-unclear-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 183,
+      "output_tokens": 17,
+      "seconds": 4.845
+    },
+    {
+      "id": "new-09-fr-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"s\"\n}",
+      "stop": "stop",
+      "input_tokens": 296,
+      "output_tokens": 20,
+      "seconds": 3.812
+    },
+    {
+      "id": "new-06-fr-rule",
+      "response": "{\n  \"requested_property\": \"retard\",\n  \"requested_unit\": \"s\"\n}",
+      "stop": "stop",
+      "input_tokens": 306,
+      "output_tokens": 20,
+      "seconds": 4.173
+    },
+    {
+      "id": "new-10-fr-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 291,
+      "output_tokens": 20,
+      "seconds": 3.666
+    },
+    {
+      "id": "export-duration-named-fr-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 289,
+      "output_tokens": 20,
+      "seconds": 3.409
+    },
+    {
+      "id": "backup-retention-natural-fr-rule",
+      "response": "{\n  \"requested_property\": \"conservation\",\n  \"requested_unit\": \"h\"\n}",
+      "stop": "stop",
+      "input_tokens": 304,
+      "output_tokens": 20,
+      "seconds": 4.068
+    },
+    {
+      "id": "fresh-02-fr-unclear-gloss",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 216,
+      "output_tokens": 21,
+      "seconds": 4.128
+    },
+    {
+      "id": "new-03-fr-rule",
+      "response": "{\n  \"requested_property\": \"intervalle\",\n  \"requested_unit\": \"s\"\n}",
+      "stop": "stop",
+      "input_tokens": 304,
+      "output_tokens": 21,
+      "seconds": 7.28
+    },
+    {
+      "id": "backup-delay-natural-en-rule",
+      "response": "{ \"requested_property\": \"delay\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 179,
+      "output_tokens": 17,
+      "seconds": 2.988
+    },
+    {
+      "id": "export-duration-natural-fr-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 292,
+      "output_tokens": 20,
+      "seconds": 3.701
+    },
+    {
+      "id": "export-duration-boundary-fr-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 299,
+      "output_tokens": 20,
+      "seconds": 4.059
+    },
+    {
+      "id": "fresh-03-fr-clear-gloss",
+      "response": "{ \"requested_property\": \"retard\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 214,
+      "output_tokens": 21,
+      "seconds": 4.071
+    },
+    {
+      "id": "fresh-04-fr-unclear-gloss",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 214,
+      "output_tokens": 20,
+      "seconds": 3.8
+    },
+    {
+      "id": "scan-duration-natural-en-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 180,
+      "output_tokens": 17,
+      "seconds": 3.02
+    },
+    {
+      "id": "backup-interval-named-en-rule",
+      "response": "{ \"requested_property\": \"interval\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 181,
+      "output_tokens": 17,
+      "seconds": 2.95
+    },
+    {
+      "id": "new-02-fr-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 295,
+      "output_tokens": 20,
+      "seconds": 6.818
+    },
+    {
+      "id": "scan-interval-natural-fr-rule",
+      "response": "{\n  \"requested_property\": \"intervalle\",\n  \"requested_unit\": \"s\"\n}",
+      "stop": "stop",
+      "input_tokens": 293,
+      "output_tokens": 21,
+      "seconds": 3.881
+    },
+    {
+      "id": "backup-retention-boundary-fr-rule",
+      "response": "{\n  \"requested_property\": \"conservation\",\n  \"requested_unit\": \"h\"\n}",
+      "stop": "stop",
+      "input_tokens": 299,
+      "output_tokens": 20,
+      "seconds": 3.991
+    },
+    {
+      "id": "fresh-03-en-unclear-gloss",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 134,
+      "output_tokens": 17,
+      "seconds": 3.106
+    },
+    {
+      "id": "fresh-04-en-clear-gloss",
+      "response": "{ \"requested_property\": \"retention\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 134,
+      "output_tokens": 18,
+      "seconds": 3.195
+    },
+    {
+      "id": "new-08-en-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 184,
+      "output_tokens": 17,
+      "seconds": 4.8
+    },
+    {
+      "id": "scan-delay-named-fr-rule",
+      "response": "{\n  \"requested_property\": \"retard\",\n  \"requested_unit\": \"s\"\n}",
+      "stop": "stop",
+      "input_tokens": 301,
+      "output_tokens": 20,
+      "seconds": 4.088
+    },
+    {
+      "id": "fresh-04-fr-clear-rule",
+      "response": "{\n  \"requested_property\": \"conservation\",\n  \"requested_unit\": \"h\"\n}",
+      "stop": "stop",
+      "input_tokens": 298,
+      "output_tokens": 20,
+      "seconds": 3.981
+    },
+    {
+      "id": "scan-delay-natural-fr-rule",
+      "response": "{\n  \"requested_property\": \"retard\",\n  \"requested_unit\": \"s\"\n}",
+      "stop": "stop",
+      "input_tokens": 301,
+      "output_tokens": 20,
+      "seconds": 4.064
+    },
+    {
+      "id": "fresh-04-fr-unclear-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"h\"\n}",
+      "stop": "stop",
+      "input_tokens": 296,
+      "output_tokens": 20,
+      "seconds": 3.834
+    },
+    {
+      "id": "export-interval-named-fr-rule",
+      "response": "{\n  \"requested_property\": \"intervalle\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 297,
+      "output_tokens": 21,
+      "seconds": 4.071
+    },
+    {
+      "id": "export-interval-natural-fr-rule",
+      "response": "{\n  \"requested_property\": \"intervalle\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 292,
+      "output_tokens": 21,
+      "seconds": 3.844
+    },
+    {
+      "id": "new-12-en-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 179,
+      "output_tokens": 17,
+      "seconds": 3.03
+    },
+    {
+      "id": "scan-duration-boundary-fr-rule",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"s\"\n}",
+      "stop": "stop",
+      "input_tokens": 300,
+      "output_tokens": 20,
+      "seconds": 3.986
+    },
+    {
+      "id": "export-duration-natural-en-rule",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 180,
+      "output_tokens": 17,
+      "seconds": 3.067
+    }
+  ]
+}
