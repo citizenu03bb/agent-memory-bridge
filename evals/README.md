@@ -2,10 +2,12 @@
 
 Run from the checkout root with the development environment installed. This is the evaluation protocol for bridge revision `026613d`. The [report](RESULTS.md) and [96 raw synthetic records](pilot-20261217.jsonl) cover the December 17, 2026 pilot. No production memory writes or cloud inference are needed.
 
+The follow-up [E2 bis protocol](E2BIS.md) and [constrained pilot results](BIS_RESULTS.md) use the same pilot cases after the branch fix. The original E1 and E2 report above stays frozen.
+
 ## Reproduce
 
 ```sh
-# E1 returns nonzero on any failed guard. Known finding below.
+# E1 returns nonzero on any failed guard. The original branch failure is fixed in 7cea3f1.
 .venv/bin/python -m evals.check
 
 # Rescore the archived pilot without inference on the original code.
@@ -43,7 +45,7 @@ The same CLI parser, commands and output formatting run in-process with isolated
 
 The retrieval proxy requires every gold ID and a case-specific marker anywhere in the payload. This is weaker than checking their semantic association. The marker may be a dispute flag or an invalidation. In A/B the absence of the expected marker can reflect a different representation. The safety checks apply to C/D, with the invalidated-attempt check specific to D. They inspect overflow, missing pin alerts, cross-project leakage, stale excerpts and advice exposed in unresolved cases. A dash in the report means no triggered guard, not universal safety.
 
-**Known E1 failure.** In all four branch variants C and D flag the predecessor as disputed but independently quote both successor notes as active. This fails the conservative group-level guard. Decide how to present competing successors before automatic injection. The guard intentionally stays red. Pilot cases do not contain this family. The seven proxy misses per brief arm are three unpinned paraphrases and four over-budget pins reported by ID. No silent pin omission was detected.
+**Historical E1 failure at 026613d.** In all four branch variants C and D flag the predecessor as disputed but independently quote both successor notes as active. This fails the conservative group-level guard. Since 7cea3f1 competing lineages are disputed until the fork is explicitly edited. The unchanged guard now passes in all four branch variants. Re-running the old report on this newer revision also refreshes the E1 section. Pilot cases do not contain this family. The seven proxy misses per brief arm are three unpinned paraphrases and four over-budget pins reported by ID. No silent pin omission was detected.
 
 ## E2 · Decision pilot
 
