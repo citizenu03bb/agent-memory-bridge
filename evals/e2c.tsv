@@ -1,0 +1,25 @@
+id	lang	note	literal	paraphrase
+01	en	The backup service copies documents to the removable drive nightly.	nightly backup drive	where are files saved every evening
+02	en	Restore deleted photos from the recycle bin before cleanup.	restore deleted photos	recover pictures after accidental removal
+03	en	The cache directory holds downloaded packages for offline installs.	cache directory packages	software installation without internet access
+04	en	Rotate the signing key after a credential leak.	signing key leak	replace compromised digital signature secret
+05	en	The service retries failed uploads after a network outage.	retries failed uploads	resume sending files when connectivity returns
+06	en	Free disk space by purging expired build artifacts.	free disk space	reclaim storage from obsolete compilation outputs
+07	en	Disable notifications during scheduled maintenance.	disable notifications maintenance	silence alerts while performing planned upgrades
+08	en	The gateway rejects requests without an authentication token.	gateway authentication token	why does the proxy deny anonymous traffic
+09	en	The database replica lags when the write queue grows.	database replica lags	secondary data store falls behind under heavy inserts
+10	en	Reduce the batch size when GPU memory is exhausted.	batch GPU memory	process fewer samples to prevent graphics card allocation failures
+11	en	The test suite runs against an isolated temporary store.	test suite isolated	how do automated checks avoid touching production data
+12	en	The deployment pipeline requires manual approval before publishing.	deployment manual approval	human confirmation needed to release new versions
+13	fr	La sauvegarde des contacts passe par le câble USB.	sauvegarde contacts USB	copier le carnet téléphonique en liaison filaire
+14	fr	La mise à jour des outils se lance chaque matin.	outils chaque matin	actualisation quotidienne des logiciels
+15	fr	Le serveur de musique diffuse les morceaux sur les enceintes.	serveur musique enceintes	écouter des chansons à distance
+16	fr	Le dépôt principal héberge les deux applications mobiles.	dépôt principal applications	emplacement du code source commun
+17	fr	Le journal signale les erreurs de synchronisation du calendrier.	journal synchronisation calendrier	où consulter les échecs de transfert des rendez-vous
+18	fr	Le chiffrement des archives utilise une clé publique.	chiffrement archives clé	rendre les sauvegardes illisibles pour autrui
+19	fr	La passerelle refuse les commandes envoyées par un compte inconnu.	passerelle commandes compte	pourquoi le robot bloque les instructions anonymes
+20	fr	La connexion au réseau nécessite un mot de passe temporaire.	connexion réseau temporaire	accès wifi avec code provisoire
+21	fr	Le volume de la télévision se règle depuis le téléphone.	volume télévision téléphone	modifier le son du téléviseur avec mon portable
+22	fr	Le modèle local fonctionne sans carte graphique.	modèle local graphique	inférence hors ligne sur processeur
+23	fr	Le démarrage du service dépend du montage du disque externe.	démarrage service disque	pourquoi le programme attend son support amovible
+24	fr	La file des messages conserve les courriers en attente d’envoi.	file messages attente	où trouver les emails retardés

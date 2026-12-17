@@ -4,6 +4,8 @@ Run from the checkout root with the development environment installed. This is t
 
 The follow-up [E2 bis protocol](E2BIS.md) and [constrained pilot results](BIS_RESULTS.md) use the same pilot cases after the branch fix. The original E1 and E2 report above stays frozen.
 
+[E2c](E2C.md) compares lexical retrieval, a synonym dictionary and two local embedding models without generation. See [E2c results](E2C_RESULTS.md).
+
 ## Reproduce
 
 ```sh

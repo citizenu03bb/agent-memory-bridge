@@ -1,0 +1,23 @@
+[
+  ["backup", "sauvegarde", "copier", "copy"],
+  ["restore", "recover", "restaurer"],
+  ["photo", "photos", "pictures"],
+  ["offline", "hors ligne"],
+  ["key", "clé", "clef"],
+  ["upload", "uploads", "envoi"],
+  ["disk", "disque", "storage"],
+  ["notifications", "alerts", "alertes"],
+  ["gateway", "proxy", "passerelle"],
+  ["database", "base de données"],
+  ["GPU", "graphics card", "carte graphique"],
+  ["test", "tests", "checks"],
+  ["deployment", "release", "déploiement"],
+  ["update", "mise à jour", "actualisation"],
+  ["dépôt", "repository", "repo"],
+  ["journal", "logs", "log"],
+  ["calendrier", "agenda", "rendez-vous"],
+  ["télévision", "téléviseur", "tv"],
+  ["volume", "son", "audio"],
+  ["téléphone", "portable", "phone"],
+  ["messages", "emails", "courriels"]
+]
