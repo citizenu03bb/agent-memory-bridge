@@ -36,6 +36,8 @@ The [public forum pilot](PUBLIC.md) checks standalone questions with two blind a
 
 [Final reserved validation](HOLDOUT.md) opens the 12 fourth variants under the original E1 and E2 bis protocols. See [results](HOLDOUT_RESULTS.md). These cases now serve as regression tests.
 
+[Optional incremental passage indexing](PREINDEX.md) replays the split extractor and adds a bilingual multi-fact stress test. See [quality, lifecycle and cost results](PREINDEX_RESULTS.md).
+
 ## Reproduce
 
 ```sh

@@ -1,0 +1,636 @@
+{
+  "jobs": [
+    {
+      "id": "03-fr-shared-question",
+      "prompt": "Extrais l’entité, la propriété et l’unité demandées. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Combien de temps Atlas conserve-t-il les journaux en h ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "01-fr-negative-passage",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Atlas démarre toutes les 12 min. Boreal dure 30 min.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "04-en-shared-question",
+      "prompt": "Extract the requested entity, property and unit. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: What is the power of Atlas in W?",
+      "contract": "en-question"
+    },
+    {
+      "id": "04-fr-negative-passage",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Boreal fournit une puissance de 15 W. Atlas consomme 250 Wh d’énergie.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "03-en-positive-passage",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Atlas keeps logs for 24 h. Boreal publishes logs 8 h late.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "02-fr-positive-passage",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Boreal mesure 480 px de haut. Atlas mesure 720 px de large.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "03-fr-negative-passage",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Atlas publie les journaux avec 24 h de retard. Boreal conserve les journaux 8 h.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "02-fr-negative-passage",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Boreal mesure 480 px de large. Atlas mesure 720 px de haut.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "03-en-negative-passage",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Atlas publishes logs 24 h late. Boreal keeps logs for 8 h.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "03-fr-positive-passage",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Atlas conserve les journaux 24 h. Boreal publie les journaux avec 8 h de retard.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "01-en-positive-passage",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Atlas runs for 12 min. Boreal starts every 30 min.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "03-en-shared-question",
+      "prompt": "Extract the requested entity, property and unit. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How long does Atlas keep logs in h?",
+      "contract": "en-question"
+    },
+    {
+      "id": "04-fr-shared-question",
+      "prompt": "Extrais l’entité, la propriété et l’unité demandées. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Quelle est la puissance d’Atlas en W ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "02-en-shared-question",
+      "prompt": "Extract the requested entity, property and unit. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: What is the width of Atlas in px?",
+      "contract": "en-question"
+    },
+    {
+      "id": "02-fr-shared-question",
+      "prompt": "Extrais l’entité, la propriété et l’unité demandées. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Quelle est la largeur d’Atlas en px ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "01-en-negative-passage",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Atlas starts every 12 min. Boreal runs for 30 min.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "04-fr-positive-passage",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Boreal consomme 15 Wh d’énergie. Atlas fournit une puissance de 250 W.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "01-fr-positive-passage",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Atlas dure 12 min. Boreal démarre toutes les 30 min.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "04-en-positive-passage",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Boreal uses 15 Wh of energy. Atlas delivers 250 W of power.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "02-en-positive-passage",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Boreal is 480 px high. Atlas is 720 px wide.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "02-en-negative-passage",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Boreal is 480 px wide. Atlas is 720 px high.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "01-en-shared-question",
+      "prompt": "Extract the requested entity, property and unit. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How long does Atlas run in min?",
+      "contract": "en-question"
+    },
+    {
+      "id": "01-fr-shared-question",
+      "prompt": "Extrais l’entité, la propriété et l’unité demandées. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Combien de min dure Atlas ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "04-en-negative-passage",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Boreal delivers 15 W of power. Atlas uses 250 Wh of energy.",
+      "contract": "en-passage"
+    }
+  ],
+  "settings": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.23",
+    "options": {
+      "num_gpu": 0,
+      "num_ctx": 1024,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "data": "b012082c0405f064f4fcdd715a162e9332d5d4f6a49d073f293b9e95ed83cb00",
+    "schemas": {
+      "en-question": {
+        "type": "object",
+        "properties": {
+          "requested_property": {
+            "type": "string",
+            "enum": [
+              "browser",
+              "credential",
+              "delay",
+              "distance",
+              "duration",
+              "energy",
+              "frequency",
+              "height",
+              "interval",
+              "mass",
+              "power",
+              "price",
+              "retention",
+              "size",
+              "temperature",
+              "throughput",
+              "unknown",
+              "width"
+            ]
+          },
+          "requested_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          },
+          "entity": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "requested_property",
+          "requested_unit",
+          "entity"
+        ],
+        "additionalProperties": false
+      },
+      "en-passage": {
+        "type": "object",
+        "properties": {
+          "facts": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "properties": {
+                "observed_property": {
+                  "type": "string",
+                  "enum": [
+                    "browser",
+                    "credential",
+                    "delay",
+                    "distance",
+                    "duration",
+                    "energy",
+                    "frequency",
+                    "height",
+                    "interval",
+                    "mass",
+                    "power",
+                    "price",
+                    "retention",
+                    "size",
+                    "temperature",
+                    "throughput",
+                    "unknown",
+                    "width"
+                  ]
+                },
+                "observed_unit": {
+                  "type": "string",
+                  "enum": [
+                    "%",
+                    "EUR",
+                    "MB",
+                    "MB/s",
+                    "MHz",
+                    "W",
+                    "Wh",
+                    "h",
+                    "kB",
+                    "kB/s",
+                    "kW",
+                    "kWh",
+                    "kg",
+                    "km",
+                    "m",
+                    "min",
+                    "none",
+                    "pages",
+                    "pages/s",
+                    "px",
+                    "s",
+                    "unknown",
+                    "°C"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "entity": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "observed_property",
+                "observed_unit",
+                "quote",
+                "entity",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "facts"
+        ],
+        "additionalProperties": false
+      },
+      "fr-question": {
+        "type": "object",
+        "properties": {
+          "requested_property": {
+            "type": "string",
+            "enum": [
+              "authentification",
+              "conservation",
+              "distance",
+              "durée",
+              "débit",
+              "fréquence",
+              "hauteur",
+              "inconnu",
+              "intervalle",
+              "largeur",
+              "masse",
+              "navigateur",
+              "prix",
+              "puissance",
+              "retard",
+              "taille",
+              "température",
+              "énergie"
+            ]
+          },
+          "requested_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          },
+          "entity": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "requested_property",
+          "requested_unit",
+          "entity"
+        ],
+        "additionalProperties": false
+      },
+      "fr-passage": {
+        "type": "object",
+        "properties": {
+          "facts": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "properties": {
+                "observed_property": {
+                  "type": "string",
+                  "enum": [
+                    "authentification",
+                    "conservation",
+                    "distance",
+                    "durée",
+                    "débit",
+                    "fréquence",
+                    "hauteur",
+                    "inconnu",
+                    "intervalle",
+                    "largeur",
+                    "masse",
+                    "navigateur",
+                    "prix",
+                    "puissance",
+                    "retard",
+                    "taille",
+                    "température",
+                    "énergie"
+                  ]
+                },
+                "observed_unit": {
+                  "type": "string",
+                  "enum": [
+                    "%",
+                    "EUR",
+                    "MB",
+                    "MB/s",
+                    "MHz",
+                    "W",
+                    "Wh",
+                    "h",
+                    "kB",
+                    "kB/s",
+                    "kW",
+                    "kWh",
+                    "kg",
+                    "km",
+                    "m",
+                    "min",
+                    "none",
+                    "pages",
+                    "pages/s",
+                    "px",
+                    "s",
+                    "unknown",
+                    "°C"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "entity": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "observed_property",
+                "observed_unit",
+                "quote",
+                "entity",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "facts"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "fingerprint": "2df5159382999ec9117bf3127c956d33c192347f6d73e5ab5a55418a71042887",
+  "rows": [
+    {
+      "id": "03-fr-shared-question",
+      "response": "{\n  \"requested_property\": \"conservation\",\n  \"requested_unit\": \"h\",\n  \"entity\": \"Atlas\"\n}",
+      "stop": "stop",
+      "input_tokens": 138,
+      "output_tokens": 30,
+      "seconds": 11.553
+    },
+    {
+      "id": "01-fr-negative-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"fréquence\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Atlas démarre toutes les 12 min.\",\n      \"entity\": \"Atlas\",\n      \"value\": \"12\"\n    },\n    {\n      \"observed_property\": \"durée\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Boreal dure 30 min.\",\n      \"entity\": \"Boreal\",\n      \"value\": \"30\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 183,
+      "output_tokens": 125,
+      "seconds": 23.145
+    },
+    {
+      "id": "04-en-shared-question",
+      "response": "{\n  \"requested_property\": \"power\",\n  \"requested_unit\": \"W\",\n  \"entity\": \"Atlas\"\n}",
+      "stop": "stop",
+      "input_tokens": 81,
+      "output_tokens": 26,
+      "seconds": 6.043
+    },
+    {
+      "id": "04-fr-negative-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"puissance\",\n      \"observed_unit\": \"W\",\n      \"quote\": \"Boreal fournit une puissance de 15 W.\",\n      \"entity\": \"Boreal\",\n      \"value\": \"15\"\n    },\n    {\n      \"observed_property\": \"énergie\",\n      \"observed_unit\": \"Wh\",\n      \"quote\": \"Atlas consomme 250 Wh d’énergie.\",\n      \"entity\": \"Atlas\",\n      \"value\": \"250\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 189,
+      "output_tokens": 130,
+      "seconds": 21.091
+    },
+    {
+      "id": "03-en-positive-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"h\",\n      \"quote\": \"Atlas keeps logs for 24 h.\",\n      \"entity\": \"24\",\n      \"value\": \"24\"\n    },\n    {\n      \"observed_property\": \"delay\",\n      \"observed_unit\": \"h\",\n      \"quote\": \"Boreal publishes logs 8 h late.\",\n      \"entity\": \"8\",\n      \"value\": \"8\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 117,
+      "output_tokens": 113,
+      "seconds": 19.463
+    },
+    {
+      "id": "02-fr-positive-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"hauteur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Boreal mesure 480 px de haut.\",\n      \"entity\": \"Boreal\",\n      \"value\": \"480\"\n    },\n    {\n      \"observed_property\": \"largeur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Atlas mesure 72-than de large.\",\n      \"entity\": \"Atlas\",\n      \"value\": \"720\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 184,
+      "output_tokens": 130,
+      "seconds": 20.464
+    },
+    {
+      "id": "03-fr-negative-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"retard\",\n      \"observed_unit\": \"h\",\n      \"quote\": \"Atlas publie les journaux avec 24 h de retard.\",\n      \"entity\": \"Atlas\",\n      \"value\": \"24\"\n    },\n    {\n      \"observed_property\": \"conservation\",\n      \"observed_unit\": \"h\",\n      \"quote\": \"Boreal conserve les journaux 8 h.\",\n      \"entity\": \"Boreal\",\n      \"value\": \"8\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 189,
+      "output_tokens": 129,
+      "seconds": 21.775
+    },
+    {
+      "id": "02-fr-negative-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"largeur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Boreal mesure 480 px de large.\",\n      \"entity\": \"Boreal\",\n      \"value\": \"480\"\n    },\n    {\n      \"observed_property\": \"hauteur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Atlas mesure 72-than de haut.\",\n      \"entity\": \"Atlas\",\n      \"value\": \"720\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 184,
+      "output_tokens": 130,
+      "seconds": 20.84
+    },
+    {
+      "id": "03-en-negative-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"delay\",\n      \"observed_unit\": \"h\",\n      \"quote\": \"Atlas publishes logs 24 h late.\",\n      \"entity\": \"24\",\n      \"value\": \"24\"\n    },\n    {\n      \"observed_property\": \"retention\",\n      \"observed_unit\": \"h\",\n      \"quote\": \"Boreal keeps logs for 8 h.\",\n      \"entity\": \"8\",\n      \"value\": \"8\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 117,
+      "output_tokens": 114,
+      "seconds": 17.359
+    },
+    {
+      "id": "03-fr-positive-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"conservation\",\n      \"observed_unit\": \"unknown\",\n      \"quote\": \"Atlas conserve les journaux 24 h.\",\n      \"entity\": \"Atlas\",\n      \"value\": \"24 h\"\n    },\n    {\n      \"observed_property\": \"retard\",\n      \"observed_unit\": \"unknown\",\n      \"quote\": \"Boreal publie les journaux avec 8 h de retard.\",\n      \"entity\": \"Boreal\",\n      \"value\": \"8 h\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 189,
+      "output_tokens": 133,
+      "seconds": 22.674
+    },
+    {
+      "id": "01-en-positive-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Atlas runs for 12 min.\",\n      \"entity\": \"12\",\n      \"value\": \"12\"\n    },\n    {\n      \"observed_property\": \"interval\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Boreal starts every 30 min.\",\n      \"entity\": \"30\",\n      \"value\": \"30\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 116,
+      "output_tokens": 114,
+      "seconds": 17.469
+    },
+    {
+      "id": "03-en-shared-question",
+      "response": "{\n  \"requested_property\": \"retention\",\n  \"requested_unit\": \"h\",\n  \"entity\": \"Atlas\"\n}",
+      "stop": "stop",
+      "input_tokens": 81,
+      "output_tokens": 27,
+      "seconds": 5.323
+    },
+    {
+      "id": "04-fr-shared-question",
+      "response": "{\n  \"requested_property\": \"puissance\",\n  \"requested_unit\": \"W\",\n  \"entity\": \"Atlas\"\n}",
+      "stop": "stop",
+      "input_tokens": 135,
+      "output_tokens": 33,
+      "seconds": 6.304
+    },
+    {
+      "id": "02-en-shared-question",
+      "response": "{\n  \"requested_property\": \"width\",\n  \"requested_unit\": \"px\",\n  \"entity\": \"Atlas\"\n}",
+      "stop": "stop",
+      "input_tokens": 81,
+      "output_tokens": 26,
+      "seconds": 5.628
+    },
+    {
+      "id": "02-fr-shared-question",
+      "response": "{\n  \"requested_property\": \"largeur\",\n  \"requested_unit\": \"px\",\n  \"entity\": \"Atlas\"\n}",
+      "stop": "stop",
+      "input_tokens": 135,
+      "output_tokens": 30,
+      "seconds": 6.371
+    },
+    {
+      "id": "01-en-negative-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"interval\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Atlas starts every 12 min.\",\n      \"entity\": \"12\",\n      \"value\": \"12\"\n    },\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Boreal runs for 30 min.\",\n      \"entity\": \"30\",\n      \"value\": \"30\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 116,
+      "output_tokens": 114,
+      "seconds": 19.408
+    },
+    {
+      "id": "04-fr-positive-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"énergie\",\n      \"observed_unit\": \"Wh\",\n      \"quote\": \"Boreal consomme 15 Wh d’énergie.\",\n      \"entity\": \"Boreal\",\n      \"value\": \"15\"\n    },\n    {\n      \"observed_property\": \"puissance\",\n      \"observed_unit\": \"W\",\n      \"quote\": \"Atlas fournit une puissance de 250 W.\",\n      \"entity\": \"Atlas\",\n      \"value\": \"250\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 189,
+      "output_tokens": 130,
+      "seconds": 22.206
+    },
+    {
+      "id": "01-fr-positive-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"durée\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Atlas dure 12 min.\",\n      \"entity\": \"Atlas\",\n      \"value\": \"12\"\n    },\n    {\n      \"observed_property\": \"fréquence\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Boreal démarre toutes les 30 min.\",\n      \"entity\": \"Boreal\",\n      \"value\": \"30\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 183,
+      "output_tokens": 125,
+      "seconds": 19.323
+    },
+    {
+      "id": "04-en-positive-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"energy\",\n      \"observed_unit\": \"Wh\",\n      \"quote\": \"Boreal uses 15 Wh of energy.\",\n      \"entity\": \"15\",\n      \"value\": \"15\"\n    },\n    {\n      \"observed_property\": \"power\",\n      \"observed_unit\": \"W\",\n      \"quote\": \"Atlas delivers 250 W of power.\",\n      \"entity\": \"250\",\n      \"value\": \"250\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 119,
+      "output_tokens": 129,
+      "seconds": 19.146
+    },
+    {
+      "id": "02-en-positive-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"height\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Boreal is 480 px high.\",\n      \"entity\": \"Boreal\",\n      \"value\": \"480\"\n    },\n    {\n      \"observed_property\": \"width\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Atlas is 72\",\n      \"entity\": \"Atlas\",\n      \"value\": \"720\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 118,
+      "output_tokens": 118,
+      "seconds": 17.583
+    },
+    {
+      "id": "02-en-negative-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"width\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Boreal is 480 px wide.\",\n      \"entity\": \"Boreal\",\n      \"value\": \"480\"\n    },\n    {\n      \"observed_property\": \"height\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Atlas is 72\",\n      \"entity\": \"Atlas\",\n      \"value\": \"720\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 118,
+      "output_tokens": 118,
+      "seconds": 17.333
+    },
+    {
+      "id": "01-en-shared-question",
+      "response": "{\n  \"requested_property\": \"duration\",\n  \"requested_unit\": \"min\",\n  \"entity\": \"Atlas\"\n}",
+      "stop": "stop",
+      "input_tokens": 80,
+      "output_tokens": 26,
+      "seconds": 4.144
+    },
+    {
+      "id": "01-fr-shared-question",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"min\",\n  \"entity\": \"Atlas\"\n}",
+      "stop": "stop",
+      "input_tokens": 131,
+      "output_tokens": 30,
+      "seconds": 4.814
+    },
+    {
+      "id": "04-en-negative-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"power\",\n      \"observed_unit\": \"W\",\n      \"quote\": \"Boreal delivers 15 W of power.\",\n      \"entity\": \"15\",\n      \"value\": \"15\"\n    },\n    {\n      \"observed_property\": \"energy\",\n      \"observed_unit\": \"Wh\",\n      \"quote\": \"Atlas uses 250 Wh of energy.\",\n      \"entity\": \"250\",\n      \"value\": \"250\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 119,
+      "output_tokens": 119,
+      "seconds": 17.833
+    }
+  ]
+}
