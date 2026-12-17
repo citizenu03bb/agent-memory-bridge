@@ -10,6 +10,8 @@ The [E2c follow-up](E2C2.md) covers French tokenization, private local Embedding
 
 The [RRF and abstention protocol](RRF.md) separates ranking from deciding whether to show a candidate. See the [paired results](RRF_RESULTS.md).
 
+The [answerability pilot](ANSWERABILITY.md) tests whether the retrieved passage supplies the requested fact. See [local reader results](ANSWERABILITY_RESULTS.md).
+
 ## Reproduce
 
 ```sh

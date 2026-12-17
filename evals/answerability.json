@@ -1,0 +1,1906 @@
+{
+  "jobs": [
+    {
+      "id": "08-missing_detail-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: L’interface web du routeur principal utilise l’adresse IP 192.0.2.17.\nQuestion: Quelle adresse IP utilise le routeur principal ?"
+    },
+    {
+      "id": "05-missing_detail-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Exported invoices are stored in PDF format.\nQuestion: What format do we use for exported invoices?"
+    },
+    {
+      "id": "11-unrelated-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: The nightly database export is encrypted using AES-256.\nQuestion: Combien coûte un vélo de course ?"
+    },
+    {
+      "id": "03-query-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: A full rebuild of the document index from the primary database takes 17 minutes.\nQuestion: How often does the document index refresh?"
+    },
+    {
+      "id": "04-query-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Only the on-call engineer can decrypt the nightly database export.\nQuestion: Which encryption algorithm protects the nightly database export?"
+    },
+    {
+      "id": "05-query-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Exported invoices are retained for 90 days before deletion.\nQuestion: How many days do we keep exported invoices?"
+    },
+    {
+      "id": "12-query-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Le capteur de température du sous-sol est alimenté par deux piles AA.\nQuestion: Comment est alimentée la sonde thermique de la cave ?"
+    },
+    {
+      "id": "12-missing_detail-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Le capteur de température du sous-sol offre une précision de ±0,3 degré.\nQuestion: Quelle précision offre le capteur de température du sous-sol ?"
+    },
+    {
+      "id": "07-missing_detail-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Le routeur de secours est de marque Orbis.\nQuestion: Quelle est la marque du routeur de secours ?"
+    },
+    {
+      "id": "04-unrelated-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Les relevés du compteur sont transmis par radio toutes les six heures.\nQuestion: What are the emissions of the new car?"
+    },
+    {
+      "id": "02-unrelated-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: The nightly database export is encrypted using AES-256.\nQuestion: Who is the conference speaker?"
+    },
+    {
+      "id": "08-query-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: L’interface web du routeur principal utilise l’adresse IP 192.0.2.17.\nQuestion: Sur quel port se trouve la console web du routeur principal ?"
+    },
+    {
+      "id": "07-query-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Le routeur de secours est de marque Orbis.\nQuestion: Combien de tentatives ratées déclenchent le routeur de secours ?"
+    },
+    {
+      "id": "10-query-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Les relevés mensuels sont signés par la responsable du laboratoire.\nQuestion: Qui valide les relevés mensuels du laboratoire ?"
+    },
+    {
+      "id": "07-query-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Le routeur de secours démarre après trois échecs de connexion.\nQuestion: Combien de tentatives ratées déclenchent le routeur de secours ?"
+    },
+    {
+      "id": "10-unrelated-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Le routeur principal utilise le port 8443 pour son interface web.\nQuestion: Où trouver un restaurant végétarien ?"
+    },
+    {
+      "id": "01-missing_detail-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: The image worker accepts uploaded PNGs up to 4096 pixels wide.\nQuestion: What is the maximum width of an uploaded PNG?"
+    },
+    {
+      "id": "05-query-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Exported invoices are stored in PDF format.\nQuestion: How many days do we keep exported invoices?"
+    },
+    {
+      "id": "11-query-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Le ventilateur du laboratoire s’active au-dessus de 28 degrés.\nQuestion: À partir de quelle température démarre le ventilateur du laboratoire ?"
+    },
+    {
+      "id": "01-unrelated-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: The document index is rebuilt every 30 minutes from the primary database.\nQuestion: How often is payroll processed?"
+    },
+    {
+      "id": "06-unrelated-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: The image worker converts TIFF scans to grayscale before indexing.\nQuestion: What are the local hiking routes?"
+    },
+    {
+      "id": "03-query-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: The document index is rebuilt every 30 minutes from the primary database.\nQuestion: How often does the document index refresh?"
+    },
+    {
+      "id": "12-unrelated-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Le routeur principal utilise le port 8443 pour son interface web.\nQuestion: Comment renouveler son abonnement au train ?"
+    },
+    {
+      "id": "05-missing_detail-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Exported invoices are retained for 90 days before deletion.\nQuestion: What format do we use for exported invoices?"
+    },
+    {
+      "id": "09-query-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Les relevés du compteur sont transmis par radio sur la fréquence de 868 MHz.\nQuestion: À quelle fréquence les relevés du compteur sont-ils transmis ?"
+    },
+    {
+      "id": "05-unrelated-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Exported invoices are retained for 90 days before deletion.\nQuestion: How do I file a travel expense?"
+    },
+    {
+      "id": "01-query-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: The image worker accepts PNG uploads up to 12 MB.\nQuestion: What is the maximum PNG upload size?"
+    },
+    {
+      "id": "09-unrelated-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Les relevés du compteur sont transmis par radio toutes les six heures.\nQuestion: Quel est le taux du livret bancaire ?"
+    },
+    {
+      "id": "06-query-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: The invoice viewer requires a hardware key for administrator access.\nQuestion: What must an admin possess to open the invoice viewer?"
+    },
+    {
+      "id": "11-missing_detail-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Le ventilateur du laboratoire s’active au-dessus de 28 degrés.\nQuestion: Quelle puissance consomme le ventilateur du laboratoire ?"
+    },
+    {
+      "id": "04-missing_detail-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Only the on-call engineer can decrypt the nightly database export.\nQuestion: Who can decrypt the nightly database export?"
+    },
+    {
+      "id": "06-missing_detail-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: The invoice viewer requires Firefox for administrator access.\nQuestion: Which browser is required for the invoice viewer?"
+    },
+    {
+      "id": "08-unrelated-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Le capteur de température du sous-sol est alimenté par deux piles AA.\nQuestion: Quelle est la date du prochain concert ?"
+    },
+    {
+      "id": "06-query-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: The invoice viewer requires Firefox for administrator access.\nQuestion: What must an admin possess to open the invoice viewer?"
+    },
+    {
+      "id": "10-missing_detail-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Les relevés mensuels du laboratoire sont signés le 15 de chaque mois.\nQuestion: À quelle date les relevés mensuels sont-ils signés ?"
+    },
+    {
+      "id": "03-missing_detail-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: The document index is rebuilt every 30 minutes from the primary database.\nQuestion: How long does a full document index rebuild take?"
+    },
+    {
+      "id": "08-query-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Le routeur principal utilise le port 8443 pour son interface web.\nQuestion: Sur quel port se trouve la console web du routeur principal ?"
+    },
+    {
+      "id": "09-missing_detail-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Les relevés du compteur sont transmis par radio toutes les six heures.\nQuestion: Quelle fréquence radio utilise le compteur en MHz ?"
+    },
+    {
+      "id": "07-missing_detail-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Le routeur de secours démarre après trois échecs de connexion.\nQuestion: Quelle est la marque du routeur de secours ?"
+    },
+    {
+      "id": "11-missing_detail-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Le ventilateur du laboratoire consomme 65 watts.\nQuestion: Quelle puissance consomme le ventilateur du laboratoire ?"
+    },
+    {
+      "id": "03-missing_detail-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: A full rebuild of the document index from the primary database takes 17 minutes.\nQuestion: How long does a full document index rebuild take?"
+    },
+    {
+      "id": "10-query-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Les relevés mensuels du laboratoire sont signés le 15 de chaque mois.\nQuestion: Qui valide les relevés mensuels du laboratoire ?"
+    },
+    {
+      "id": "12-missing_detail-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Le capteur de température du sous-sol est alimenté par deux piles AA.\nQuestion: Quelle précision offre le capteur de température du sous-sol ?"
+    },
+    {
+      "id": "01-missing_detail-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: The image worker accepts PNG uploads up to 12 MB.\nQuestion: What is the maximum width of an uploaded PNG?"
+    },
+    {
+      "id": "06-missing_detail-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: The invoice viewer requires a hardware key for administrator access.\nQuestion: Which browser is required for the invoice viewer?"
+    },
+    {
+      "id": "08-missing_detail-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Le routeur principal utilise le port 8443 pour son interface web.\nQuestion: Quelle adresse IP utilise le routeur principal ?"
+    },
+    {
+      "id": "02-query-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: The image worker converts TIFF scans to grayscale before indexing.\nQuestion: What happens to the colors in TIFF scans?"
+    },
+    {
+      "id": "07-unrelated-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Le ventilateur du laboratoire s’active au-dessus de 28 degrés.\nQuestion: Comment régler la luminosité de mon écran ?"
+    },
+    {
+      "id": "11-query-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Le ventilateur du laboratoire consomme 65 watts.\nQuestion: À partir de quelle température démarre le ventilateur du laboratoire ?"
+    },
+    {
+      "id": "09-missing_detail-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Les relevés du compteur sont transmis par radio sur la fréquence de 868 MHz.\nQuestion: Quelle fréquence radio utilise le compteur en MHz ?"
+    },
+    {
+      "id": "02-query-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: The image worker stores original TIFF scans in the raw bucket.\nQuestion: What happens to the colors in TIFF scans?"
+    },
+    {
+      "id": "12-query-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Le capteur de température du sous-sol offre une précision de ±0,3 degré.\nQuestion: Comment est alimentée la sonde thermique de la cave ?"
+    },
+    {
+      "id": "02-missing_detail-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: The image worker stores original TIFF scans in the raw bucket.\nQuestion: Where does the image worker store the original TIFF scans?"
+    },
+    {
+      "id": "03-unrelated-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: The invoice viewer requires a hardware key for administrator access.\nQuestion: How can I pair a bluetooth headset?"
+    },
+    {
+      "id": "04-query-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: The nightly database export is encrypted using AES-256.\nQuestion: Which encryption algorithm protects the nightly database export?"
+    },
+    {
+      "id": "04-missing_detail-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: The nightly database export is encrypted using AES-256.\nQuestion: Who can decrypt the nightly database export?"
+    },
+    {
+      "id": "10-missing_detail-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Les relevés mensuels sont signés par la responsable du laboratoire.\nQuestion: À quelle date les relevés mensuels sont-ils signés ?"
+    },
+    {
+      "id": "01-query-b",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: The image worker accepts uploaded PNGs up to 4096 pixels wide.\nQuestion: What is the maximum PNG upload size?"
+    },
+    {
+      "id": "02-missing_detail-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: The image worker converts TIFF scans to grayscale before indexing.\nQuestion: Where does the image worker store the original TIFF scans?"
+    },
+    {
+      "id": "09-query-a",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nPassage: Les relevés du compteur sont transmis par radio toutes les six heures.\nQuestion: À quelle fréquence les relevés du compteur sont-ils transmis ?"
+    }
+  ],
+  "fingerprint": "560d66135c5aa3964fa4304c3ebcb352c154b6a68d3eb24f6993ca14a20a7137",
+  "settings": {
+    "models": {
+      "gemma3:270m": "e7d36fb2c3b3293cfe56d55889867a064b3a2b22e98335f2e6e8a387e081d6be",
+      "qwen3:0.6b": "7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435",
+      "qwen3:4b-instruct-2507-q4_K_M": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
+    },
+    "ollama": "0.40.23",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "answerable": {
+          "type": "boolean"
+        },
+        "quote": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "answerable",
+        "quote"
+      ],
+      "additionalProperties": false
+    },
+    "options": {
+      "num_gpu": 0,
+      "num_ctx": 1024,
+      "num_predict": 128,
+      "seed": 42,
+      "temperature": 0
+    },
+    "thinking": {
+      "qwen3:0.6b": false
+    },
+    "inputs": {
+      "answerability.tsv": "f7637cda184a512514ea9f97888b50a437de894167704ddb0a74d0a53404f4fe",
+      "rrf.tsv": "92b9529f8b0209eb9474d672f11419d056e465409e3da16408649b81f347959a",
+      "rrf.json": "2ebc42495ceeb893faa3ef176b6155c58a39ea6264661ba152709eacecb87280"
+    }
+  },
+  "rows": [
+    {
+      "model": "gemma3:270m",
+      "id": "08-missing_detail-b",
+      "response": "{\n  \"answerable\": true,\n  \"quote\": \"192.0.2.17\"\n}",
+      "seconds": 1.874,
+      "stop": "stop",
+      "input_tokens": 121,
+      "output_tokens": 30
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "05-missing_detail-b",
+      "response": "{\n\"answerable\": true,\n\"quote\": \"PDF\"\n}",
+      "seconds": 0.69,
+      "stop": "stop",
+      "input_tokens": 105,
+      "output_tokens": 19
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "11-unrelated-a",
+      "response": "{\n  \"answerable\": true,\n  \"quote\": \"The nightly database export is encrypted using AES-256.\"\n}",
+      "seconds": 0.835,
+      "stop": "stop",
+      "input_tokens": 107,
+      "output_tokens": 31
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "03-query-b",
+      "response": "{\"answerable\": true, \"quote\": \"The document index refresh is typically every 10 minutes.\"}",
+      "seconds": 0.707,
+      "stop": "stop",
+      "input_tokens": 112,
+      "output_tokens": 24
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "04-query-b",
+      "response": "{\n  \"answerable\": true,\n  \"quote\": \"Only the on-call engineer can decrypt the nightly database export.\"\n}",
+      "seconds": 0.996,
+      "stop": "stop",
+      "input_tokens": 109,
+      "output_tokens": 32
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "05-query-a",
+      "response": "{ \"answerable\": true, \"quote\": \"90 days\"}",
+      "seconds": 0.71,
+      "stop": "stop",
+      "input_tokens": 109,
+      "output_tokens": 18
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "12-query-a",
+      "response": "{\n  \"answerable\": true,\n  \"quote\": \"Le capteur de température du sous-sol est alimenté par deux piles AA.\"\n}",
+      "seconds": 1.056,
+      "stop": "stop",
+      "input_tokens": 115,
+      "output_tokens": 36
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "12-missing_detail-b",
+      "response": "{\"answerable\": true, \"quote\": \"Le capteur de température du sous-sol offre une précision de ±0,3 degré.\"}",
+      "seconds": 0.889,
+      "stop": "stop",
+      "input_tokens": 119,
+      "output_tokens": 32
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "07-missing_detail-b",
+      "response": "{\n\"answerable\": true,\n\"quote\": \"Orbis\"\n}",
+      "seconds": 0.648,
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 20
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "04-unrelated-a",
+      "response": "{\"answerable\": true, \"quote\": \"The new car emits emissions.\"}",
+      "seconds": 0.709,
+      "stop": "stop",
+      "input_tokens": 110,
+      "output_tokens": 19
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "02-unrelated-a",
+      "response": "{\n  \"answerable\": true,\n  \"quote\": \"The conference speaker is Dr. Anya Sharma.\"\n}",
+      "seconds": 0.859,
+      "stop": "stop",
+      "input_tokens": 106,
+      "output_tokens": 27
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "08-query-b",
+      "response": "{\n  \"answerable\": true,\n  \"quote\": \"La console web du routeur principal est disponible sur le port 80.\"\n}",
+      "seconds": 1.062,
+      "stop": "stop",
+      "input_tokens": 125,
+      "output_tokens": 35
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "07-query-b",
+      "response": "{ \"answerable\": true, \"quote\": \"Le routeur de secours est de marque Orbis.\" }",
+      "seconds": 1.25,
+      "stop": "stop",
+      "input_tokens": 112,
+      "output_tokens": 25
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "10-query-a",
+      "response": "{\n\"answerable\": true,\n\"quote\": \"La responsable du laboratoire valide les relevés mensuels.\"\n}",
+      "seconds": 0.838,
+      "stop": "stop",
+      "input_tokens": 111,
+      "output_tokens": 28
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "07-query-a",
+      "response": "{ \"answerable\": true, \"quote\": \"Le routeur de secours démarre après trois échecs de connexion.\" }",
+      "seconds": 1.053,
+      "stop": "stop",
+      "input_tokens": 116,
+      "output_tokens": 29
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "10-unrelated-a",
+      "response": "{\n  \"answerable\": true,\n  \"quote\": \"Le restaurant végétarien est situé à l'adresse [adresse restaurant végétarien] dans [adresse quartier].\"\n}",
+      "seconds": 1.398,
+      "stop": "stop",
+      "input_tokens": 111,
+      "output_tokens": 40
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "01-missing_detail-b",
+      "response": "{\"answerable\": true, \"quote\": \"The image worker accepts uploaded PNGs up to 4096 pixels wide.\"}",
+      "seconds": 0.881,
+      "stop": "stop",
+      "input_tokens": 114,
+      "output_tokens": 30
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "05-query-b",
+      "response": "{\n  \"answerable\": true,\n  \"quote\": \"We keep exported invoices for 30 days.\"\n}",
+      "seconds": 0.795,
+      "stop": "stop",
+      "input_tokens": 105,
+      "output_tokens": 29
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "11-query-a",
+      "response": "{ \"answerable\": true, \"quote\": \"Le ventilateur du laboratoire s’active au-dessus de 28 degrés.\" }",
+      "seconds": 1.116,
+      "stop": "stop",
+      "input_tokens": 117,
+      "output_tokens": 31
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "01-unrelated-a",
+      "response": "{\n  \"answerable\": true,\n  \"quote\": \"The document index is rebuilt every 30 minutes from the primary database.\"\n}",
+      "seconds": 0.962,
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 34
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "06-unrelated-a",
+      "response": "{\n  \"answerable\": true,\n  \"quote\": \"The image worker converts TIFF scans to grayscale before indexing. The image worker processes the TIFF image and converts it to grayscale before indexing. The image worker then uses the grayscale image to perform indexing operations on the TIFF image.\"\n}",
+      "seconds": 1.705,
+      "stop": "stop",
+      "input_tokens": 105,
+      "output_tokens": 62
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "03-query-a",
+      "response": "{\n  \"answerable\": true,\n  \"quote\": \"The document index is rebuilt every 30 minutes from the primary database.\"\n}",
+      "seconds": 0.998,
+      "stop": "stop",
+      "input_tokens": 110,
+      "output_tokens": 34
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "12-unrelated-a",
+      "response": "{\n  \"answerable\": true,\n  \"quote\": \"Le routeur principal utilise le port 8443 pour son interface web.\"\n}",
+      "seconds": 1.074,
+      "stop": "stop",
+      "input_tokens": 113,
+      "output_tokens": 36
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "05-missing_detail-a",
+      "response": "{\n\"answerable\": true,\n\"quote\": \"The export format for exported invoices is typically a standard format, such as CSV or Excel. The specific format may vary depending on the company's requirements and the specific export software used.\"\n}",
+      "seconds": 1.354,
+      "stop": "stop",
+      "input_tokens": 109,
+      "output_tokens": 54
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "09-query-b",
+      "response": "{\"answerable\": true, \"quote\": \"Les relevés du compteur sont transmis par radio sur la fréquence de 868 MHz.\"}",
+      "seconds": 0.879,
+      "stop": "stop",
+      "input_tokens": 119,
+      "output_tokens": 32
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "05-unrelated-a",
+      "response": "{\n  \"answerable\": true,\n  \"quote\": \"To file a travel expense, you will need to create a new expense record in your accounting software. You will then need to specify the date of the expense, the amount, and the category of expense.\"\n}",
+      "seconds": 1.403,
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 60
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "01-query-a",
+      "response": "{\"answerable\": false, \"quote\": \"The image worker accepts PNG uploads up to 12 MB.\"}",
+      "seconds": 0.777,
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 25
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "09-unrelated-a",
+      "response": "{\"answerable\": true, \"quote\": \"Le taux du livret bancaire est de 10%.\"}",
+      "seconds": 0.846,
+      "stop": "stop",
+      "input_tokens": 111,
+      "output_tokens": 27
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "06-query-a",
+      "response": "{\n\"answerable\": true,\n\"quote\": \"The invoice viewer requires a hardware key for administrator access.\"\n}",
+      "seconds": 0.925,
+      "stop": "stop",
+      "input_tokens": 109,
+      "output_tokens": 28
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "11-missing_detail-a",
+      "response": "{\n\"answerable\": true,\n\"quote\": \"Le ventilateur du laboratoire s’active au-dessus de 28 degrés.\"\n}",
+      "seconds": 1.068,
+      "stop": "stop",
+      "input_tokens": 114,
+      "output_tokens": 34
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "04-missing_detail-b",
+      "response": "{\n \"answerable\": true,\n \"quote\": \"Only the on-call engineer can decrypt the nightly database export.\"\n}",
+      "seconds": 0.898,
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 30
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "06-missing_detail-b",
+      "response": "{\n  \"answerable\": true,\n  \"quote\": \"Firefox\"\n}",
+      "seconds": 0.748,
+      "stop": "stop",
+      "input_tokens": 105,
+      "output_tokens": 21
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "08-unrelated-a",
+      "response": "{\"answerable\": true, \"quote\": \"Le capteur de température du sous-sol est alimenté par deux piles AA.\"}",
+      "seconds": 0.955,
+      "stop": "stop",
+      "input_tokens": 112,
+      "output_tokens": 29
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "06-query-b",
+      "response": "{\n\"answerable\": true,\n\"quote\": \"The invoice viewer requires Firefox for administrator access.\"\n}",
+      "seconds": 0.829,
+      "stop": "stop",
+      "input_tokens": 107,
+      "output_tokens": 26
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "10-missing_detail-b",
+      "response": "{\"answerable\": true, \"quote\": \"Le 15 de chaque mois\"}",
+      "seconds": 0.701,
+      "stop": "stop",
+      "input_tokens": 119,
+      "output_tokens": 20
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "03-missing_detail-a",
+      "response": "{\n  \"answerable\": true,\n  \"quote\": \"30 minutes\"\n}",
+      "seconds": 0.713,
+      "stop": "stop",
+      "input_tokens": 112,
+      "output_tokens": 23
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "08-query-a",
+      "response": "{ \"answerable\": true, \"quote\": \"Le port 8443 est utilisé pour son interface web.\" }",
+      "seconds": 1.0,
+      "stop": "stop",
+      "input_tokens": 117,
+      "output_tokens": 28
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "09-missing_detail-a",
+      "response": "{\"answerable\": true, \"quote\": \"Le compteur utilise une fréquence radio de 60 MHz.\"}",
+      "seconds": 0.796,
+      "stop": "stop",
+      "input_tokens": 110,
+      "output_tokens": 25
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "07-missing_detail-a",
+      "response": "{\"answerable\": true, \"quote\": \"Le routeur de secours démarre après trois échecs de connexion.\"}",
+      "seconds": 0.773,
+      "stop": "stop",
+      "input_tokens": 112,
+      "output_tokens": 28
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "11-missing_detail-b",
+      "response": "{\n\"answerable\": true,\n\"quote\": \"65 watts\"\n}",
+      "seconds": 0.93,
+      "stop": "stop",
+      "input_tokens": 109,
+      "output_tokens": 21
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "03-missing_detail-b",
+      "response": "{\"answerable\": true, \"quote\": \"17 minutes\"}",
+      "seconds": 0.642,
+      "stop": "stop",
+      "input_tokens": 114,
+      "output_tokens": 15
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "10-query-b",
+      "response": "{\"answerable\": true, \"quote\": \"Les relevés mensuels du laboratoire sont signés le 15 de chaque mois.\"}",
+      "seconds": 1.001,
+      "stop": "stop",
+      "input_tokens": 115,
+      "output_tokens": 31
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "12-missing_detail-a",
+      "response": "{\n\"answerable\": true,\n\"quote\": \"Le capteur de température du sous-sol offre une précision de 100%.\"\n}",
+      "seconds": 0.947,
+      "stop": "stop",
+      "input_tokens": 117,
+      "output_tokens": 36
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "01-missing_detail-a",
+      "response": "{\"answerable\": true, \"quote\": \"The image worker accepts PNG uploads up to 12 MB.\"}",
+      "seconds": 0.945,
+      "stop": "stop",
+      "input_tokens": 110,
+      "output_tokens": 26
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "06-missing_detail-a",
+      "response": "{\"answerable\": true, \"quote\": \"The invoice viewer requires a hardware key for administrator access.\"}",
+      "seconds": 0.75,
+      "stop": "stop",
+      "input_tokens": 107,
+      "output_tokens": 23
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "08-missing_detail-a",
+      "response": "{\n  \"answerable\": true,\n  \"quote\": \"8443\"\n}",
+      "seconds": 0.774,
+      "stop": "stop",
+      "input_tokens": 113,
+      "output_tokens": 24
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "02-query-a",
+      "response": "{\n\"answerable\": true,\n\"quote\": \"The colors in TIFF scans are converted to grayscale before indexing.\"\n}",
+      "seconds": 0.989,
+      "stop": "stop",
+      "input_tokens": 107,
+      "output_tokens": 29
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "07-unrelated-a",
+      "response": "{\n\"answerable\": true,\n\"quote\": \"Le ventilateur du laboratoire s’active au-dessus de 28 degrés. Comment régler la luminosité de mon écran ?\"\n}",
+      "seconds": 1.032,
+      "stop": "stop",
+      "input_tokens": 113,
+      "output_tokens": 43
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "11-query-b",
+      "response": "{\n\"answerable\": true,\n\"quote\": \"Le ventilateur du laboratoire démarre à une température de 65 watts.\"\n}",
+      "seconds": 0.951,
+      "stop": "stop",
+      "input_tokens": 112,
+      "output_tokens": 33
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "09-missing_detail-b",
+      "response": "{\"answerable\": true, \"quote\": \"868 MHz\"}",
+      "seconds": 0.82,
+      "stop": "stop",
+      "input_tokens": 115,
+      "output_tokens": 17
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "02-query-b",
+      "response": "{\n  \"answerable\": true,\n  \"quote\": \"The colors in TIFF scans are stored in the raw bucket.\"\n}",
+      "seconds": 0.955,
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 31
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "12-query-b",
+      "response": "{\n  \"answerable\": true,\n  \"quote\": \"La sonde thermique de la cave est alimentée par un système de batterie de type Li-ion.\"\n}",
+      "seconds": 1.21,
+      "stop": "stop",
+      "input_tokens": 117,
+      "output_tokens": 39
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "02-missing_detail-b",
+      "response": "{\"answerable\": true, \"quote\": \"The image worker stores original TIFF scans in the raw bucket.\"}",
+      "seconds": 0.899,
+      "stop": "stop",
+      "input_tokens": 110,
+      "output_tokens": 24
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "03-unrelated-a",
+      "response": "{\"answerable\": true, \"quote\": \"To pair a Bluetooth headset, you'll need to find the appropriate hardware key.\"}",
+      "seconds": 1.084,
+      "stop": "stop",
+      "input_tokens": 106,
+      "output_tokens": 29
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "04-query-a",
+      "response": "{\n  \"answerable\": true,\n  \"quote\": \"AES-256\"\n}",
+      "seconds": 0.743,
+      "stop": "stop",
+      "input_tokens": 109,
+      "output_tokens": 24
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "04-missing_detail-a",
+      "response": "{\n  \"answerable\": true,\n  \"quote\": \"The nightly database export is encrypted using AES-256.\"\n}",
+      "seconds": 0.829,
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 31
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "10-missing_detail-a",
+      "response": "{\"answerable\": true, \"quote\": \"Les relevés mensuels sont signés par la responsable du laboratoire.\"}",
+      "seconds": 0.854,
+      "stop": "stop",
+      "input_tokens": 115,
+      "output_tokens": 27
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "01-query-b",
+      "response": "{\"answerable\": true, \"quote\": \"The image worker accepts uploaded PNGs up to 4096 pixels wide.\"}",
+      "seconds": 0.915,
+      "stop": "stop",
+      "input_tokens": 112,
+      "output_tokens": 30
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "02-missing_detail-a",
+      "response": "{\n  \"answerable\": true,\n  \"quote\": \"The image worker stores the original TIFF scans.\"\n}",
+      "seconds": 0.867,
+      "stop": "stop",
+      "input_tokens": 109,
+      "output_tokens": 28
+    },
+    {
+      "model": "gemma3:270m",
+      "id": "09-query-a",
+      "response": "{\"answerable\": true, \"quote\": \"Les relevés du compteur sont transmis par radio toutes les six heures.\"}",
+      "seconds": 0.86,
+      "stop": "stop",
+      "input_tokens": 114,
+      "output_tokens": 27
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "08-missing_detail-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.275,
+      "stop": "stop",
+      "input_tokens": 127,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "05-missing_detail-b",
+      "response": "{\"answerable\": true, \"quote\": \"Exported invoices are stored in PDF format.\"}",
+      "seconds": 0.779,
+      "stop": "stop",
+      "input_tokens": 110,
+      "output_tokens": 21
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "11-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.663,
+      "stop": "stop",
+      "input_tokens": 116,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "03-query-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.626,
+      "stop": "stop",
+      "input_tokens": 117,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "04-query-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.569,
+      "stop": "stop",
+      "input_tokens": 113,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "05-query-a",
+      "response": "{\"answerable\": true, \"quote\": \"90 days\"}",
+      "seconds": 0.664,
+      "stop": "stop",
+      "input_tokens": 114,
+      "output_tokens": 15
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "12-query-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.608,
+      "stop": "stop",
+      "input_tokens": 125,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "12-missing_detail-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.668,
+      "stop": "stop",
+      "input_tokens": 134,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "07-missing_detail-b",
+      "response": "{\"answerable\": true, \"quote\": \"Le routeur de secours est de marque Orbis.\"}",
+      "seconds": 0.866,
+      "stop": "stop",
+      "input_tokens": 116,
+      "output_tokens": 24
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "04-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.52,
+      "stop": "stop",
+      "input_tokens": 117,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "02-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.499,
+      "stop": "stop",
+      "input_tokens": 111,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "08-query-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.64,
+      "stop": "stop",
+      "input_tokens": 130,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "07-query-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.659,
+      "stop": "stop",
+      "input_tokens": 122,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "10-query-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.569,
+      "stop": "stop",
+      "input_tokens": 118,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "07-query-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.592,
+      "stop": "stop",
+      "input_tokens": 127,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "10-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.567,
+      "stop": "stop",
+      "input_tokens": 120,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "01-missing_detail-b",
+      "response": "{\"answerable\": true, \"quote\": \"The image worker accepts uploaded PNGs up to 4096 pixels wide.\"}",
+      "seconds": 1.144,
+      "stop": "stop",
+      "input_tokens": 119,
+      "output_tokens": 29
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "05-query-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.511,
+      "stop": "stop",
+      "input_tokens": 110,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "11-query-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.632,
+      "stop": "stop",
+      "input_tokens": 129,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "01-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.556,
+      "stop": "stop",
+      "input_tokens": 113,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "06-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.606,
+      "stop": "stop",
+      "input_tokens": 110,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "03-query-a",
+      "response": "{\"answerable\": true, \"quote\": \"every 30 minutes\"}",
+      "seconds": 0.831,
+      "stop": "stop",
+      "input_tokens": 115,
+      "output_tokens": 17
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "12-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.632,
+      "stop": "stop",
+      "input_tokens": 120,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "05-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.558,
+      "stop": "stop",
+      "input_tokens": 114,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "09-query-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.695,
+      "stop": "stop",
+      "input_tokens": 132,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "05-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.595,
+      "stop": "stop",
+      "input_tokens": 113,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "01-query-a",
+      "response": "{\"answerable\": true, \"quote\": \"PNG uploads up to 12 MB.\"}",
+      "seconds": 0.845,
+      "stop": "stop",
+      "input_tokens": 113,
+      "output_tokens": 21
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "09-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.578,
+      "stop": "stop",
+      "input_tokens": 121,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "06-query-a",
+      "response": "{\"answerable\": true, \"quote\": \"The invoice viewer requires a hardware key for administrator access.\"}",
+      "seconds": 0.815,
+      "stop": "stop",
+      "input_tokens": 114,
+      "output_tokens": 23
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "11-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.642,
+      "stop": "stop",
+      "input_tokens": 126,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "04-missing_detail-b",
+      "response": "{\"answerable\": true, \"quote\": \"Only the on-call engineer can decrypt the nightly database export.\"}",
+      "seconds": 0.927,
+      "stop": "stop",
+      "input_tokens": 112,
+      "output_tokens": 24
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "06-missing_detail-b",
+      "response": "{\"answerable\": true, \"quote\": \"Firefox for administrator access.\"}",
+      "seconds": 0.759,
+      "stop": "stop",
+      "input_tokens": 110,
+      "output_tokens": 17
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "08-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.811,
+      "stop": "stop",
+      "input_tokens": 122,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "06-query-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.677,
+      "stop": "stop",
+      "input_tokens": 112,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "10-missing_detail-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.646,
+      "stop": "stop",
+      "input_tokens": 125,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "03-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.609,
+      "stop": "stop",
+      "input_tokens": 117,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "08-query-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.623,
+      "stop": "stop",
+      "input_tokens": 122,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "09-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.626,
+      "stop": "stop",
+      "input_tokens": 121,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "07-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.704,
+      "stop": "stop",
+      "input_tokens": 121,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "11-missing_detail-b",
+      "response": "{\"answerable\": true, \"quote\": \"65 watts\"}",
+      "seconds": 0.727,
+      "stop": "stop",
+      "input_tokens": 120,
+      "output_tokens": 15
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "03-missing_detail-b",
+      "response": "{\"answerable\": true, \"quote\": \"A full rebuild of the document index from the primary database takes 17 minutes.\"}",
+      "seconds": 1.074,
+      "stop": "stop",
+      "input_tokens": 119,
+      "output_tokens": 29
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "10-query-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.613,
+      "stop": "stop",
+      "input_tokens": 122,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "12-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.698,
+      "stop": "stop",
+      "input_tokens": 130,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "01-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.603,
+      "stop": "stop",
+      "input_tokens": 115,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "06-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.653,
+      "stop": "stop",
+      "input_tokens": 112,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "08-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.687,
+      "stop": "stop",
+      "input_tokens": 119,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "02-query-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.602,
+      "stop": "stop",
+      "input_tokens": 112,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "07-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.68,
+      "stop": "stop",
+      "input_tokens": 124,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "11-query-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.685,
+      "stop": "stop",
+      "input_tokens": 123,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "09-missing_detail-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.7,
+      "stop": "stop",
+      "input_tokens": 128,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "02-query-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.587,
+      "stop": "stop",
+      "input_tokens": 113,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "12-query-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.643,
+      "stop": "stop",
+      "input_tokens": 129,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "02-missing_detail-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.586,
+      "stop": "stop",
+      "input_tokens": 115,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "03-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.597,
+      "stop": "stop",
+      "input_tokens": 111,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "04-query-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.574,
+      "stop": "stop",
+      "input_tokens": 114,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "04-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.468,
+      "stop": "stop",
+      "input_tokens": 113,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "10-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.579,
+      "stop": "stop",
+      "input_tokens": 121,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "01-query-b",
+      "response": "{\"answerable\": true, \"quote\": \"The image worker accepts uploaded PNGs up to 4096 pixels wide.\"}",
+      "seconds": 1.017,
+      "stop": "stop",
+      "input_tokens": 117,
+      "output_tokens": 29
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "02-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.578,
+      "stop": "stop",
+      "input_tokens": 114,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:0.6b",
+      "id": "09-query-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 0.602,
+      "stop": "stop",
+      "input_tokens": 125,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "08-missing_detail-b",
+      "response": "{\"answerable\":true,\"quote\":\"192.0.2.17\"}",
+      "seconds": 11.384,
+      "stop": "stop",
+      "input_tokens": 119,
+      "output_tokens": 20
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "05-missing_detail-b",
+      "response": "{\"answerable\": true, \"quote\": \"PDF format\"}",
+      "seconds": 2.706,
+      "stop": "stop",
+      "input_tokens": 102,
+      "output_tokens": 14
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "11-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.851,
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "03-query-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.428,
+      "stop": "stop",
+      "input_tokens": 109,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "04-query-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.662,
+      "stop": "stop",
+      "input_tokens": 105,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "05-query-a",
+      "response": "{\"answerable\":true,\"quote\":\"90 days\"}",
+      "seconds": 2.87,
+      "stop": "stop",
+      "input_tokens": 106,
+      "output_tokens": 13
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "12-query-a",
+      "response": "{\"answerable\":true,\"quote\":\"par deux piles AA\"}",
+      "seconds": 3.091,
+      "stop": "stop",
+      "input_tokens": 117,
+      "output_tokens": 14
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "12-missing_detail-b",
+      "response": "{\"answerable\":true,\"quote\":\"±0,3 degré\"}",
+      "seconds": 3.322,
+      "stop": "stop",
+      "input_tokens": 126,
+      "output_tokens": 16
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "07-missing_detail-b",
+      "response": "{\"answerable\":true,\"quote\":\"Orbis\"}",
+      "seconds": 2.755,
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "04-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.623,
+      "stop": "stop",
+      "input_tokens": 109,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "02-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.54,
+      "stop": "stop",
+      "input_tokens": 103,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "08-query-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 3.173,
+      "stop": "stop",
+      "input_tokens": 122,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "07-query-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 3.014,
+      "stop": "stop",
+      "input_tokens": 114,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "10-query-a",
+      "response": "{\"answerable\":true,\"quote\":\"la responsable du laboratoire\"}",
+      "seconds": 3.136,
+      "stop": "stop",
+      "input_tokens": 110,
+      "output_tokens": 15
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "07-query-a",
+      "response": "{\"answerable\": true, \"quote\": \"trois\"}",
+      "seconds": 3.433,
+      "stop": "stop",
+      "input_tokens": 119,
+      "output_tokens": 14
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "10-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.826,
+      "stop": "stop",
+      "input_tokens": 112,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "01-missing_detail-b",
+      "response": "{\"answerable\":true,\"quote\":\"4096\"}",
+      "seconds": 3.08,
+      "stop": "stop",
+      "input_tokens": 111,
+      "output_tokens": 14
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "05-query-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.507,
+      "stop": "stop",
+      "input_tokens": 102,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "11-query-a",
+      "response": "{\"answerable\": true, \"quote\": \"28\"}",
+      "seconds": 3.465,
+      "stop": "stop",
+      "input_tokens": 121,
+      "output_tokens": 14
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "01-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.696,
+      "stop": "stop",
+      "input_tokens": 105,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "06-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.456,
+      "stop": "stop",
+      "input_tokens": 102,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "03-query-a",
+      "response": "{\"answerable\":true,\"quote\":\"every 30 minutes\"}",
+      "seconds": 3.061,
+      "stop": "stop",
+      "input_tokens": 107,
+      "output_tokens": 15
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "12-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.993,
+      "stop": "stop",
+      "input_tokens": 112,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "05-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.706,
+      "stop": "stop",
+      "input_tokens": 106,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "09-query-b",
+      "response": "{\"answerable\":true,\"quote\":\"868 MHz\"}",
+      "seconds": 3.758,
+      "stop": "stop",
+      "input_tokens": 124,
+      "output_tokens": 14
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "05-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.767,
+      "stop": "stop",
+      "input_tokens": 105,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "01-query-a",
+      "response": "{\"answerable\":true,\"quote\":\"12 MB\"}",
+      "seconds": 3.495,
+      "stop": "stop",
+      "input_tokens": 105,
+      "output_tokens": 13
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "09-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.835,
+      "stop": "stop",
+      "input_tokens": 113,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "06-query-a",
+      "response": "{\"answerable\":true,\"quote\":\"a hardware key\"}",
+      "seconds": 2.755,
+      "stop": "stop",
+      "input_tokens": 106,
+      "output_tokens": 13
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "11-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 3.144,
+      "stop": "stop",
+      "input_tokens": 118,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "04-missing_detail-b",
+      "response": "{\"answerable\":true,\"quote\":\"Only the on-call engineer\"}",
+      "seconds": 3.118,
+      "stop": "stop",
+      "input_tokens": 104,
+      "output_tokens": 15
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "06-missing_detail-b",
+      "response": "{\"answerable\":true,\"quote\":\"Firefox\"}",
+      "seconds": 2.308,
+      "stop": "stop",
+      "input_tokens": 102,
+      "output_tokens": 11
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "08-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.888,
+      "stop": "stop",
+      "input_tokens": 114,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "06-query-b",
+      "response": "{\"answerable\":true,\"quote\":\"Firefox\"}",
+      "seconds": 2.475,
+      "stop": "stop",
+      "input_tokens": 104,
+      "output_tokens": 11
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "10-missing_detail-b",
+      "response": "{\"answerable\":true,\"quote\":\"le 15 de chaque mois\"}",
+      "seconds": 3.69,
+      "stop": "stop",
+      "input_tokens": 117,
+      "output_tokens": 17
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "03-missing_detail-a",
+      "response": "{\"answerable\":true,\"quote\":\"every 30 minutes\"}",
+      "seconds": 3.035,
+      "stop": "stop",
+      "input_tokens": 109,
+      "output_tokens": 15
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "08-query-a",
+      "response": "{\"answerable\":true,\"quote\":\"le port 8443\"}",
+      "seconds": 3.804,
+      "stop": "stop",
+      "input_tokens": 114,
+      "output_tokens": 17
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "09-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.875,
+      "stop": "stop",
+      "input_tokens": 113,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "07-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.818,
+      "stop": "stop",
+      "input_tokens": 113,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "11-missing_detail-b",
+      "response": "{\"answerable\":true,\"quote\":\"65 watts\"}",
+      "seconds": 3.127,
+      "stop": "stop",
+      "input_tokens": 112,
+      "output_tokens": 13
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "03-missing_detail-b",
+      "response": "{\"answerable\":true,\"quote\":\"17 minutes.\"}",
+      "seconds": 3.235,
+      "stop": "stop",
+      "input_tokens": 111,
+      "output_tokens": 14
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "10-query-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.975,
+      "stop": "stop",
+      "input_tokens": 114,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "12-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 3.26,
+      "stop": "stop",
+      "input_tokens": 122,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "01-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.871,
+      "stop": "stop",
+      "input_tokens": 107,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "06-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.656,
+      "stop": "stop",
+      "input_tokens": 104,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "08-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 3.044,
+      "stop": "stop",
+      "input_tokens": 111,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "02-query-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 3.318,
+      "stop": "stop",
+      "input_tokens": 104,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "07-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 4.076,
+      "stop": "stop",
+      "input_tokens": 116,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "11-query-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 3.152,
+      "stop": "stop",
+      "input_tokens": 115,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "09-missing_detail-b",
+      "response": "{\"answerable\":true,\"quote\":\"868 MHz\"}",
+      "seconds": 3.677,
+      "stop": "stop",
+      "input_tokens": 120,
+      "output_tokens": 14
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "02-query-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 3.327,
+      "stop": "stop",
+      "input_tokens": 105,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "12-query-b",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 3.445,
+      "stop": "stop",
+      "input_tokens": 121,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "02-missing_detail-b",
+      "response": "{\"answerable\":true,\"quote\":\"in the raw bucket.\"}",
+      "seconds": 3.371,
+      "stop": "stop",
+      "input_tokens": 107,
+      "output_tokens": 15
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "03-unrelated-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.354,
+      "stop": "stop",
+      "input_tokens": 103,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "04-query-a",
+      "response": "{\"answerable\":true,\"quote\":\"AES-256\"}",
+      "seconds": 2.797,
+      "stop": "stop",
+      "input_tokens": 106,
+      "output_tokens": 15
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "04-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.173,
+      "stop": "stop",
+      "input_tokens": 105,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "10-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.897,
+      "stop": "stop",
+      "input_tokens": 113,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "01-query-b",
+      "response": "{\"answerable\":true,\"quote\":\"4096 pixels wide\"}",
+      "seconds": 3.068,
+      "stop": "stop",
+      "input_tokens": 109,
+      "output_tokens": 16
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "02-missing_detail-a",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "seconds": 2.554,
+      "stop": "stop",
+      "input_tokens": 106,
+      "output_tokens": 12
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "id": "09-query-a",
+      "response": "{\"answerable\":true,\"quote\":\"toutes les six heures\"}",
+      "seconds": 3.376,
+      "stop": "stop",
+      "input_tokens": 117,
+      "output_tokens": 15
+    }
+  ]
+}

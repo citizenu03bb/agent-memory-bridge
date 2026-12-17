@@ -1,0 +1,13 @@
+id	original_span	alternate_passage	alternate_span
+01	12 MB	The image worker accepts uploaded PNGs up to 4096 pixels wide.	4096
+02	grayscale	The image worker stores original TIFF scans in the raw bucket.	raw bucket
+03	30 minutes	A full rebuild of the document index from the primary database takes 17 minutes.	17 minutes
+04	AES-256	Only the on-call engineer can decrypt the nightly database export.	on-call engineer
+05	90 days	Exported invoices are stored in PDF format.	PDF
+06	hardware key	The invoice viewer requires Firefox for administrator access.	Firefox
+07	trois	Le routeur de secours est de marque Orbis.	Orbis
+08	8443	L’interface web du routeur principal utilise l’adresse IP 192.0.2.17.	192.0.2.17
+09	six heures	Les relevés du compteur sont transmis par radio sur la fréquence de 868 MHz.	868 MHz
+10	responsable du laboratoire	Les relevés mensuels du laboratoire sont signés le 15 de chaque mois.	15
+11	28 degrés	Le ventilateur du laboratoire consomme 65 watts.	65 watts
+12	deux piles AA	Le capteur de température du sous-sol offre une précision de ±0,3 degré.	0,3
