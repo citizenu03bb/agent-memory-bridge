@@ -18,7 +18,7 @@ tool only does the mechanical parts around those judgment steps:
                        <state>/verdicts.json keyed by sig so the viz renders it,
                        and pop the sig from the deepen queue.
 
-State dir (core.STATE_DIR) is shared with memgraph_server.py.
+State dir (core.state_dir()) is shared with the graph server.
 """
 import sys
 import os
@@ -28,21 +28,20 @@ import re
 
 from . import core
 
-STATE = core.STATE_DIR
 QUORUM_CMD = os.environ.get("MEMORY_GRAPH_QUORUM_CMD", "~/.claude/skills/quorum/quorum.sh")
 
 
 def _load(name, default):
     try:
-        with open(os.path.join(STATE, name), encoding="utf-8") as f:
+        with open(os.path.join(core.state_dir(), name), encoding="utf-8") as f:
             return json.load(f)
     except Exception:
         return default
 
 
 def _save(name, data):
-    os.makedirs(STATE, exist_ok=True)
-    with open(os.path.join(STATE, name), "w", encoding="utf-8") as f:
+    os.makedirs(core.state_dir(), exist_ok=True)
+    with open(os.path.join(core.state_dir(), name), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
 

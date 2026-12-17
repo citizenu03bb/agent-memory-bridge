@@ -11,7 +11,7 @@ localStorage:
   GET  /api/shelf     -> the persisted shelf
   POST /api/queue     <- the "⚖ send to quorum" button enqueues a spark  (-> state/deepen_queue.json)
   GET  /api/queue     -> the deepen queue
-  GET  /api/verdicts  -> the quorum verdicts the viz renders  (<- memgraph_deepen.py writes them)
+  GET  /api/verdicts  -> the quorum verdicts the viz renders  (<- `graph deepen verdict` writes them)
   GET  /api/models    -> models for live reflection (installed Ollama models + cloud CLIs)
   POST /api/reflect   <- {a, b, model, deepen}: ask a model about two notes (ids only; the
                          prompt is built here from the memory files, never taken from the page)
@@ -20,10 +20,10 @@ Only memory_graph.html is served (not the rest of ~). /api/* answers only
 same-origin requests (Host and Origin = this server), so another web page in
 the browser cannot read the notes or spend cloud calls through it.
 
-State lives in core.STATE_DIR (~/.local/state/agent-memory-bridge/memory-graph/). The in-session orchestrator (memgraph_deepen.py)
+State lives in core.state_dir() (~/.local/state/agent-memory-bridge/memory-graph/). The in-session orchestrator (graph deepen)
 reads saved_sparks.json / deepen_queue.json and writes verdicts.json.
 
-Bind is 127.0.0.1 only. Usage:  python3 memgraph_server.py [port=8731]
+Bind is 127.0.0.1 only. Usage:  agent-memory-bridge graph serve [--port 8731]
 """
 import http.server
 import json
@@ -32,11 +32,10 @@ import sys
 
 from . import core
 
-STATE = core.STATE_DIR
 
 
 def _path(name):
-    return os.path.join(STATE, name)
+    return os.path.join(core.state_dir(), name)
 
 
 def _load(name, default):
@@ -56,7 +55,7 @@ def _save(name, data):
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k):
-        super().__init__(*a, directory=core.OUT_DIR, **k)
+        super().__init__(*a, directory=core.out_dir(), **k)
 
     def _json(self, code, obj):
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
@@ -96,7 +95,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if p in ("/", "/memory_graph.html"):
             if p == "/":
                 self.path = "/memory_graph.html"
-            return super().do_GET()       # the one page, from OUT_DIR
+            return super().do_GET()       # the one page, from out_dir()
         return self._json(404, {"error": "not found"})
 
     def do_POST(self):
@@ -132,8 +131,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if not all(isinstance(x, str) and x for x in (a, b, model)):
                 return self._json(400, {"error": "a, b and model are required"})
             build = _load("last_build.json", {})       # same notes and ids as the page
-            nodes = core.Graph(build.get("memdir") or core.home_memory_dir(),
-                               source=build.get("source")).nodes
+            nodes = core.Graph(source=build.get("source")).nodes
             return self._json(200, core.reflect_pair(nodes, a, b, model, bool(data.get("deepen"))))
 
         return self._json(404, {"error": "unknown endpoint"})
@@ -143,9 +141,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 def main(port=8731):
-    os.makedirs(STATE, exist_ok=True)
+    os.makedirs(core.state_dir(), exist_ok=True)
     httpd = http.server.ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    sys.stderr.write("[memgraph-server] http://127.0.0.1:%d  (state: %s)\n" % (port, STATE))
+    sys.stderr.write("[memgraph-server] http://127.0.0.1:%d  (state: %s)\n" % (port, core.state_dir()))
     sys.stderr.flush()
     try:
         httpd.serve_forever()

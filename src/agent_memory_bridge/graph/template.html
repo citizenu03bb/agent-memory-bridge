@@ -416,6 +416,11 @@ function loadSaved(){ try{ return JSON.parse(localStorage.getItem(SK)||'[]'); }c
 function persistSaved(a){ try{ localStorage.setItem(SK, JSON.stringify(a)); }catch(e){} const b=document.getElementById('saved-btn'); if(b) b.textContent='★ '+loadSaved().length;
   try{ fetch('/api/shelf',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(a)}).catch(()=>{}); }catch(e){} }   // mirror to disk (memgraph_server) for the quorum pipeline; harmless under file://
 
+// Notes of the home Claude memory used to have short ids; saved sparks keep working.
+(function migrateShelf(){ const L=DATA.legacy_ids||{}, arr=loadSaved(); let ch=false;
+  for(const s of arr){ for(const k of ['a','b']){ if(typeof s[k]==='string' && L[s[k]]){ s[k]=L[s[k]]; ch=true; } } }
+  if(ch){ arr.forEach(s=>{ s.sig=sparkSig(s); }); persistSaved(arr); } })();
+
 // ---- shelf → quorum: enqueue sparks, render the in-session synthesized verdicts ----
 let VERDICTS={}, QUEUED=new Set();
 (function loadVerdicts(){ try{ fetch('/api/verdicts').then(r=>r.json()).then(v=>{ VERDICTS=v||{}; if(selected===SPARK&&SPARK) openSpark(); }).catch(()=>{}); }catch(e){} })();

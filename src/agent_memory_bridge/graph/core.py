@@ -2,9 +2,9 @@
 """Shared analysis core for the memory-graph tools.
 
 This is the foundation the three consumers sit on top of:
-  - build_memory_graph.py   (the interactive viz: stats + spark target)
-  - memgraph_mcp.py         (MCP server: agents query the structure)
-  - memgraph_hook.py        (write-time self-maintenance)
+  - build.py   (the interactive viz: stats + spark target)
+  - the MCP server (agent_memory_bridge.mcp_server: agents query the structure)
+  - check.py   (write-time self-maintenance)
 
 It owns the parse (memory dir discovery + [[wikilink]] resolution), the
 graph, and the InfraNodus-grade analysis: betweenness (bridge nodes),
@@ -25,22 +25,25 @@ def norm(s):
     return re.sub(r'[_\s]+', '-', s.strip().lower())
 
 
-def home_memory_dir():
-    """The home Claude Code memory dir, as the bridge resolves it."""
-    from agent_memory_bridge.config import get_claude_memory_dir
-    return str(get_claude_memory_dir())
-
-
 def _xdg(var, default):
     return os.path.expanduser(os.environ.get(var) or default)
 
 
-# Runtime state (saved sparks, quorum queue + verdicts, last build).
-STATE_DIR = os.path.expanduser(os.environ.get("MEMORY_GRAPH_STATE_DIR") or os.path.join(
-    _xdg("XDG_STATE_HOME", "~/.local/state"), "agent-memory-bridge", "memory-graph"))
-# The rendered page (it inlines every note's text: local viewing only).
-OUT_DIR = os.path.join(_xdg("XDG_DATA_HOME", "~/.local/share"), "agent-memory-bridge")
-OUT_HTML = os.path.join(OUT_DIR, "memory_graph.html")
+def state_dir():
+    """Runtime state (saved sparks, quorum queue + verdicts, last build)."""
+    return os.path.expanduser(os.environ.get("MEMORY_GRAPH_STATE_DIR") or os.path.join(
+        _xdg("XDG_STATE_HOME", "~/.local/state"), "agent-memory-bridge", "memory-graph"))
+
+
+def out_dir():
+    """Where the page is written (it inlines every note's text: local viewing only)."""
+    return os.path.join(_xdg("XDG_DATA_HOME", "~/.local/share"), "agent-memory-bridge")
+
+
+def out_html():
+    return os.path.join(out_dir(), "memory_graph.html")
+
+
 # Codex aggregates: the session summaries carry the same content as separate notes.
 FEDERATED_SKIP = {"codex:MEMORY", "codex:memory_summary", "codex:raw_memories"}
 
@@ -93,52 +96,49 @@ def _claude_note(key, txt, scope, label=None):
                 label=label or key.replace("_", " "), text=txt)
 
 
-def load_notes(memdir=None, source=None, paths=None):
-    """{id: node} and {id: [raw wikilink targets]} for the chosen source."""
+def note_from(qid, txt):
+    """Graph node for one catalog note, whatever its store."""
+    store, _, rest = qid.partition(":")
+    if store == "claude":
+        proj, _, slug = rest.partition("/")
+        short = re.sub(r'^Projects-', '', proj)
+        label = slug.replace("_", " ") if proj == "global" else f"{slug.replace('_', ' ')} · {short}"
+        return _claude_note(qid, txt, proj, label=label)
+    if store == "codex":
+        slug = rest.rsplit("/", 1)[-1]
+        head = re.search(r'^#\s+(.+)$', txt, re.M)
+        title = head.group(1).strip() if head else slug
+        nice = re.sub(r'^\d{4}-\d\d-\d\dT[\d-]+-\w{4}-', '', slug).replace("_", " ")
+        return dict(id=qid, type="codex", store="codex", scope="codex", name=nice,
+                    desc=title[:220], label=nice, text=txt)
+    title = re.sub(r'\s+', ' ', _fm(txt, "title")) or rest
+    body = re.sub(r'^---[\s\S]*?---\s*', '', txt).strip().split("\n", 1)[0]
+    nice = re.sub(r'^\d{4}-\d\d-\d\d-', '', rest)
+    nice = re.sub(r'-[0-9a-f]{8}$', '', nice).replace("-", " ")
+    return dict(id=qid, type="shared", store="shared", scope="neutral", name=title,
+                desc=body[:220], label=nice[:60], text=txt)
+
+
+def load_notes(source=None, paths=None):
+    """{id: node} and {id: [raw link targets]}, ids as the bridge's catalog gives them.
+
+    source "all" (default): every store; "claude": the home Claude Code memory only."""
     source = source or os.environ.get("MEMORY_GRAPH_SOURCE", "all")
-    memdir = memdir or home_memory_dir()
     nodes, raw = {}, {}
-    for fn in sorted(os.listdir(memdir)):
-        if fn.endswith(".md") and fn != "MEMORY.md":
-            key = fn[:-3]
-            txt = open(os.path.join(memdir, fn), encoding="utf-8").read()
-            nodes[key] = _claude_note(key, txt, "home")
-            if paths is not None:
-                paths[key] = os.path.join(memdir, fn)
-    if source == "all":
-        home = os.path.realpath(memdir)
-        for qid, path in federated_catalog():
-            if qid in FEDERATED_SKIP or os.path.basename(path) == "MEMORY.md":
-                continue
-            if os.path.realpath(os.path.dirname(path)) == home:
-                continue                                   # already loaded with bare ids
-            try:
-                txt = open(path, encoding="utf-8").read()
-            except OSError:
-                continue
-            if paths is not None:
-                paths[qid] = path
-            store, _, rest = qid.partition(":")
-            if store == "claude":
-                proj, _, slug = rest.partition("/")
-                short = re.sub(r'^Projects-', '', proj)
-                nodes[qid] = _claude_note(qid, txt, proj, label=f"{slug.replace('_', ' ')} · {short}")
-            elif store == "codex":
-                slug = rest.rsplit("/", 1)[-1]
-                head = re.search(r'^#\s+(.+)$', txt, re.M)
-                title = head.group(1).strip() if head else slug
-                nice = re.sub(r'^\d{4}-\d\d-\d\dT[\d-]+-\w{4}-', '', slug).replace("_", " ")
-                nodes[qid] = dict(id=qid, type="codex", store="codex", scope="codex", name=nice,
-                                  desc=title[:220], label=nice, text=txt)
-            elif store == "neutral":
-                title = re.sub(r'\s+', ' ', _fm(txt, "title")) or rest
-                body = re.sub(r'^---[\s\S]*?---\s*', '', txt).strip().split("\n", 1)[0]
-                nice = re.sub(r'^\d{4}-\d\d-\d\d-', '', rest)
-                nice = re.sub(r'-[0-9a-f]{8}$', '', nice).replace("-", " ")
-                nodes[qid] = dict(id=qid, type="shared", store="shared", scope="neutral", name=title,
-                                  desc=body[:220], label=nice[:60], text=txt)
+    for qid, path in federated_catalog():
+        if qid in FEDERATED_SKIP or os.path.basename(path) == "MEMORY.md":
+            continue
+        if source == "claude" and not qid.startswith("claude:global/"):
+            continue
+        try:
+            txt = open(path, encoding="utf-8").read()
+        except OSError:
+            continue
+        nodes[qid] = note_from(qid, txt)
+        if paths is not None:
+            paths[qid] = path
     for key, d in nodes.items():
-        raw[key] = wikilinks(d["text"]) if d["store"] == "claude" else []
+        raw[key] = wikilinks(d["text"]) if linkable(d) else []
     return nodes, raw
 
 
@@ -147,30 +147,33 @@ _CODE_RE = re.compile(r"```[\s\S]*?```|`[^`\n]*`")
 
 def wikilinks(text):
     """[[link]] targets written in a note, ignoring code spans and fenced blocks."""
-    return re.findall(r'\[\[([a-z0-9_-]+)\]\]', _CODE_RE.sub(" ", text))
+    return re.findall(r'\[\[([A-Za-z0-9_./:-]+)\]\]', _CODE_RE.sub(" ", text))
 
 
 def link_edges(nodes, raw, dead=None):
     """(undirected, directed) edge sets from [[wikilinks]]. A link resolves in its
-    note's own scope (a Claude project) first, then in the home memory."""
+    note's own scope first, then in claude:global, then in neutral. A full id matches exactly."""
     by_scope = {}
     for key, d in nodes.items():
-        by_scope.setdefault(d.get("scope", "home"), {})
+        by_scope.setdefault(d.get("scope", "global"), {})
     alias = {}
     for key, d in nodes.items():
-        sc = alias.setdefault(d.get("scope", "home"), {})
+        sc = alias.setdefault(d.get("scope", "global"), {})
         stem = key.rsplit("/", 1)[-1]
         sc[norm(stem)] = key
         sc.setdefault(norm(d["name"]), key)
 
     def resolve(tgt, scope):
+        if ":" in tgt:                              # a full id: exact match only
+            return tgt if tgt in nodes else None
         n = norm(tgt)
-        for sc in dict.fromkeys((scope, "home")):
+        order = list(dict.fromkeys((scope, "global", "neutral")))
+        for sc in order:
             amap = alias.get(sc, {})
             if n in amap:
                 return amap[n]
         best = None
-        for sc in dict.fromkeys((scope, "home")):
+        for sc in order:
             for nk, k in alias.get(sc, {}).items():
                 if n.startswith(nk) or nk.startswith(n):
                     if best is None or len(nk) > len(norm(best.rsplit("/", 1)[-1])):
@@ -182,7 +185,7 @@ def link_edges(nodes, raw, dead=None):
     und, dirs = set(), set()
     for src, tgts in raw.items():
         for t in tgts:
-            dst = resolve(t, nodes[src].get("scope", "home"))
+            dst = resolve(t, nodes[src].get("scope", "global"))
             if dst and dst != src:
                 und.add(tuple(sorted((src, dst))))
                 dirs.add((src, dst))
@@ -210,8 +213,7 @@ def similar_edges(vecs, edges, k=2, thr=0.08):
 class Graph:
     """Parsed memory graph + lazily-computed analysis."""
 
-    def __init__(self, memdir=None, source=None):
-        self.memdir = memdir or home_memory_dir()
+    def __init__(self, source=None):
         self.source = source or os.environ.get("MEMORY_GRAPH_SOURCE", "all")
         self.nodes = {}            # key -> {id,type,store,scope,name,desc,label,text}
         self.raw_links = {}        # key -> [link targets, as written]
@@ -228,7 +230,7 @@ class Graph:
         self._parse()
 
     def _parse(self):
-        self.nodes, self.raw_links = load_notes(self.memdir, self.source, self.paths)
+        self.nodes, self.raw_links = load_notes(self.source, self.paths)
         self.edges, self.directed = link_edges(self.nodes, self.raw_links, self.dead_links)
 
         self.adj = {k: set() for k in self.nodes}
@@ -271,7 +273,7 @@ class Graph:
         return near_duplicates(self.vecs, thr=thr, edges=self.edges)
 
     def orphans(self):
-        return sorted(k for k in self.nodes if self.deg[k] == 0)
+        return sorted(k for k in self.nodes if self.deg[k] == 0 and linkable(self.nodes[k]))
 
     def label(self, key):
         return self.nodes[key]["name"] if key in self.nodes else key
@@ -626,7 +628,7 @@ def suggest_bridge(nodes, sel, model=None, timeout=180):
 
 
 # ──────────────────────────── live reflection on two notes ──────────────────
-# Used by memgraph_server.py's POST /api/reflect (the viz's shift-click and
+# Used by the graph server's POST /api/reflect (the viz's shift-click and
 # "deepen"): the server builds the prompt from note ids, never from text the page
 # sends, so the endpoint cannot be used as a generic LLM proxy.
 CLOUD_MODELS = {
@@ -761,13 +763,13 @@ def list_models():
 
 
 # ──────────────────────────── CLI (verification / hook backend) ─────────────
-def analyze(memdir=None, top_gaps=5):
+def analyze(top_gaps=5):
     """One-shot structural report as a plain dict (no LLM)."""
-    g = Graph(memdir)
+    g = Graph()
     bw = g.betweenness()
     bridges = sorted(bw, key=bw.get, reverse=True)[:5]
     return {
-        "memdir": g.memdir,
+        "source": g.source,
         "nodes": len(g.nodes), "edges": len(g.edges),
         "health": g.health(),
         "orphans": g.orphans(),

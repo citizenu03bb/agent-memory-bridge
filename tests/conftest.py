@@ -56,6 +56,8 @@ def isolate_environment(tmp_path, monkeypatch):
 
     monkeypatch.setenv("HOME", str(fake_home))
     monkeypatch.setenv("XDG_DATA_HOME", str(fake_xdg))
+    monkeypatch.setenv("XDG_STATE_HOME", str(fake_home / ".local" / "state"))
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(fake_home / ".config"))
 
     # 2. Clear any host environment variables
     for var in [
@@ -66,6 +68,13 @@ def isolate_environment(tmp_path, monkeypatch):
         "CODEX_MEMORY_DIR",
         "NEUTRAL_MEMORY_DIR",
         "CLAUDECODE",
+        "MEMORY_GRAPH_STATE_DIR",
+        "MEMORY_GRAPH_MODEL",
+        "MEMORY_GRAPH_NO_SPARK",
+        "MEMORY_GRAPH_SOURCE",
+        "MEMORY_GRAPH_TITLE",
+        "MEMORY_GRAPH_CLOUD_EXCLUDE",
+        "MEMORY_GRAPH_QUORUM_CMD",
     ]:
         monkeypatch.delenv(var, raising=False)
 

@@ -43,10 +43,9 @@ def _spark(nodes, sel, no_spark):
 
 def build(out=None, no_spark=False, quiet=False):
     """Write the page and return a stats dict."""
-    out = out or core.OUT_HTML
-    memdir = core.home_memory_dir()
+    out = out or core.out_html()
     source = os.environ.get("MEMORY_GRAPH_SOURCE", "all")
-    nodes, raw_links = core.load_notes(memdir, source)
+    nodes, raw_links = core.load_notes(source)
 
     # edge_set: undirected (degree, communities, springs); dir_set: (src references dst)
     edge_set, dir_set = core.link_edges(nodes, raw_links)
@@ -84,9 +83,9 @@ def build(out=None, no_spark=False, quiet=False):
     spark = _spark(nodes, sel, no_spark)
 
     try:   # the server builds /api/reflect prompts from this same set of notes
-        os.makedirs(core.STATE_DIR, exist_ok=True)
-        with open(os.path.join(core.STATE_DIR, "last_build.json"), "w", encoding="utf-8") as f:
-            json.dump({"memdir": memdir, "source": source, "out": out}, f)
+        os.makedirs(core.state_dir(), exist_ok=True)
+        with open(os.path.join(core.state_dir(), "last_build.json"), "w", encoding="utf-8") as f:
+            json.dump({"source": source, "out": out}, f)
     except OSError:
         pass
 
@@ -100,6 +99,7 @@ def build(out=None, no_spark=False, quiet=False):
                   "sizes": g["sizes"], "score": g["score"]} for g in gaps],
         "health": health,
         "source": source,
+        "legacy_ids": {k.split("/", 1)[1]: k for k in nodes if k.startswith("claude:global/")},
         "prompt": core.BRIDGE_PROMPT,
         "default_model": (core.reflect_models() or [None])[0],
     }

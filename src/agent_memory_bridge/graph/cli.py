@@ -75,8 +75,8 @@ def _open(url):
 def _serve(args):
     from . import core
     port = args.port
-    if not os.path.exists(core.OUT_HTML):
-        print(f"No page at {core.OUT_HTML} yet: run `agent-memory-bridge graph build` first.", file=sys.stderr)
+    if not os.path.exists(core.out_html()):
+        print(f"No page at {core.out_html()} yet: run `agent-memory-bridge graph build` first.", file=sys.stderr)
         return 1
     if _server_up(port):
         print("already serving", _url(port))
@@ -84,8 +84,8 @@ def _serve(args):
         print(f"Port {port} is used by another program; pick another with --port.", file=sys.stderr)
         return 1
     elif args.background:
-        os.makedirs(core.STATE_DIR, exist_ok=True)
-        log = open(os.path.join(core.STATE_DIR, "server.log"), "ab")
+        os.makedirs(core.state_dir(), exist_ok=True)
+        log = open(os.path.join(core.state_dir(), "server.log"), "ab")
         subprocess.Popen([sys.executable, "-m", "agent_memory_bridge.cli", "graph", "serve", "--port", str(port)],
                          stdout=log, stderr=log, stdin=subprocess.DEVNULL, start_new_session=True)
         for _ in range(50):
