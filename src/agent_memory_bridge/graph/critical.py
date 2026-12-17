@@ -14,9 +14,12 @@ class CriticalIndex:
             edge = dict(src=src, dst=dst, relation=relation, reason=rec.get("reason", ""))
             for a, b in ((src, dst), (dst, src)):
                 self.relations[a].append(edge)
-                if relation != "related" and b not in nodes:
+                if relation == "contradicts" and b not in nodes:
                     self.missing[a].add(b)
             if relation == "supersedes":
+                # Losing history does not invalidate its replacement.
+                if src not in nodes:
+                    self.missing[dst].add(src)
                 self.replacements[dst].add(src)
             elif relation == "contradicts":
                 self.conflicts[src].add(dst)

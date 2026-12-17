@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 from .core import parse_frontmatter
-from .graph.core import Graph, _tokens, tfidf
+from .graph.core import CODEX_GLOBALS, Graph, _tokens, tfidf
 
 
 def _counter():
@@ -30,8 +30,15 @@ def _scope(node, meta):
     if node["store"] == "claude":
         return node["scope"].removeprefix("Projects-").casefold()
     if node["store"] == "codex":
-        cwd = re.search(r"^cwd:\s*(.+)$", node["text"], re.M)
-        return Path(cwd[1].strip()).name.casefold() if cwd else None
+        if node["id"] in CODEX_GLOBALS:
+            return "global"
+        cwd = re.search(r"^cwd:[ \t]*(.+)$", node["text"], re.M)
+        if not cwd or not cwd[1].strip():
+            return None
+        path = Path(cwd[1].strip())
+        if path.is_absolute() and path.resolve() == Path.home().resolve():
+            return "global"
+        return path.name.casefold()
     scope = str(meta.get("scope", "shared")).casefold()
     return "global" if scope == "shared" else scope.removeprefix("project:")
 
@@ -68,7 +75,7 @@ def _rank(graph, project, task):
     docs, parsed, pinned = {}, {}, set()
     for key, node in graph.nodes.items():
         meta, body = parse_frontmatter(node["text"])
-        if node["store"] == "shared" and not meta and node["text"].lstrip().startswith("---\n"):
+        if node["store"] == "shared" and not meta and node["text"].lstrip("\ufeff").lstrip().startswith(("---\n", "---\r\n")):
             raise ValueError(f"Cannot check pins: invalid frontmatter in {key}")
         scope = _scope(node, meta)
         tags = meta.get("tags", [])
@@ -173,7 +180,7 @@ def brief(project: str, task: str, budget: int = 1500, format: str = "text") -> 
     if not project or not task.strip() or budget <= 0 or format not in ("text", "json"):
         raise ValueError("Provide project, task, positive budget and format text or json.")
     mode, count = _counter()
-    graph = Graph(source="all", strict=True)
+    graph = Graph(source="all", strict=True, codex_globals=True)
     candidates = list(_rank(graph, project, task))
     pins = [e["id"] for e in candidates if e.get("pinned")]
     follow = "search / read / memory_neighbors"

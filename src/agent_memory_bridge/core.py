@@ -625,6 +625,7 @@ def record_memory(
     hypothesis: Optional[str] = None,
     limits: Optional[str] = None,
     swap_test: str = "unsure",
+    project_dir: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
     Record a persistent memory note in the neutral store with structured frontmatter.
@@ -686,11 +687,11 @@ def record_memory(
     warnings = []
     if clean_kind == "attempt":
         from .attempts import draft, prepare
-        content, warnings = prepare(meta, content, context, hypothesis, limits, swap_test)
+        content, warnings = prepare(meta, content, context, hypothesis, limits, swap_test, project_dir)
         clean_evidence = meta["evidence"]
         if swap_test == "unsure":
             return draft(meta, content, warnings)
-    elif any(x is not None for x in (context, hypothesis, limits)) or swap_test != "unsure":
+    elif any(x is not None for x in (context, hypothesis, limits, project_dir)) or swap_test != "unsure":
         raise ValueError("Attempt fields require kind=attempt.")
     if links:
         # Validated against the catalog before anything is written.

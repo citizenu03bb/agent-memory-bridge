@@ -86,6 +86,7 @@ def record_memory(
     hypothesis: Optional[str] = None,
     limits: Optional[str] = None,
     swap_test: str = "unsure",
+    project_dir: Optional[str] = None,
 ) -> str:
     """Record a memory note with structured frontmatter."""
     try:
@@ -98,6 +99,7 @@ def record_memory(
             kind=kind,
             evidence=evidence,
             links=links, context=context, hypothesis=hypothesis, limits=limits, swap_test=swap_test,
+            project_dir=project_dir,
         )
         if res["status"] == "draft" or res.get("maturity"):
             return _json({k: res[k] for k in ("status", "file", "filename", "maturity", "warnings",
@@ -120,22 +122,26 @@ def record_memory(
 
 
 @app.tool(name="record_attempt", description="Record an observed attempt. Default is an unindexed draft. "
-          "Set swap_test=yes only if useful and true for another agent. Use no for trivial incidents.")
+          "Set swap_test=yes only if useful and true for another agent. Use no for trivial incidents. "
+          "Pass an absolute project_dir for relative files and commits outside the server directory.")
 def record_attempt(tried: str, context: str, outcome: str, evidence: str,
                    hypothesis: Optional[str] = None, limits: Optional[str] = None,
                    swap_test: str = "unsure", agent: str = "antigravity",
-                   scope: str = "shared", tags: Optional[List[str]] = None) -> str:
+                   scope: str = "shared", tags: Optional[List[str]] = None,
+                   project_dir: Optional[str] = None) -> str:
     return record_memory(tried, outcome, agent=agent, scope=scope, tags=tags, kind="attempt",
                          context=context, hypothesis=hypothesis, limits=limits,
-                         evidence=evidence, swap_test=swap_test)
+                         evidence=evidence, swap_test=swap_test, project_dir=project_dir)
 
 
 @app.tool(name="review_attempt", description="Review a neutral attempt with distinct local evidence. "
-          "Use reproduced with comparable=true, or invalidated with an explicit refutation.")
-def review_attempt(node: str, maturity: str, evidence: str, reason: str, comparable: bool = False) -> str:
+          "Use reproduced with comparable=true, or invalidated with an explicit refutation. "
+          "Pass an absolute project_dir for evidence outside the server directory.")
+def review_attempt(node: str, maturity: str, evidence: str, reason: str, comparable: bool = False,
+                   project_dir: Optional[str] = None) -> str:
     from .attempts import review_attempt as review
     try:
-        return _json(review(node, maturity, evidence, reason, comparable))
+        return _json(review(node, maturity, evidence, reason, comparable, project_dir=project_dir))
     except (ValueError, OSError) as exc:
         raise ToolError(str(exc)) from exc
 

@@ -45,7 +45,8 @@ def out_html():
 
 
 # Codex aggregates: the session summaries carry the same content as separate notes.
-FEDERATED_SKIP = {"codex:MEMORY", "codex:memory_summary", "codex:raw_memories"}
+CODEX_GLOBALS = {"codex:MEMORY", "codex:memory_summary"}
+FEDERATED_SKIP = CODEX_GLOBALS | {"codex:raw_memories"}
 
 
 def graph_title():
@@ -129,14 +130,15 @@ def note_from(qid, txt):
                 desc=body[:220], label=nice[:60], text=txt)
 
 
-def load_notes(source=None, paths=None, *, strict=False):
+def load_notes(source=None, paths=None, *, strict=False, codex_globals=False):
     """{id: node} and {id: [raw link targets]}, ids as the bridge's catalog gives them.
 
     source "all" (default): every store; "claude": the home Claude Code memory only."""
     source = source or os.environ.get("MEMORY_GRAPH_SOURCE", "all")
     nodes, raw = {}, {}
     for qid, path in federated_catalog():
-        if qid in FEDERATED_SKIP or os.path.basename(path) == "MEMORY.md":
+        if not (codex_globals and qid in CODEX_GLOBALS) and (
+                qid in FEDERATED_SKIP or os.path.basename(path) == "MEMORY.md"):
             continue
         if source == "claude" and not qid.startswith("claude:global/"):
             continue
@@ -244,7 +246,7 @@ def similar_edges(vecs, edges, k=2, thr=0.08):
 class Graph:
     """Parsed memory graph + lazily-computed analysis."""
 
-    def __init__(self, source=None, *, strict=False):
+    def __init__(self, source=None, *, strict=False, codex_globals=False):
         self.source = source or os.environ.get("MEMORY_GRAPH_SOURCE", "all")
         self.nodes = {}            # key -> {id,type,store,scope,name,desc,label,text}
         self.raw_links = {}        # key -> [link targets, as written]
@@ -258,10 +260,11 @@ class Graph:
         self.outdeg = {}
         self._vecs = None          # TF-IDF vectors (lazy)
         self._comms = None         # communities (lazy)
-        self._parse(strict=strict)
+        self._parse(strict=strict, codex_globals=codex_globals)
 
-    def _parse(self, *, strict=False):
-        self.nodes, self.raw_links = load_notes(self.source, self.paths, strict=strict)
+    def _parse(self, *, strict=False, codex_globals=False):
+        self.nodes, self.raw_links = load_notes(
+            self.source, self.paths, strict=strict, codex_globals=codex_globals)
         self.edges, self.directed = link_edges(self.nodes, self.raw_links, self.dead_links)
         from .critical import CriticalIndex
         from .links import active_links

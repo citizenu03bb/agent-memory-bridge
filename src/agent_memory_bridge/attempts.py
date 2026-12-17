@@ -17,16 +17,18 @@ def _field(name, value):
     return " ".join(value.split())
 
 
-def _proof(evidence):
+def _proof(evidence, project_dir=None):
     """Return canonical citation and local identity, never the cited contents."""
     ref = validate_evidence(evidence)
     if "\x00" in ref or "\n" in ref or "\r" in ref:
         raise ValueError("Provide a single-line evidence reference.")
+    root = Path.cwd() if project_dir is None else Path(project_dir)
+    if not root.is_absolute() or not root.is_dir():
+        raise ValueError("project_dir must be an existing absolute directory.")
     if ref.startswith("file:"):
         name, line = ref[5:].rsplit("#", 1)
         try:
-            path = Path(name).expanduser().resolve()
-            ref = f"file:{path}#{line}"
+            path = (root / Path(name).expanduser()).resolve()
             info = path.stat()
             if not stat.S_ISREG(info.st_mode):
                 return ref, None
@@ -38,16 +40,20 @@ def _proof(evidence):
                     if not chunk:
                         raise ValueError(f"Evidence line does not exist: {ref}")
                     if remaining <= 1 + chunk[:-1].count(b"\n"):
-                        return ref, f"file:{info.st_dev}:{info.st_ino}:{line}"
+                        return f"file:{path}#{line}", f"file:{info.st_dev}:{info.st_ino}:{line}"
                     remaining -= chunk.count(b"\n")
         except (OSError, RuntimeError):
             pass
     elif ref.startswith("commit:"):
         try:
+            env = {**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0"}
+            if project_dir is not None:
+                for key in ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY",
+                            "GIT_ALTERNATE_OBJECT_DIRECTORIES"):
+                    env.pop(key, None)
             result = subprocess.run(
-                ["git", "rev-parse", "--verify", ref[7:] + "^{commit}"],
-                capture_output=True, text=True, timeout=3,
-                env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0"})
+                ["git", "-C", str(root), "rev-parse", "--verify", ref[7:] + "^{commit}"],
+                capture_output=True, text=True, timeout=3, env=env)
             if result.returncode == 0:
                 ref = "commit:" + result.stdout.strip()
                 return ref, ref
@@ -56,7 +62,7 @@ def _proof(evidence):
     return ref, None
 
 
-def prepare(meta, outcome, context, hypothesis, limits, swap_test):
+def prepare(meta, outcome, context, hypothesis, limits, swap_test, project_dir=None):
     tried = _field("tried", meta["title"])
     context = _field("context", context)
     outcome = _field("outcome", outcome)
@@ -64,7 +70,7 @@ def prepare(meta, outcome, context, hypothesis, limits, swap_test):
         raise ValueError("swap_test must be yes, no or unsure.")
     if swap_test == "no":
         raise ValueError("Not reusable by another agent. Skip trivial or agent-specific incidents.")
-    ref, identity = _proof(meta["evidence"])
+    ref, identity = _proof(meta["evidence"], project_dir)
     meta.update(title=tried, context=context, outcome=outcome, maturity="observed",
                 limits=_field("limits", limits) if limits else "Only in the recorded context",
                 evidence=ref, evidence_check="located" if identity else "unverified",
@@ -105,7 +111,7 @@ def record_attempt(tried, context, outcome, evidence, **options):
                          evidence=evidence, kind="attempt", **options)
 
 
-def review_attempt(node, maturity, evidence, reason, comparable=False):
+def review_attempt(node, maturity, evidence, reason, comparable=False, *, project_dir=None):
     """Change only the review metadata on a neutral attempt, preserving the original."""
     from .graph.links import _Locked
     if maturity not in ("reproduced", "invalidated"):
@@ -125,7 +131,7 @@ def review_attempt(node, maturity, evidence, reason, comparable=False):
             raise ValueError("Expected an observed or reproduced attempt.")
         if maturity == meta["maturity"]:
             raise ValueError("Already reproduced.")
-        ref, identity = _proof(evidence)
+        ref, identity = _proof(evidence, project_dir)
         if not identity:
             raise ValueError("Provide a locally verifiable file line or commit for review.")
         if maturity == "reproduced" and not meta.get("evidence_id"):
