@@ -13,7 +13,7 @@ tool only does the mechanical parts around those judgment steps:
                        bridge into a DRAFT quorum question carrying the mandatory
                        reframe clause, write it to /tmp, and print it. You then
                        AUDIT it per the quorum pre-launch checklist and run
-                       the quorum command (MEMORY_GRAPH_QUORUM_CMD) on it.
+                       the quorum command (graph.yaml quorum_command) on it.
   verdict <sig> <md>   store your 4-layer synthesis (a markdown file) into
                        <state>/verdicts.json keyed by sig so the viz renders it,
                        and pop the sig from the deepen queue.
@@ -28,7 +28,6 @@ import re
 
 from . import core
 
-QUORUM_CMD = os.environ.get("MEMORY_GRAPH_QUORUM_CMD", "~/.claude/skills/quorum/quorum.sh")
 
 
 def _load(name, default):
@@ -185,7 +184,7 @@ def compose(ref):
     print("=" * 70)
     print("NEXT (you, the synthesizer): AUDIT this per the quorum pre-launch checklist")
     print("(verify the cluster terms against the real notes; keep the reframe clause), then:")
-    print("  " + QUORUM_CMD, path)
+    print("  " + core.quorum_command(), path)
     print("read the 3 outputs, write the 4-layer synthesis to a .md, then:")
     print("  agent-memory-bridge graph deepen verdict %r <synthesis.md>" % (e.get("sig"),))
 

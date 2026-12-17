@@ -478,7 +478,7 @@ function openSavedList(){
   panel.querySelectorAll('a[data-unsave]').forEach(el=>el.onclick=()=>{ const arr2=loadSaved(); arr2.splice(+el.dataset.unsave,1); persistSaved(arr2); openSavedList(); });
 }
 
-// ---- structural gaps: the holes worth bridging (static analysis; reflecting needs Ollama) ----
+// ---- structural gaps: the holes worth bridging (static analysis; reflecting needs a configured model) ----
 function openGapsList(){
   selected=null;
   document.getElementById('p-name').textContent='⌗ Structural gaps';
@@ -504,13 +504,13 @@ function openGapsList(){
 }
 
 // ---- live reflection: the server builds the prompt from the two note ids and asks the chosen model
-// (local Ollama, or a frontier CLI: Codex / DeepSeek). Needs the http origin from /memory-graph.
+// (the reflect models of graph.yaml). Needs the http origin from `agent-memory-bridge graph serve`.
 const MODEL_KEY='memgraph_model_v1';
-const _bm=(DATA.spark&&DATA.spark.model)||'gemma4:latest';
-let MODELS=[], MODEL=localStorage.getItem(MODEL_KEY) || (/^(cloud|ollama):/.test(_bm)?_bm:'ollama:'+_bm);
+const _bm=DATA.default_model||'';
+let MODELS=[], MODEL=localStorage.getItem(MODEL_KEY) || _bm;
 function modelLabel(id){
   if(!id) return 'the model';
-  const m=MODELS.find(x=>x.id===id) || MODELS.find(x=>x.id==='ollama:'+id);
+  const m=MODELS.find(x=>x.id===id);
   if(m) return m.label.replace(/^☁ /,'');
   return String(id).replace(/^ollama:/,'');
 }
@@ -518,14 +518,15 @@ function modelLabel(id){
   const sel=document.getElementById('model-sel');
   fetch('/api/models').then(r=>r.ok?r.json():Promise.reject(r.status)).then(list=>{
     MODELS=list||[];
-    if(!MODELS.some(m=>m.id===MODEL) && MODELS.length) MODEL=(MODELS.find(m=>m.id==='ollama:gemma4:latest')||MODELS[0]).id;
+    if(!MODELS.length){ sel.innerHTML='<option>no model configured (graph.yaml)</option>'; sel.disabled=true; MODEL=''; return; }
+    if(!MODELS.some(m=>m.id===MODEL)) MODEL=(MODELS.find(m=>m.id===_bm)||MODELS[0]).id;
     const opt=m=>'<option value="'+esc(m.id)+'" title="'+esc(m.note||'')+'"'+(m.id===MODEL?' selected':'')+'>'+esc(m.label)+'</option>';
-    sel.innerHTML='<optgroup label="local (Ollama)">'+MODELS.filter(m=>m.local).map(opt).join('')+'</optgroup>'
+    sel.innerHTML='<optgroup label="local">'+MODELS.filter(m=>m.local).map(opt).join('')+'</optgroup>'
       +'<optgroup label="frontier (cloud)">'+MODELS.filter(m=>!m.local).map(opt).join('')+'</optgroup>';
     const warn=()=>{ const m=MODELS.find(x=>x.id===MODEL); sel.title=m&&m.note?('⚠ '+m.note):'model for shift-click reflection and ↻ deepen';
       sel.style.borderColor=m&&!m.local?'#7fd1ff':''; };
     sel.onchange=()=>{ MODEL=sel.value; localStorage.setItem(MODEL_KEY, MODEL); warn(); }; warn();
-  }).catch(()=>{ sel.innerHTML='<option>open via /memory-graph to pick a model</option>'; sel.disabled=true; });
+  }).catch(()=>{ sel.innerHTML='<option>serve the page (graph serve) to pick a model</option>'; sel.disabled=true; });
 })();
 let pendingA=null, reflecting=false;
 function bridgeSelect(n){
@@ -548,7 +549,7 @@ async function reflectBridge(a,b,deepen){
       : {a,b,live:true,model,dist:'—',sx:0,sy:0,title:j.title,idea:j.idea,why:j.why,rating:j.rating,trace:j.trace};
   }catch(err){
     SPARK={a,b,error:true,live:true,model,dist:'—',sx:0,sy:0,title:'reflection failed',
-      idea:'Could not get an answer from '+modelLabel(model)+' ('+String(err.message||err).slice(0,140)+'). Is the page open via /memory-graph (http, not file://), and is the model reachable?'};
+      idea:'Could not get an answer from '+modelLabel(model)+' ('+String(err.message||err).slice(0,140)+'). Is the page served by `agent-memory-bridge graph serve` (http, not file://), and is the model reachable?'};
   }
   reflecting=false;
   openSpark(); wake();

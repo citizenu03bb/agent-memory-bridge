@@ -61,6 +61,7 @@ def test_build_without_config_makes_no_model_call(no_llm, tmp_path):
     out = tmp_path / "g.html"
     st = build.build(out=str(out), quiet=True)
     assert st["spark"] is None
+    assert core.spark_models() == []
     html = out.read_text()
     assert "__DATA__" not in html and "__TITLE__" not in html
     data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', html, re.S).group(1))

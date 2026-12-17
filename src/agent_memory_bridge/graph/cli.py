@@ -140,10 +140,23 @@ def run(args):
               else (check.as_text(rep) or f'[memory-graph] "{rep["name"]}": nothing to report.'))
         return 0
     if cmd == "models":
-        from . import core
-        for m in core.list_models():
-            print(("local " if m["local"] else "cloud ") + m["id"].ljust(28) + " " + m["label"]
-                  + (f"  ({m['note']})" if m.get("note") else ""))
+        from . import config, core
+        try:
+            cfg = config.load()
+        except config.ConfigError as e:
+            print(f"{config.config_path()}: {e}", file=sys.stderr)
+            return 1
+        if not cfg["models"]:
+            print(f"No models configured ({config.config_path()} missing or empty): "
+                  "no spark, no live reflection. See \"Memory graph\" in the README for the format.")
+            return 0
+        print(f"config: {config.config_path()}")
+        for name in cfg["models"]:
+            st = core.model_status(name)
+            print(f'{"ok " if st["reachable"] else "-- "}{"local" if st["local"] else "cloud"}  '
+                  f'{name:<12} {",".join(st["roles"]) or "-":<14} {st["label"]}'
+                  + (f'  ({st["note"]})' if st["note"] else ""))
+        print("spark:", " → ".join(cfg["spark"]) or "off")
         return 0
     if cmd == "deepen":
         from . import deepen

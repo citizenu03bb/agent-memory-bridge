@@ -17,7 +17,7 @@ a convenience wrapper for standalone callers (MCP, hook).
 Pure Python, no third-party deps (Brandes betweenness, label-propagation
 communities, TF-IDF). Optional: Ollama for suggest_bridge (the spark).
 """
-import os, re, json, math, random, collections, urllib.request
+import os, re, json, math, random, collections, urllib.request, urllib.parse, urllib.error
 
 
 # ──────────────────────────── paths + catalog ───────────────────────────────
@@ -49,21 +49,30 @@ FEDERATED_SKIP = {"codex:MEMORY", "codex:memory_summary", "codex:raw_memories"}
 
 
 def graph_title():
-    return os.environ.get("MEMORY_GRAPH_TITLE", "Agent memory")
+    from . import config
+    return os.environ.get("MEMORY_GRAPH_TITLE") or config.load().get("title") or "Agent memory"
 
 
 def spark_models():
-    """Models to try, in order, for the build-time spark ([] = off)."""
+    """Model names to try, in order, for the build-time spark ([] = off, the default)."""
+    from . import config
     if os.environ.get("MEMORY_GRAPH_NO_SPARK"):
         return []
     if os.environ.get("MEMORY_GRAPH_MODEL"):
         return [os.environ["MEMORY_GRAPH_MODEL"]]
-    return []
+    return list(config.load()["spark"])
 
 
 def reflect_models():
-    """Model ids offered first in the page's live-reflection menu."""
-    return []
+    """Model names offered in the page's live-reflection menu, default first."""
+    from . import config
+    return list(config.load()["reflect"])
+
+
+def quorum_command():
+    from . import config
+    return (os.environ.get("MEMORY_GRAPH_QUORUM_CMD") or config.load().get("quorum_command")
+            or "<your quorum command>")
 
 
 def linkable(node):
@@ -582,36 +591,115 @@ def parse_bridge(out, trace=""):
             "trace": re.sub(r'\s+', ' ', trace)[:2200]}
 
 
-def _ollama_generate(model, prompt, timeout, think=True):
-    body = {"model": model, "prompt": prompt, "stream": False, "think": think,
-            # think:true spends num_predict on reasoning first, then the answer;
-            # too small a budget lets a long trace starve the answer lines.
-            "options": {"temperature": BRIDGE_PROMPT["temperature"],
-                        "num_predict": BRIDGE_PROMPT["num_predict"]}}
-    req = urllib.request.Request("http://localhost:11434/api/generate", data=json.dumps(body).encode(),
-                                 headers={"Content-Type": "application/json"})
+def _post_json(url, body, headers, timeout):
+    req = urllib.request.Request(url, data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json", **headers})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
         detail = e.read().decode(errors="replace")
-        if think and "think" in detail.lower():          # model without thinking support
-            return _ollama_generate(model, prompt, timeout, think=False)
-        raise RuntimeError(f"HTTP {e.code}: {detail[:80]}") from e
+        raise RuntimeError(f"HTTP {e.code}: {detail[:120]}") from e
+
+
+def _ollama_generate(prov, m, prompt, timeout):
+    think = bool(m.get("think", True))
+    body = {"model": m["model"], "prompt": prompt, "stream": False, "think": think,
+            # think:true spends num_predict on reasoning first, then the answer;
+            # too small a budget lets a long trace starve the answer lines.
+            "options": {"temperature": BRIDGE_PROMPT["temperature"],
+                        "num_predict": BRIDGE_PROMPT["num_predict"]}}
+    url = prov["url"].rstrip("/") + "/api/generate"
+    try:
+        resp = _post_json(url, body, {}, timeout)
+    except RuntimeError as e:
+        if think and "think" in str(e).lower():           # model without thinking support
+            body["think"] = False
+            resp = _post_json(url, body, {}, timeout)
+        else:
+            raise
+    return (resp.get("response") or "").strip(), (resp.get("thinking") or "").strip()
+
+
+def _openai_generate(prov, m, prompt, timeout):
+    headers = {}
+    env = prov.get("api_key_env")
+    if env:
+        key = os.environ.get(env)
+        if not key:
+            raise RuntimeError(f"environment variable {env} is not set")
+        headers["Authorization"] = "Bearer " + key
+    body = {"model": m["model"], "messages": [{"role": "user", "content": prompt}],
+            "temperature": BRIDGE_PROMPT["temperature"]}
+    resp = _post_json(prov["base_url"].rstrip("/") + "/chat/completions", body, headers, timeout)
+    msg = ((resp.get("choices") or [{}])[0].get("message") or {})
+    return (msg.get("content") or "").strip(), (msg.get("reasoning_content") or "").strip()
+
+
+def _clean_env(keys=()):
+    keep = {k: v for k, v in os.environ.items()
+            if k in ("HOME", "PATH", "LANG", "USER", "LOGNAME", "XDG_RUNTIME_DIR", "TERM") or k in keys}
+    return keep
+
+
+def _cli_generate(prov, m, prompt, timeout):
+    """Text-only call through a CLI: empty temp dir, minimal environment, prompt on stdin."""
+    import subprocess, tempfile
+    with tempfile.TemporaryDirectory(prefix="memgraph-cli-") as td:
+        out_file = os.path.join(td, "answer.txt")
+        cmd = [str(c).replace("{output_file}", out_file).replace("{model}", m.get("model") or "")
+               for c in prov["command"]]
+        try:
+            p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=td,
+                               env=_clean_env(prov.get("env_keys") or ()), timeout=timeout)
+        except FileNotFoundError:
+            raise RuntimeError(f"{cmd[0]} is not installed")
+        except subprocess.TimeoutExpired:
+            raise RuntimeError(f"no answer after {timeout}s")
+        text = ""
+        if os.path.exists(out_file):
+            text = open(out_file, encoding="utf-8").read()
+        text = (text or p.stdout).strip()
+        if p.returncode != 0 and not text:
+            raise RuntimeError(f"{cmd[0]} failed (rc={p.returncode}): {p.stderr.strip()[-160:]}")
+        return text, ""
+
+
+def generate(name, prompt, timeout=240):
+    """(answer, trace) from the configured model `name`."""
+    from . import config
+    m, prov = config.model(name)
+    fn = {"ollama": _ollama_generate, "openai": _openai_generate, "cli": _cli_generate}[prov["type"]]
+    return fn(prov, m, prompt, timeout)
+
+
+def is_cloud(name):
+    from . import config
+    try:
+        return not config.model(name)[0]["local"]
+    except config.ConfigError:
+        return True
+
+
+def cloud_excluded(key):
+    from . import config
+    pattern = os.environ.get("MEMORY_GRAPH_CLOUD_EXCLUDE") or config.load()["cloud_exclude"]
+    return bool(re.search(pattern, key, re.I))
 
 
 def suggest_bridge(nodes, sel, model=None, timeout=180, force=False):
-    """Ask the local LLM whether a genuine bridge exists between two distant clusters.
+    """Ask a model whether a genuine bridge exists between two distant clusters.
 
-    A PROVOCATION, never an asserted link — callers display it, never write it.
+    A PROVOCATION, never an asserted link: callers display it, never write it.
     Returns {a,b,title,idea,why,trace,rating,model,dist}, or {a,b,none,reason,...}
-    when the model finds no genuine bridge, or {error}, or None.
-    `nodes` is the {key: node-dict} map; `sel` is a gap/pick dict with a, b
-    (anchors) and am, bm (members)."""
+    when the model finds no genuine bridge, or {error}, or None (spark off).
+    `sel` is a gap dict with a, b (anchors) and am, bm (members)."""
     if not sel or (os.environ.get("MEMORY_GRAPH_NO_SPARK") and not force):
         return None
-    model = model or os.environ.get("MEMORY_GRAPH_MODEL", "gemma4:latest")   # or cloud:codex / cloud:deepseek
-    cloud = model in CLOUD_MODELS
+    model = model or next(iter(spark_models()), None)
+    if not model:
+        return None
+    cloud = is_cloud(model)
     if cloud and (cloud_excluded(sel["a"]) or cloud_excluded(sel["b"])):
         return {"error": "gap anchor is never sent to a cloud model"}
     n_ex = BRIDGE_PROMPT["excerpt"]
@@ -629,13 +717,9 @@ def suggest_bridge(nodes, sel, model=None, timeout=180, force=False):
               + BRIDGE_PROMPT["format"]
               + f"CLUSTER A\n{ctx(sel['a'], sel['am'])}\n\nCLUSTER B\n{ctx(sel['b'], sel['bm'])}\n")
     try:
-        if cloud:
-            out, trace = _cloud_generate(model, prompt), ""
-        else:
-            resp = _ollama_generate(model.removeprefix("ollama:"), prompt, timeout)
-            out, trace = (resp.get("response") or "").strip(), (resp.get("thinking") or "").strip()
+        out, trace = generate(model, prompt, timeout)
     except Exception as e:
-        return {"error": str(e)[:90]}
+        return {"error": str(e)[:120]}
     if not out:
         return {"error": "empty model response"}
     res = parse_bridge(out, trace)
@@ -644,24 +728,10 @@ def suggest_bridge(nodes, sel, model=None, timeout=180, force=False):
 
 
 # ──────────────────────────── live reflection on two notes ──────────────────
-# Used by the graph server's POST /api/reflect (the viz's shift-click and
+# Used by the graph server's POST /api/reflect (the page's shift-click and
 # "deepen"): the server builds the prompt from note ids, never from text the page
-# sends, so the endpoint cannot be used as a generic LLM proxy.
-CLOUD_MODELS = {
-    "cloud:codex": "Codex (ChatGPT subscription)",
-    "cloud:deepseek": "DeepSeek V4 Pro (paid API)",
-}
-# Notes never sent to a cloud model: any id matching this, in any store.
-# Default: personal-finance notes. MEMORY_GRAPH_CLOUD_EXCLUDE replaces the pattern.
-CLOUD_EXCLUDE_RE = re.compile(os.environ.get(
-    "MEMORY_GRAPH_CLOUD_EXCLUDE", r"bank[-_ ]?ledger|bank[-_]statement|releve"), re.I)
-
-
-def cloud_excluded(key):
-    return bool(CLOUD_EXCLUDE_RE.search(key))
-CLOUD_TIMEOUT = 240
-
-
+# sends, and only configured reflect models are accepted, so the endpoint cannot
+# be used as a generic LLM proxy.
 def pair_prompt(nodes, a, b, deepen=False):
     n_ex = BRIDGE_PROMPT["excerpt"]
 
@@ -676,65 +746,17 @@ def pair_prompt(nodes, a, b, deepen=False):
             + f"NOTE A\n{ctx(a)}\n\nNOTE B\n{ctx(b)}\n")
 
 
-def _clean_env():
-    keep = {k: v for k, v in os.environ.items()
-            if k in ("HOME", "PATH", "LANG", "USER", "LOGNAME", "XDG_RUNTIME_DIR", "TERM")}
-    try:   # DeepSeek key for pi, from the single key file (as `consult` does)
-        for line in open(os.path.expanduser("~/.env"), encoding="utf-8"):
-            k, _, v = line.strip().partition("=")
-            if k.removeprefix("export ").strip() == "DEEPSEEK_API_KEY":
-                keep["DEEPSEEK_API_KEY"] = v.strip().strip("\"'")
-    except OSError:
-        pass
-    return keep
-
-
-def _cloud_generate(model, prompt):
-    """Text-only call to a frontier model: no tools, empty temp dir, read-only."""
-    import subprocess, tempfile
-    with tempfile.TemporaryDirectory(prefix="memgraph-cloud-") as td:
-        if model == "cloud:codex":
-            out_file = os.path.join(td, "answer.txt")
-            cmd = ["codex", "exec", "--skip-git-repo-check", "--ephemeral",
-                   "-s", "read-only", "-o", out_file, "-"]
-        elif model == "cloud:deepseek":
-            out_file = None
-            cmd = ["pi", "--print", "--provider", "deepseek", "--model", "deepseek-v4-pro",
-                   "--no-tools", "--no-extensions", "--no-mcp", "--no-skills", "--no-context-files"]
-        else:
-            raise RuntimeError(f"unknown cloud model {model}")
-        try:
-            p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=td,
-                               env=_clean_env(), timeout=CLOUD_TIMEOUT)
-        except FileNotFoundError:
-            raise RuntimeError(f"{cmd[0]} is not installed")
-        except subprocess.TimeoutExpired:
-            raise RuntimeError(f"no answer after {CLOUD_TIMEOUT}s")
-        text = ""
-        if out_file and os.path.exists(out_file):
-            text = open(out_file, encoding="utf-8").read()
-        text = (text or p.stdout).strip()
-        if p.returncode != 0 and not text:
-            raise RuntimeError(f"{cmd[0]} failed (rc={p.returncode}): {p.stderr.strip()[-160:]}")
-        return text
-
-
 def reflect_pair(nodes, a, b, model, deepen=False):
-    """Ask `model` ("ollama:<name>" or a CLOUD_MODELS key) about notes a and b.
+    """Ask a configured reflect model about notes a and b.
     Returns the parse_bridge() dict plus a, b, model; or {error}."""
     if a not in nodes or b not in nodes or a == b:
         return {"error": "unknown note"}
-    prompt = pair_prompt(nodes, a, b, deepen)
+    if model not in reflect_models():
+        return {"error": f"model {model!r} is not in the reflect list of graph.yaml"}
+    if is_cloud(model) and (cloud_excluded(a) or cloud_excluded(b)):
+        return {"error": "this note is never sent to a cloud model; pick a local one"}
     try:
-        if model in CLOUD_MODELS:
-            if cloud_excluded(a) or cloud_excluded(b):
-                return {"error": "this note is never sent to a cloud model; pick a local one"}
-            out, trace = _cloud_generate(model, prompt), ""
-        elif model.startswith("ollama:"):
-            resp = _ollama_generate(model[len("ollama:"):], prompt, timeout=300)
-            out, trace = (resp.get("response") or "").strip(), (resp.get("thinking") or "").strip()
-        else:
-            return {"error": f"unknown model {model!r}"}
+        out, trace = generate(model, pair_prompt(nodes, a, b, deepen), timeout=300)
     except Exception as e:
         return {"error": str(e)[:160]}
     if not out:
@@ -744,38 +766,46 @@ def reflect_pair(nodes, a, b, model, deepen=False):
     return res
 
 
-def list_models():
-    """Models the viz can offer: installed Ollama models + available cloud CLIs."""
+def model_status(name):
+    """{id, label, local, roles, reachable, note} for one configured model (no generation)."""
     import shutil
-    models = []
-    try:
-        with urllib.request.urlopen("http://localhost:11434/api/tags", timeout=3) as r:
-            tags = json.loads(r.read().decode()).get("models", [])
-    except Exception:
-        tags = []
-    for t in sorted(tags, key=lambda t: t.get("size", 0)):
-        name = t.get("name", "")
-        det = t.get("details") or {}
-        if "embed" in name or "bert" in (det.get("family") or ""):
-            continue
-        gb = t.get("size", 0) / 1e9
-        params = det.get("parameter_size", "")
-        pm = re.match(r'([\d.]+)\s*([BM])', params)
-        billions = (float(pm.group(1)) / (1000 if pm.group(2) == "M" else 1)) if pm else gb
-        if billions < 2:          # too small to judge a bridge between two notes
-            continue
-        slow = "very slow" if billions >= 20 else "slow" if billions >= 10 else ""
-        note = ("large: slow on this laptop and may compete with the Inkling server for GPU memory"
-                if billions >= 20 else "")
-        models.append({"id": f"ollama:{name}", "label": f"{name} · {params or f'{gb:.1f} GB'}"
-                       + (f" · {slow}" if slow else ""), "local": True, "note": note})
-    for mid, label in CLOUD_MODELS.items():
-        binary = "codex" if mid == "cloud:codex" else "pi"
-        if shutil.which(binary):
-            who = "OpenAI" if mid == "cloud:codex" else "DeepSeek"
-            models.append({"id": mid, "label": "☁ " + label, "local": False,
-                           "note": f"sends both notes' text to {who}"})
-    return models
+    from . import config
+    cfg = config.load()
+    m, prov = config.model(name)
+    roles = [r for r in ("spark", "reflect") if name in cfg[r]]
+    reach, why = False, ""
+    if prov["type"] == "ollama":
+        try:
+            with urllib.request.urlopen(prov["url"].rstrip("/") + "/api/tags", timeout=3) as r:
+                tags = {t.get("name") for t in json.loads(r.read().decode()).get("models", [])}
+            reach = m["model"] in tags or (m["model"] + ":latest") in tags
+            why = "" if reach else f"{m['model']} is not pulled in Ollama"
+        except Exception:
+            why = "Ollama does not answer at " + prov["url"]
+    elif prov["type"] == "openai":
+        env = prov.get("api_key_env")
+        reach = not env or bool(os.environ.get(env))
+        why = "" if reach else f"{env} is not set"
+    else:
+        reach = bool(shutil.which(prov["command"][0]))
+        why = "" if reach else f"{prov['command'][0]} is not installed"
+    host = urllib.parse.urlparse(prov.get("url") or prov.get("base_url") or "").hostname
+    note = ("" if m["local"] else
+            "cloud: sends note text " + (f"to {host}" if host else f"through {prov['command'][0]}"))
+    return {"id": name, "label": ("" if m["local"] else "☁ ") + m.get("label", name),
+            "local": m["local"], "roles": roles, "reachable": reach,
+            "note": "; ".join(x for x in (note, why) if x)}
+
+
+def list_models():
+    """The page's live-reflection menu: configured reflect models, default first."""
+    out = []
+    for name in reflect_models():
+        try:
+            out.append(model_status(name))
+        except Exception as e:
+            out.append({"id": name, "label": name, "local": False, "reachable": False, "note": str(e)[:120]})
+    return out
 
 
 # ──────────────────────────── CLI (verification / hook backend) ─────────────
