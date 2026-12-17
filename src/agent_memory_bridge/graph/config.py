@@ -7,7 +7,8 @@ empty live-reflection menu, and suggest_bridge says no model is configured.
       ollama:   {type: ollama, url: http://127.0.0.1:11434}
       codex:    {type: cli, command: [codex, exec, --skip-git-repo-check, --ephemeral,
                                       -s, read-only, -o, "{output_file}", -]}
-      deepseek: {type: openai, base_url: https://api.deepseek.com/v1, api_key_env: DEEPSEEK_API_KEY}
+      deepseek: {type: openai, base_url: https://api.deepseek.com/v1,
+                 api_key_cmd: [secret-tool, lookup, service, deepseek, account, api]}
     models:                         # names used everywhere else
       gemma: {provider: ollama, model: "gemma4:latest", think: true}
       codex: {provider: codex, label: "Codex (ChatGPT subscription)"}
@@ -20,9 +21,10 @@ empty live-reflection menu, and suggest_bridge says no model is configured.
 
 Provider types:
   ollama  POST {url}/api/generate. Local when the url is a loopback address.
-  openai  POST {base_url}/chat/completions (any compatible API). The key is read
-          from the environment variable named by api_key_env, never from the file.
-          Local when base_url is a loopback address.
+  openai  POST {base_url}/chat/completions (any compatible API). The key comes
+          from api_key_cmd (a command printing it, run at call time, e.g. a
+          keyring lookup) or from the environment variable named by api_key_env;
+          never from the file. Local when base_url is a loopback address.
   cli     Runs `command` with the prompt on stdin in an empty temporary directory
           and a minimal environment (plus the variables listed in env_keys); the
           answer is stdout, or the file given as "{output_file}". Treated as cloud
@@ -74,6 +76,11 @@ def _validate(raw):
         elif p["type"] == "openai":
             if not p.get("base_url"):
                 raise ConfigError(f"provider {name!r}: openai needs base_url")
+            if p.get("api_key_env") and p.get("api_key_cmd"):
+                raise ConfigError(f"provider {name!r}: give api_key_env or api_key_cmd, not both")
+            cmd = p.get("api_key_cmd")
+            if cmd is not None and not (isinstance(cmd, list) and cmd and all(isinstance(c, str) for c in cmd)):
+                raise ConfigError(f"provider {name!r}: api_key_cmd must be a non-empty list of strings")
         elif not (isinstance(p.get("command"), list) and p["command"]):
             raise ConfigError(f"provider {name!r}: cli needs a command list")
         p["local"] = _is_local(p)

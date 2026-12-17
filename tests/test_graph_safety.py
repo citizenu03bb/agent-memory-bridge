@@ -330,3 +330,76 @@ def test_linked_note_renders_with_reason_and_leaves_orphans(tmp_path):
                                 out.read_text(), re.S).group(1))
     edge = next(e for e in data["edges"] if {e["s"], e["t"]} == {nid, WEB})
     assert edge.get("via") == "links" and edge["reason"] == "same staging GPU" and not edge.get("sim")
+
+
+# ── api_key_cmd: key fetched at call time, never stored or shown ─────────────
+def _key_cfg(cmd):
+    write_cfg(f"""
+providers: {{api: {{type: openai, base_url: https://api.example.com/v1, api_key_cmd: {json.dumps(cmd)}}}}}
+models: {{big: {{provider: api, model: big-1}}}}
+spark: [big]
+reflect: [big]
+""")
+
+
+def test_api_key_cmd_key_only_in_the_auth_header(tmp_path, monkeypatch, capsys):
+    key = "sk-FROM-KEYRING-456"
+    vault = tmp_path / "vault"                 # stands in for the keyring
+    vault.write_text(key)
+    _key_cfg([sys.executable, "-c", f"print(open({str(vault)!r}).read())"])
+    seen = []
+
+    class Resp:
+        def __init__(self, body):
+            self.body = body
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return self.body
+
+    def fake_urlopen(req, timeout=None):
+        seen.append(req)
+        answer = "VERDICT: NONE\nREASON: unrelated"
+        return Resp(json.dumps({"choices": [{"message": {"content": answer}}]}).encode())
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(core, "gaps", lambda *a, **k: [gap(NPM, RULES)])
+    out = tmp_path / "g.html"
+    st = build.build(out=str(out))
+    from agent_memory_bridge.cli import main
+    main(["graph", "models"])
+    printed = capsys.readouterr()
+    assert st["spark"]["none"] is True
+    assert seen[0].get_header("Authorization") == "Bearer " + key
+    assert key not in out.read_text() and key not in printed.out + printed.err
+    assert key not in json.dumps(config.load())
+    assert key not in os.environ.values()
+
+
+def test_api_key_cmd_failures_are_clear_and_leak_nothing():
+    _key_cfg([sys.executable, "-c", "import sys; print('sk-PARTIAL'); sys.exit(1)"])
+    with pytest.raises(RuntimeError) as e:
+        core.generate("big", "p")
+    assert "returned no key (rc=1)" in str(e.value) and "PARTIAL" not in str(e.value)
+    _key_cfg(["no-such-keyring-tool"])
+    with pytest.raises(RuntimeError, match="is not installed"):
+        core.generate("big", "p")
+    assert "is not installed" in core.model_status("big")["note"]
+
+
+def test_api_key_cmd_is_not_run_by_graph_models(tmp_path):
+    marker = tmp_path / "ran"
+    _key_cfg([sys.executable, "-c", f"open({str(marker)!r}, 'w'); print('k')"])
+    assert core.model_status("big")["reachable"] is True
+    assert not marker.exists()
+
+
+def test_api_key_env_and_cmd_together_are_rejected():
+    write_cfg("providers: {api: {type: openai, base_url: https://x/v1, api_key_env: K, api_key_cmd: [echo, k]}}")
+    with pytest.raises(config.ConfigError, match="not both"):
+        config.load()

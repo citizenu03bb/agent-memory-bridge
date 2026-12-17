@@ -193,7 +193,10 @@ providers:
     type: cli
     command: [codex, exec, --skip-git-repo-check, --ephemeral, -s, read-only, -o, "{output_file}", -]
   # 3. A paid API (any OpenAI-compatible endpoint): billed per token by that vendor
-  deepseek: {type: openai, base_url: https://api.deepseek.com/v1, api_key_env: DEEPSEEK_API_KEY}
+  deepseek:
+    type: openai
+    base_url: https://api.deepseek.com/v1
+    api_key_cmd: [secret-tool, lookup, service, deepseek, account, api]   # or api_key_env: DEEPSEEK_API_KEY
 models:
   gemma: {provider: ollama, model: "gemma4:latest", think: true}
   codex: {provider: codex, label: "Codex (ChatGPT subscription)"}
@@ -207,7 +210,8 @@ quorum_command: ~/bin/quorum.sh # used by `graph deepen compose`
 
 - `ollama` and `openai` providers are local when their URL is a loopback address; a `cli` provider is cloud unless it says `local: true`. Anything not local is cloud.
 - `cli` runs the command in an empty temporary directory with a minimal environment (`HOME`, `PATH`, locale, plus the names in `env_keys`); the prompt comes on stdin, the answer is stdout or the `{output_file}` it writes.
-- API keys are read from the environment variable named by `api_key_env`; they are never written in the file.
+- API keys are never written in the file. Prefer `api_key_cmd`: a command that prints the key, run at each call (a keyring lookup such as `secret-tool`, `pass show …`, `op read …`), so the key is held in memory for one request and never sits in an environment that agents and their shells inherit. `api_key_env` reads it from an environment variable instead. `graph models` checks that the command exists but never runs it.
+  To put a key in the GNOME keyring: `secret-tool store --label="DeepSeek API" service deepseek account api` (it prompts for the value).
 - A cloud model receives the note text described above. Ids matching `cloud_exclude` are never sent to one, neither as anchors nor as cluster members.
 - `MEMORY_GRAPH_MODEL` (a model name, or `ollama:<tag>`) and `MEMORY_GRAPH_NO_SPARK=1` override the spark for one run.
 

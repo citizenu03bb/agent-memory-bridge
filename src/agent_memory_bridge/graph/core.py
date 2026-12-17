@@ -625,13 +625,35 @@ def _ollama_generate(prov, m, prompt, timeout):
     return (resp.get("response") or "").strip(), (resp.get("thinking") or "").strip()
 
 
-def _openai_generate(prov, m, prompt, timeout):
-    headers = {}
+def _api_key(prov):
+    """The provider's API key, or None. Held in memory for one request only."""
+    cmd = prov.get("api_key_cmd")
+    if cmd:
+        import subprocess
+        try:
+            p = subprocess.run(cmd, capture_output=True, text=True, timeout=15, stdin=subprocess.DEVNULL)
+        except FileNotFoundError:
+            raise RuntimeError(f"api_key_cmd: {cmd[0]} is not installed")
+        except subprocess.TimeoutExpired:
+            raise RuntimeError("api_key_cmd did not answer within 15s (keyring locked?)")
+        key = p.stdout.strip()
+        if p.returncode != 0 or not key:
+            # never echo stdout: it may hold part of a secret
+            raise RuntimeError(f"api_key_cmd returned no key (rc={p.returncode})")
+        return key
     env = prov.get("api_key_env")
     if env:
         key = os.environ.get(env)
         if not key:
             raise RuntimeError(f"environment variable {env} is not set")
+        return key
+    return None
+
+
+def _openai_generate(prov, m, prompt, timeout):
+    headers = {}
+    key = _api_key(prov)
+    if key:
         headers["Authorization"] = "Bearer " + key
     body = {"model": m["model"], "messages": [{"role": "user", "content": prompt}],
             "temperature": BRIDGE_PROMPT["temperature"]}
@@ -787,9 +809,13 @@ def model_status(name):
         except Exception:
             why = "Ollama does not answer at " + prov["url"]
     elif prov["type"] == "openai":
-        env = prov.get("api_key_env")
-        reach = not env or bool(os.environ.get(env))
-        why = "" if reach else f"{env} is not set"
+        env, kcmd = prov.get("api_key_env"), prov.get("api_key_cmd")
+        if kcmd:   # not run here: listing models never fetches a secret
+            reach = bool(shutil.which(kcmd[0]))
+            why = "" if reach else f"api_key_cmd: {kcmd[0]} is not installed"
+        else:
+            reach = not env or bool(os.environ.get(env))
+            why = "" if reach else f"{env} is not set"
     else:
         reach = bool(shutil.which(prov["command"][0]))
         why = "" if reach else f"{prov['command'][0]} is not installed"
