@@ -14,6 +14,8 @@ The [answerability pilot](ANSWERABILITY.md) tests whether the retrieved passage 
 
 The [property and unit pilot](PROPERTIES.md) compares direct decisions with structured extraction by Qwen 4B. See [bilingual results](PROPERTIES_RESULTS.md).
 
+The [independent extraction pilot](INDEPENDENT.md) hides the question during passage reading. See [bilingual crossover results](INDEPENDENT_RESULTS.md).
+
 ## Reproduce
 
 ```sh

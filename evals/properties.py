@@ -58,8 +58,8 @@ def schema(lang, arm):
     return dict(type="object", properties=fields, required=list(fields), additionalProperties=False)
 
 
-def cases():
-    with DATA.open(encoding="utf-8") as f:
+def cases(path=DATA):
+    with path.open(encoding="utf-8") as f:
         for row in csv.DictReader(f, delimiter="\t"):
             for lang in ("en", "fr"):
                 for side in ("positive", "negative"):
@@ -71,9 +71,9 @@ def cases():
                                observed_unit=row[side+"_unit"])
 
 
-def jobs():
+def jobs(path=DATA):
     items = []
-    for c in cases():
+    for c in cases(path):
         lang = c["lang"]
         for arm in ("base", "structured"):
             prefix = BASE[lang] + CONVERT[lang] if arm == "base" else EXTRACT[lang]
@@ -97,7 +97,10 @@ def settings():
 
 
 def run(path):
-    inputs, cfg = jobs(), settings()
+    run_jobs(path, jobs(), settings())
+
+
+def run_jobs(path, inputs, cfg):
     fingerprint = signature(inputs, cfg)
     path.parent.mkdir(parents=True, exist_ok=True)
     done = set()

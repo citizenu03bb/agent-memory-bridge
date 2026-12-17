@@ -68,8 +68,9 @@ def verify(lang, passage, arm, raw):
                 unit=unit and copied, fields=fields)
 
 
-def compact(path):
-    jobs = pilot.jobs()
+def compact(path, jobs=None):
+    if jobs is None:
+        jobs = pilot.jobs()
     by_id = {j["id"]: j for j in jobs}
     rows = []
     for line in path.read_text().splitlines():
