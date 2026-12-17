@@ -32,6 +32,8 @@ The [public forum pilot](PUBLIC.md) checks standalone questions with two blind a
 
 [E3](E3.md) compares deterministic controls and local models against external ClariQ and TempAmbiQA labels. See [results](E3_RESULTS.md).
 
+[E3c and E3d](E3CD.md) cover AmbigNQ consensus labels and WildChat decision rates. See [results](E3CD_RESULTS.md).
+
 ## Reproduce
 
 ```sh
