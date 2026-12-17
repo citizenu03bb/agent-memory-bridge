@@ -58,7 +58,7 @@ def spark_models():
         return []
     if os.environ.get("MEMORY_GRAPH_MODEL"):
         return [os.environ["MEMORY_GRAPH_MODEL"]]
-    return ["cloud:codex", "gemma4:latest"]
+    return []
 
 
 def reflect_models():
@@ -600,7 +600,7 @@ def _ollama_generate(model, prompt, timeout, think=True):
         raise RuntimeError(f"HTTP {e.code}: {detail[:80]}") from e
 
 
-def suggest_bridge(nodes, sel, model=None, timeout=180):
+def suggest_bridge(nodes, sel, model=None, timeout=180, force=False):
     """Ask the local LLM whether a genuine bridge exists between two distant clusters.
 
     A PROVOCATION, never an asserted link — callers display it, never write it.
@@ -608,7 +608,7 @@ def suggest_bridge(nodes, sel, model=None, timeout=180):
     when the model finds no genuine bridge, or {error}, or None.
     `nodes` is the {key: node-dict} map; `sel` is a gap/pick dict with a, b
     (anchors) and am, bm (members)."""
-    if not sel or os.environ.get("MEMORY_GRAPH_NO_SPARK"):
+    if not sel or (os.environ.get("MEMORY_GRAPH_NO_SPARK") and not force):
         return None
     model = model or os.environ.get("MEMORY_GRAPH_MODEL", "gemma4:latest")   # or cloud:codex / cloud:deepseek
     cloud = model in CLOUD_MODELS

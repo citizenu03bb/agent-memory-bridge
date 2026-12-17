@@ -1,5 +1,6 @@
 """MCP Server exposing memory tools via the Model Context Protocol."""
 
+import json
 from typing import List, Optional
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
@@ -13,6 +14,8 @@ from .core import (
     search_memories as core_search,
 )
 
+from .graph import links as graph_links
+from .graph import tools as graph_tools
 from .graph.check import report_text
 
 app = MCPServer("agent-memory-bridge")
@@ -97,6 +100,102 @@ def record_memory(
         raise ToolError(str(e))
     except Exception as e:
         raise ToolError(f"Unexpected error recording memory: {e}")
+
+
+# ── memory graph: structure of the federated store, and explicit links ─────
+def _json(obj) -> str:
+    return json.dumps(obj, ensure_ascii=False, indent=2)
+
+
+@app.tool(
+    name="memory_overview",
+    description="Structural snapshot of the federated memory graph: counts, discourse health, bridge "
+                "memories, the top structural gaps, orphans and unlinked near-duplicates. Start here.",
+)
+def memory_overview() -> str:
+    return _json(graph_tools.overview())
+
+
+@app.tool(
+    name="memory_health",
+    description="Discourse-structure read of the memory graph: state (focused/diversified/dispersed/"
+                "biased), modularity Q and cluster counts.",
+)
+def memory_health() -> str:
+    return _json(graph_tools.health())
+
+
+@app.tool(
+    name="memory_betweenness",
+    description="The bridge memories (highest betweenness centrality): those that hold the graph "
+                "together; removing them fragments it.",
+)
+def memory_betweenness(top: int = 8) -> str:
+    return _json(graph_tools.betweenness(top))
+
+
+@app.tool(
+    name="memory_gaps",
+    description="Structural gaps: pairs of sizeable, distant clusters with few or no links between "
+                "them. The places to look for a non-obvious connection.",
+)
+def memory_gaps(top: int = 5) -> str:
+    return _json(graph_tools.gaps(top))
+
+
+@app.tool(
+    name="memory_neighbors",
+    description="The k-hop neighbourhood of a memory (id or name) in the graph, with the reason of "
+                "each explicit link. Useful before researching a topic.",
+)
+def memory_neighbors(node: str, hops: int = 2) -> str:
+    return _json(graph_tools.neighbors(node, hops))
+
+
+@app.tool(
+    name="memory_graph_search",
+    description="Memories most related to a free-text query by TF-IDF overlap (topic-level; "
+                "search_memories is the line-level text search).",
+)
+def memory_graph_search(query: str, k: int = 6) -> str:
+    return _json(graph_tools.graph_search(query, k))
+
+
+@app.tool(
+    name="suggest_bridge",
+    description="Ask the configured model whether a genuine bridge exists between two memories or "
+                "their clusters. A provocation to think with, never a stored link; 'no real bridge' is "
+                "a normal answer. Needs a model in ~/.config/agent-memory-bridge/graph.yaml; may "
+                "take 10-60 s, and a cloud model receives both notes' summaries.",
+)
+def suggest_bridge(a: str, b: str, model: Optional[str] = None) -> str:
+    return _json(graph_tools.suggest_bridge(a, b, model))
+
+
+@app.tool(
+    name="link_memories",
+    description="Link two memories by qualified id (e.g. claude:global/<slug>, neutral:<slug>). A "
+                "reason is required. Only link what you have verified belongs together; never link "
+                "on similarity alone.",
+)
+def link_memories(src: str, dst: str, reason: str, agent: str) -> str:
+    try:
+        rec = graph_links.link(src, dst, reason=reason, agent=agent)
+    except ValueError as e:
+        raise ToolError(str(e))
+    return f"Linked {rec['src']} -> {rec['dst']} ({rec['reason']})"
+
+
+@app.tool(
+    name="unlink_memories",
+    description="Remove a link made with link_memories. A reason is required.",
+)
+def unlink_memories(src: str, dst: str, reason: str, agent: str) -> str:
+    try:
+        rec = graph_links.unlink(src, dst, reason=reason, agent=agent)
+    except ValueError as e:
+        raise ToolError(str(e))
+    return f"Unlinked {rec['src']} -> {rec['dst']} ({rec['reason']})"
 
 
 def main():

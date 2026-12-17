@@ -65,3 +65,27 @@ async def test_mcp_record_memory_success():
     assert res is not None
     assert "Successfully recorded memory note" in res.content[0].text
     assert "Evidence: commit:98765432" in res.content[0].text
+
+
+@pytest.mark.asyncio
+async def test_mcp_graph_tools_and_links():
+    names = {t.name for t in await app.list_tools()}
+    assert {"memory_overview", "memory_gaps", "memory_neighbors", "link_memories", "unlink_memories"} <= names
+
+    res = await app.call_tool("link_memories", {
+        "src": "claude:global/webapp_project", "dst": "claude:global/npm_global_prefix",
+        "reason": "the webapp build uses that prefix", "agent": "pi"})
+    assert "Linked" in res.content[0].text
+
+    res = await app.call_tool("memory_neighbors", {"node": "webapp_project", "hops": 1})
+    assert "the webapp build uses that prefix" in res.content[0].text
+
+    with pytest.raises(ToolError):
+        await app.call_tool("link_memories", {"src": "claude:global/webapp_project", "dst": "neutral:nope",
+                                              "reason": "r", "agent": "pi"})
+
+
+@pytest.mark.asyncio
+async def test_mcp_suggest_bridge_without_config_says_so():
+    res = await app.call_tool("suggest_bridge", {"a": "webapp_project", "b": "npm_global_prefix"})
+    assert "no model configured" in res.content[0].text
