@@ -139,3 +139,25 @@ def test_missing_conflict_keeps_both_ids_visible():
     info = links.memory_status(A)
     assert info["status"] == "disputed" and info["current"] is None
     assert info["conflicts"] == [[A, "neutral:gone"]]
+
+
+def test_competing_replacements_disputed_until_unlinked():
+    links.link(B, A, "revision one", relation="supersedes")
+    links.link(C, A, "revision two", relation="supersedes")
+    for candidate in (B, C):
+        status = links.memory_status(candidate)
+        assert status["status"] == "disputed" and status["current"] is None
+        assert status["issues"] == [{"predecessor": A, "branch": sorted([B, C])}]
+    links.unlink(C, A, "withdraw competing claim")
+    assert links.memory_status(A)["current"] == B
+    assert links.memory_status(B)["status"] == "active"
+
+
+def test_competition_follows_descendants_without_tainting_unrelated_nodes():
+    from agent_memory_bridge.graph.critical import CriticalIndex
+    edges = {(new, old): {"relation": "supersedes"} for old, new in
+             [("a", "b"), ("a", "c"), ("b", "d"), ("d", "e"), ("e", "d")]}
+    idx = CriticalIndex(set("abcdef"), edges)
+    for node in "abcde":
+        assert idx.resolve(node)["status"] == "disputed"
+    assert idx.resolve("f")["status"] == "active"

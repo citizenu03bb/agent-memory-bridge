@@ -132,3 +132,14 @@ def test_unreadable_pin_never_silent(data):
     (get_neutral_notes_dir() / "broken.md").write_bytes(data)
     with pytest.raises(ValueError, match="pins.*neutral:broken"):
         result()
+
+
+def test_competing_successor_found_without_predecessor_cannot_give_advice():
+    old = note("base", "obsolete")
+    one = note("revision", "gateway use port 9999")
+    other = note("alternative", "use port 8888")
+    for new in (one, other):
+        links.link(new, old, "update", relation="supersedes")
+    answer = brief.brief("demo", "gateway")
+    assert all(x in answer for x in [old, one, other, "disputed"])
+    assert "9999" not in answer and "8888" not in answer

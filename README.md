@@ -268,7 +268,7 @@ CLI `status ID` and MCP `memory_status(node=ID)` return the path, current ID, co
 
 - `active` means no recorded objection or replacement. It cannot certify truth.
 - `superseded` identifies historical content. Check `conflicts` before using its successor.
-- `disputed` flags a conflict or unresolved history. Cycles, multiple successors and missing critical endpoints produce issues and a null current ID.
+- `disputed` flags a conflict or unresolved history. Cycles, multiple successors and missing critical endpoints produce issues and a null current ID. Competing replacements and their descendants stay disputed, even when retrieved separately. Resolve a fork by explicitly unlinking the withdrawn replacement claim with a reason.
 
 CLI `read` and MCP `read_memory` prepend a `[memory-status]` JSON warning for non-active notes and still return the requested original text. Python `read_memory` preserves raw content by default (use `warn=True` for warnings).
 

@@ -22,6 +22,23 @@ class CriticalIndex:
                 self.conflicts[src].add(dst)
                 self.conflicts[dst].add(src)
 
+        # A successor may itself be retrieved without its predecessor. Keep
+        # every competing lineage disputed until the fork is explicitly edited.
+        self.competing = defaultdict(list)
+        for parent, candidates in sorted(self.replacements.items()):
+            if len(candidates) < 2:
+                continue
+            issue = {"predecessor": parent, "branch": sorted(candidates)}
+            pending = list(candidates)
+            visited = {parent}
+            while pending:
+                node = pending.pop()
+                if node in visited:
+                    continue
+                visited.add(node)
+                self.competing[node].append(issue)
+                pending.extend(self.replacements.get(node, ()))
+
     def _trace(self, key):
         """Trace a unique path, stopping at the first uncertain decision."""
         path, seen, issues = [], set(), []
@@ -34,6 +51,9 @@ class CriticalIndex:
             seen.add(current)
             if current in self.missing:
                 issues.append({"missing": sorted(self.missing[current])})
+            if current in self.competing:
+                issues.extend(self.competing[current])
+                break
             choices = self.replacements.get(current, ())
             if len(choices) > 1:
                 issues.append({"branch": sorted(choices)})
