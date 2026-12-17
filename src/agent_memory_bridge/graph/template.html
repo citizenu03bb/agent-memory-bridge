@@ -239,7 +239,9 @@ function draw(){
     if(!visible(n)) continue;
     const [x,y]=toScreen(n); const r=R(n)*Math.min(scale,1.3);
     const c=COL[n.type]||'#bbb';
-    let dim = (hi && n!==hi && !(near&&near.has(n.id))) || (query && !matches(n));
+    // a focused star (hover/selection) and its neighbours win over the search filter
+    const focus = hi && (n===hi || (near&&near.has(n.id)));
+    let dim = hi ? !(focus || matches(n)) : (query && !matches(n));
     const emph = matches(n) || n===hi;
     ctx.globalAlpha = dim?0.18:1;
     ctx.shadowColor=c; ctx.shadowBlur=(emph?26:14)*Math.min(scale,1.2);
@@ -254,20 +256,23 @@ function draw(){
     if(labelMode==='all') show=true;
     else if(labelMode==='hubs') show = n.deg>=4 || n.type==='user';
     if(matches(n)) show=true;
-    if(hi && (n===hi || (near&&near.has(n.id)))) show=true;
+    if(focus) show=true;
     if(hi && dim) show=false;
     if(show) labels.push([n,x,y,r,dim]);
   }
   // labels on top — greedy collision-skip so they never overlap at rest
   ctx.font='12px "DejaVu Sans",sans-serif'; ctx.textAlign='center'; ctx.textBaseline='top';
-  const prio = n => n===selected?4 : n===hi?3 : matches(n)?2 : 0;
+  const inFocus = n => hi && (n===hi || (near&&near.has(n.id)));
+  const prio = n => n===selected?4 : n===hi?3 : inFocus(n)?2 : matches(n)?1 : 0;
   labels.sort((A,B)=> (prio(B[0])-prio(A[0])) || (B[0].deg-A[0].deg));
   const placed=[];
   for(const [n,x,y,r,dim] of labels){
     const t=n.label.length>26?n.label.slice(0,24)+'…':n.label;
     const w=ctx.measureText(t).width;
     const rect=[x-w/2-4, y+r+3, w+8, 16];
-    const forced = (n===hi||n===selected||matches(n));
+    // with a focus, only the focused star is forced; its neighbours come next (prio) and
+    // other search hits yield, so labels never pile up; zooming in reveals the rest
+    const forced = hi ? (n===hi||n===selected) : matches(n);
     let clash=false;
     for(const p of placed){ if(rect[0]<p[0]+p[2] && rect[0]+rect[2]>p[0] && rect[1]<p[1]+p[3] && rect[1]+rect[3]>p[1]){ clash=true; break; } }
     if(clash && !forced) continue;
