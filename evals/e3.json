@@ -1,0 +1,4362 @@
+{
+  "clariq": {
+    "items": [
+      {
+        "id": "train-109",
+        "label": 2,
+        "rule": true
+      },
+      {
+        "id": "train-194",
+        "label": 2,
+        "rule": true
+      },
+      {
+        "id": "train-182",
+        "label": 4,
+        "rule": false
+      },
+      {
+        "id": "train-185",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "train-150",
+        "label": 3,
+        "rule": false
+      },
+      {
+        "id": "train-192",
+        "label": 3,
+        "rule": false
+      },
+      {
+        "id": "train-295",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "train-127",
+        "label": 3,
+        "rule": false
+      },
+      {
+        "id": "train-236",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "train-155",
+        "label": 4,
+        "rule": false
+      },
+      {
+        "id": "train-29",
+        "label": 3,
+        "rule": true
+      },
+      {
+        "id": "train-221",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "train-188",
+        "label": 3,
+        "rule": true
+      },
+      {
+        "id": "train-157",
+        "label": 3,
+        "rule": false
+      },
+      {
+        "id": "dev-35",
+        "label": 3,
+        "rule": false
+      },
+      {
+        "id": "train-89",
+        "label": 2,
+        "rule": false
+      },
+      {
+        "id": "train-177",
+        "label": 2,
+        "rule": false
+      },
+      {
+        "id": "train-92",
+        "label": 4,
+        "rule": true
+      },
+      {
+        "id": "train-60",
+        "label": 4,
+        "rule": true
+      },
+      {
+        "id": "train-6",
+        "label": 2,
+        "rule": false
+      },
+      {
+        "id": "dev-142",
+        "label": 2,
+        "rule": false
+      },
+      {
+        "id": "train-224",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "train-147",
+        "label": 2,
+        "rule": false
+      },
+      {
+        "id": "train-145",
+        "label": 4,
+        "rule": true
+      },
+      {
+        "id": "dev-8",
+        "label": 4,
+        "rule": false
+      },
+      {
+        "id": "dev-133",
+        "label": 2,
+        "rule": false
+      },
+      {
+        "id": "train-68",
+        "label": 4,
+        "rule": true
+      },
+      {
+        "id": "train-46",
+        "label": 2,
+        "rule": true
+      },
+      {
+        "id": "train-72",
+        "label": 4,
+        "rule": true
+      },
+      {
+        "id": "train-217",
+        "label": 2,
+        "rule": false
+      },
+      {
+        "id": "dev-219",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "train-112",
+        "label": 2,
+        "rule": false
+      },
+      {
+        "id": "train-146",
+        "label": 3,
+        "rule": false
+      },
+      {
+        "id": "dev-165",
+        "label": 3,
+        "rule": false
+      },
+      {
+        "id": "train-36",
+        "label": 3,
+        "rule": false
+      },
+      {
+        "id": "train-57",
+        "label": 2,
+        "rule": true
+      },
+      {
+        "id": "dev-25",
+        "label": 4,
+        "rule": false
+      },
+      {
+        "id": "train-130",
+        "label": 3,
+        "rule": false
+      },
+      {
+        "id": "train-154",
+        "label": 4,
+        "rule": true
+      },
+      {
+        "id": "train-15",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "train-91",
+        "label": 2,
+        "rule": true
+      },
+      {
+        "id": "train-284",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "dev-118",
+        "label": 2,
+        "rule": false
+      },
+      {
+        "id": "dev-250",
+        "label": 2,
+        "rule": false
+      },
+      {
+        "id": "train-234",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "train-138",
+        "label": 3,
+        "rule": false
+      },
+      {
+        "id": "train-40",
+        "label": 3,
+        "rule": false
+      },
+      {
+        "id": "train-81",
+        "label": 3,
+        "rule": true
+      },
+      {
+        "id": "train-119",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "train-136",
+        "label": 2,
+        "rule": true
+      },
+      {
+        "id": "train-94",
+        "label": 4,
+        "rule": true
+      },
+      {
+        "id": "train-48",
+        "label": 2,
+        "rule": true
+      },
+      {
+        "id": "train-141",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "train-296",
+        "label": 3,
+        "rule": false
+      },
+      {
+        "id": "train-19",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "train-22",
+        "label": 2,
+        "rule": false
+      },
+      {
+        "id": "dev-123",
+        "label": 3,
+        "rule": false
+      },
+      {
+        "id": "train-73",
+        "label": 3,
+        "rule": true
+      },
+      {
+        "id": "dev-229",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "dev-152",
+        "label": 3,
+        "rule": false
+      },
+      {
+        "id": "train-56",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "train-197",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "train-263",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "train-163",
+        "label": 3,
+        "rule": false
+      },
+      {
+        "id": "train-186",
+        "label": 4,
+        "rule": true
+      },
+      {
+        "id": "train-239",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "train-52",
+        "label": 4,
+        "rule": true
+      },
+      {
+        "id": "train-1",
+        "label": 2,
+        "rule": true
+      },
+      {
+        "id": "train-93",
+        "label": 4,
+        "rule": true
+      },
+      {
+        "id": "train-175",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "train-223",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "dev-164",
+        "label": 4,
+        "rule": false
+      },
+      {
+        "id": "train-34",
+        "label": 3,
+        "rule": true
+      },
+      {
+        "id": "train-63",
+        "label": 4,
+        "rule": true
+      },
+      {
+        "id": "train-84",
+        "label": 3,
+        "rule": false
+      },
+      {
+        "id": "dev-83",
+        "label": 4,
+        "rule": true
+      },
+      {
+        "id": "train-23",
+        "label": 2,
+        "rule": true
+      },
+      {
+        "id": "dev-74",
+        "label": 3,
+        "rule": true
+      },
+      {
+        "id": "train-47",
+        "label": 4,
+        "rule": false
+      },
+      {
+        "id": "train-14",
+        "label": 4,
+        "rule": false
+      },
+      {
+        "id": "train-198",
+        "label": 3,
+        "rule": false
+      },
+      {
+        "id": "dev-126",
+        "label": 2,
+        "rule": false
+      },
+      {
+        "id": "train-97",
+        "label": 2,
+        "rule": true
+      },
+      {
+        "id": "train-5",
+        "label": 4,
+        "rule": true
+      },
+      {
+        "id": "train-77",
+        "label": 4,
+        "rule": true
+      },
+      {
+        "id": "train-266",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "train-7",
+        "label": 3,
+        "rule": false
+      },
+      {
+        "id": "train-170",
+        "label": 4,
+        "rule": true
+      },
+      {
+        "id": "train-66",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "dev-37",
+        "label": 3,
+        "rule": true
+      },
+      {
+        "id": "train-90",
+        "label": 4,
+        "rule": true
+      },
+      {
+        "id": "train-189",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "train-108",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "dev-45",
+        "label": 2,
+        "rule": false
+      },
+      {
+        "id": "train-203",
+        "label": 2,
+        "rule": false
+      },
+      {
+        "id": "dev-101",
+        "label": 2,
+        "rule": false
+      },
+      {
+        "id": "dev-20",
+        "label": 4,
+        "rule": true
+      },
+      {
+        "id": "dev-256",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "train-261",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "train-70",
+        "label": 4,
+        "rule": false
+      }
+    ],
+    "instruction": "Does this search request strongly need a clarifying question before searching? Set positive to true if the intent is broad or unclear enough that clarification would materially change the results. Set false if a useful focused search is possible as written or clarification is minor.",
+    "Qwen": {
+      "settings": {
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "options": {
+          "num_gpu": 0,
+          "num_ctx": 1024,
+          "num_predict": 128,
+          "seed": 42,
+          "temperature": 0
+        },
+        "ollama": "0.40.23",
+        "task": "clariq",
+        "schemas": {
+          "decision": {
+            "type": "object",
+            "properties": {
+              "positive": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "positive"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "sources": {
+          "train.tsv": "65d3da13b2d6ea77e7eaa45290894ffc162a5bd000e7640decd1b0a272a6e9d1",
+          "dev.tsv": "68d2a5f87eab73721979b5f45f64099a9b2f080db1d0ce4b979d9daa4249906e",
+          "temp.json": "e71fa96f389e45d73c61915461f9b0b3f6207e956fd5b3eb72d19c66cfee9942"
+        }
+      },
+      "fingerprint": "c53df7bea47ba48e584ff95a440ecc0e3596d9a1a3aae03bf316b32d24ffb2d2",
+      "rows": [
+        {
+          "id": "train-109",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 8.064
+        },
+        {
+          "id": "train-194",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 7,
+          "seconds": 1.383
+        },
+        {
+          "id": "train-182",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 6,
+          "seconds": 1.229
+        },
+        {
+          "id": "train-185",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 9,
+          "seconds": 1.787
+        },
+        {
+          "id": "train-150",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 9,
+          "seconds": 1.611
+        },
+        {
+          "id": "train-192",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 9,
+          "seconds": 1.578
+        },
+        {
+          "id": "train-295",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 9,
+          "seconds": 1.657
+        },
+        {
+          "id": "train-127",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 9,
+          "seconds": 1.637
+        },
+        {
+          "id": "train-236",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 1.457
+        },
+        {
+          "id": "train-155",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 9,
+          "seconds": 1.902
+        },
+        {
+          "id": "train-29",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 9,
+          "seconds": 1.632
+        },
+        {
+          "id": "train-221",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 9,
+          "seconds": 1.644
+        },
+        {
+          "id": "train-188",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 9,
+          "seconds": 1.662
+        },
+        {
+          "id": "train-157",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 9,
+          "seconds": 1.645
+        },
+        {
+          "id": "dev-35",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 9,
+          "seconds": 1.617
+        },
+        {
+          "id": "train-89",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 9,
+          "seconds": 1.6
+        },
+        {
+          "id": "train-177",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 7,
+          "seconds": 1.419
+        },
+        {
+          "id": "train-92",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 9,
+          "seconds": 1.557
+        },
+        {
+          "id": "train-60",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 7,
+          "seconds": 1.372
+        },
+        {
+          "id": "train-6",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 9,
+          "seconds": 1.579
+        },
+        {
+          "id": "dev-142",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 9,
+          "seconds": 1.829
+        },
+        {
+          "id": "train-224",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 9,
+          "seconds": 1.698
+        },
+        {
+          "id": "train-147",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 7,
+          "seconds": 1.407
+        },
+        {
+          "id": "train-145",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 9,
+          "seconds": 1.644
+        },
+        {
+          "id": "dev-8",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 9,
+          "seconds": 1.779
+        },
+        {
+          "id": "dev-133",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 7,
+          "seconds": 1.583
+        },
+        {
+          "id": "train-68",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 7,
+          "seconds": 1.635
+        },
+        {
+          "id": "train-46",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 9,
+          "seconds": 1.732
+        },
+        {
+          "id": "train-72",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 9,
+          "seconds": 1.676
+        },
+        {
+          "id": "train-217",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 7,
+          "seconds": 1.306
+        },
+        {
+          "id": "dev-219",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 9,
+          "seconds": 1.651
+        },
+        {
+          "id": "train-112",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 9,
+          "seconds": 1.477
+        },
+        {
+          "id": "train-146",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 7,
+          "seconds": 1.494
+        },
+        {
+          "id": "dev-165",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 7,
+          "seconds": 1.375
+        },
+        {
+          "id": "train-36",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 9,
+          "seconds": 1.621
+        },
+        {
+          "id": "train-57",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 9,
+          "seconds": 1.482
+        },
+        {
+          "id": "dev-25",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 7,
+          "seconds": 1.391
+        },
+        {
+          "id": "train-130",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 9,
+          "seconds": 1.511
+        },
+        {
+          "id": "train-154",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 61,
+          "output_tokens": 9,
+          "seconds": 1.482
+        },
+        {
+          "id": "train-15",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 9,
+          "seconds": 1.544
+        },
+        {
+          "id": "train-91",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 9,
+          "seconds": 1.704
+        },
+        {
+          "id": "train-284",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 7,
+          "seconds": 1.721
+        },
+        {
+          "id": "dev-118",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 9,
+          "seconds": 2.113
+        },
+        {
+          "id": "dev-250",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 7,
+          "seconds": 1.59
+        },
+        {
+          "id": "train-234",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 7,
+          "seconds": 1.431
+        },
+        {
+          "id": "train-138",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 9,
+          "seconds": 1.725
+        },
+        {
+          "id": "train-40",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 7,
+          "seconds": 1.352
+        },
+        {
+          "id": "train-81",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 9,
+          "seconds": 1.645
+        },
+        {
+          "id": "train-119",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 9,
+          "seconds": 1.675
+        },
+        {
+          "id": "train-136",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 7,
+          "seconds": 1.326
+        },
+        {
+          "id": "train-94",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 9,
+          "seconds": 1.635
+        },
+        {
+          "id": "train-48",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 9,
+          "seconds": 1.546
+        },
+        {
+          "id": "train-141",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 7,
+          "seconds": 1.426
+        },
+        {
+          "id": "train-296",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 9,
+          "seconds": 1.663
+        },
+        {
+          "id": "train-19",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 9,
+          "seconds": 1.684
+        },
+        {
+          "id": "train-22",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 9,
+          "seconds": 1.691
+        },
+        {
+          "id": "dev-123",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 9,
+          "seconds": 1.674
+        },
+        {
+          "id": "train-73",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 9,
+          "seconds": 1.563
+        },
+        {
+          "id": "dev-229",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 9,
+          "seconds": 1.665
+        },
+        {
+          "id": "dev-152",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 9,
+          "seconds": 1.564
+        },
+        {
+          "id": "train-56",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 1.568
+        },
+        {
+          "id": "train-197",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 9,
+          "seconds": 1.509
+        },
+        {
+          "id": "train-263",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 9,
+          "seconds": 1.568
+        },
+        {
+          "id": "train-163",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 9,
+          "seconds": 1.559
+        },
+        {
+          "id": "train-186",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 63,
+          "output_tokens": 9,
+          "seconds": 1.495
+        },
+        {
+          "id": "train-239",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 9,
+          "seconds": 1.716
+        },
+        {
+          "id": "train-52",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 9,
+          "seconds": 1.533
+        },
+        {
+          "id": "train-1",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 7,
+          "seconds": 1.314
+        },
+        {
+          "id": "train-93",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 63,
+          "output_tokens": 7,
+          "seconds": 1.275
+        },
+        {
+          "id": "train-175",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 9,
+          "seconds": 1.657
+        },
+        {
+          "id": "train-223",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 9,
+          "seconds": 1.496
+        },
+        {
+          "id": "dev-164",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 9,
+          "seconds": 1.675
+        },
+        {
+          "id": "train-34",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 9,
+          "seconds": 1.575
+        },
+        {
+          "id": "train-63",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 9,
+          "seconds": 1.63
+        },
+        {
+          "id": "train-84",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 63,
+          "output_tokens": 7,
+          "seconds": 1.253
+        },
+        {
+          "id": "dev-83",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 63,
+          "output_tokens": 9,
+          "seconds": 1.561
+        },
+        {
+          "id": "train-23",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 62,
+          "output_tokens": 9,
+          "seconds": 1.44
+        },
+        {
+          "id": "dev-74",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 9,
+          "seconds": 1.627
+        },
+        {
+          "id": "train-47",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 7,
+          "seconds": 1.313
+        },
+        {
+          "id": "train-14",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 9,
+          "seconds": 1.597
+        },
+        {
+          "id": "train-198",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 9,
+          "seconds": 1.719
+        },
+        {
+          "id": "dev-126",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 9,
+          "seconds": 1.746
+        },
+        {
+          "id": "train-97",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 9,
+          "seconds": 1.589
+        },
+        {
+          "id": "train-5",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 9,
+          "seconds": 1.651
+        },
+        {
+          "id": "train-77",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 63,
+          "output_tokens": 9,
+          "seconds": 1.475
+        },
+        {
+          "id": "train-266",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 7,
+          "seconds": 1.393
+        },
+        {
+          "id": "train-7",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 9,
+          "seconds": 1.57
+        },
+        {
+          "id": "train-170",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 9,
+          "seconds": 1.645
+        },
+        {
+          "id": "train-66",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 9,
+          "seconds": 1.631
+        },
+        {
+          "id": "dev-37",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 9,
+          "seconds": 1.628
+        },
+        {
+          "id": "train-90",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 9,
+          "seconds": 1.56
+        },
+        {
+          "id": "train-189",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 9,
+          "seconds": 1.64
+        },
+        {
+          "id": "train-108",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 9,
+          "seconds": 1.796
+        },
+        {
+          "id": "dev-45",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 9,
+          "seconds": 1.604
+        },
+        {
+          "id": "train-203",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 9,
+          "seconds": 1.815
+        },
+        {
+          "id": "dev-101",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 9,
+          "seconds": 1.711
+        },
+        {
+          "id": "dev-20",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 63,
+          "output_tokens": 9,
+          "seconds": 1.641
+        },
+        {
+          "id": "dev-256",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 7,
+          "seconds": 1.422
+        },
+        {
+          "id": "train-261",
+          "response": "{\n  \"positive\": false\n}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 9,
+          "seconds": 1.843
+        },
+        {
+          "id": "train-70",
+          "response": "{\n  \"positive\": true\n}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 9,
+          "seconds": 1.865
+        }
+      ]
+    },
+    "Gemma": {
+      "settings": {
+        "model": "gemma4:e4b-it-q4_K_M",
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "options": {
+          "num_gpu": 0,
+          "num_ctx": 1024,
+          "num_predict": 128,
+          "seed": 42,
+          "temperature": 0
+        },
+        "ollama": "0.40.23",
+        "think": false,
+        "task": "clariq",
+        "schemas": {
+          "decision": {
+            "type": "object",
+            "properties": {
+              "positive": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "positive"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "sources": {
+          "train.tsv": "65d3da13b2d6ea77e7eaa45290894ffc162a5bd000e7640decd1b0a272a6e9d1",
+          "dev.tsv": "68d2a5f87eab73721979b5f45f64099a9b2f080db1d0ce4b979d9daa4249906e",
+          "temp.json": "e71fa96f389e45d73c61915461f9b0b3f6207e956fd5b3eb72d19c66cfee9942"
+        }
+      },
+      "fingerprint": "10a87080aaedbb22eafa3b684926cf49009a28b7a1bb3defdb809ed0c9fb345d",
+      "rows": [
+        {
+          "id": "train-109",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 17.835
+        },
+        {
+          "id": "train-194",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 6,
+          "seconds": 2.088
+        },
+        {
+          "id": "train-182",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 6,
+          "seconds": 2.055
+        },
+        {
+          "id": "train-185",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.546
+        },
+        {
+          "id": "train-150",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 6,
+          "seconds": 2.049
+        },
+        {
+          "id": "train-192",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 6,
+          "seconds": 2.11
+        },
+        {
+          "id": "train-295",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 6,
+          "seconds": 2.516
+        },
+        {
+          "id": "train-127",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.593
+        },
+        {
+          "id": "train-236",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.633
+        },
+        {
+          "id": "train-155",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 2.487
+        },
+        {
+          "id": "train-29",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 6,
+          "seconds": 2.057
+        },
+        {
+          "id": "train-221",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.652
+        },
+        {
+          "id": "train-188",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 6,
+          "seconds": 2.075
+        },
+        {
+          "id": "train-157",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 6,
+          "seconds": 2.633
+        },
+        {
+          "id": "dev-35",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 6,
+          "seconds": 2.003
+        },
+        {
+          "id": "train-89",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 6,
+          "seconds": 2.237
+        },
+        {
+          "id": "train-177",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 6,
+          "seconds": 2.126
+        },
+        {
+          "id": "train-92",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 6,
+          "seconds": 2.497
+        },
+        {
+          "id": "train-60",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 6,
+          "seconds": 2.391
+        },
+        {
+          "id": "train-6",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 6,
+          "seconds": 2.463
+        },
+        {
+          "id": "dev-142",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.574
+        },
+        {
+          "id": "train-224",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 2.554
+        },
+        {
+          "id": "train-147",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 6,
+          "seconds": 2.163
+        },
+        {
+          "id": "train-145",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 6,
+          "seconds": 2.091
+        },
+        {
+          "id": "dev-8",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 6,
+          "seconds": 2.124
+        },
+        {
+          "id": "dev-133",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 6,
+          "seconds": 2.112
+        },
+        {
+          "id": "train-68",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 6,
+          "seconds": 2.125
+        },
+        {
+          "id": "train-46",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 2.497
+        },
+        {
+          "id": "train-72",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 6,
+          "seconds": 2.129
+        },
+        {
+          "id": "train-217",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 6,
+          "seconds": 2.189
+        },
+        {
+          "id": "dev-219",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.698
+        },
+        {
+          "id": "train-112",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 6,
+          "seconds": 2.181
+        },
+        {
+          "id": "train-146",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 2.197
+        },
+        {
+          "id": "dev-165",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 2.499
+        },
+        {
+          "id": "train-36",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 6,
+          "seconds": 2.178
+        },
+        {
+          "id": "train-57",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 6,
+          "seconds": 2.113
+        },
+        {
+          "id": "dev-25",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 6,
+          "seconds": 2.211
+        },
+        {
+          "id": "train-130",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 6,
+          "seconds": 2.406
+        },
+        {
+          "id": "train-154",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 61,
+          "output_tokens": 6,
+          "seconds": 2.121
+        },
+        {
+          "id": "train-15",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 6,
+          "seconds": 2.146
+        },
+        {
+          "id": "train-91",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 6,
+          "seconds": 2.131
+        },
+        {
+          "id": "train-284",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 6,
+          "seconds": 2.191
+        },
+        {
+          "id": "dev-118",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 6,
+          "seconds": 2.41
+        },
+        {
+          "id": "dev-250",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 6,
+          "seconds": 2.079
+        },
+        {
+          "id": "train-234",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 6,
+          "seconds": 2.449
+        },
+        {
+          "id": "train-138",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.342
+        },
+        {
+          "id": "train-40",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 6,
+          "seconds": 2.162
+        },
+        {
+          "id": "train-81",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 6,
+          "seconds": 2.106
+        },
+        {
+          "id": "train-119",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.773
+        },
+        {
+          "id": "train-136",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 6,
+          "seconds": 2.267
+        },
+        {
+          "id": "train-94",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 6,
+          "seconds": 2.183
+        },
+        {
+          "id": "train-48",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 6,
+          "seconds": 2.115
+        },
+        {
+          "id": "train-141",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 6,
+          "seconds": 2.391
+        },
+        {
+          "id": "train-296",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.872
+        },
+        {
+          "id": "train-19",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 6,
+          "seconds": 2.204
+        },
+        {
+          "id": "train-22",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.385
+        },
+        {
+          "id": "dev-123",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 6,
+          "seconds": 2.47
+        },
+        {
+          "id": "train-73",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 6,
+          "seconds": 2.161
+        },
+        {
+          "id": "dev-229",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 6,
+          "seconds": 2.455
+        },
+        {
+          "id": "dev-152",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 6,
+          "seconds": 2.484
+        },
+        {
+          "id": "train-56",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.338
+        },
+        {
+          "id": "train-197",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 6,
+          "seconds": 2.466
+        },
+        {
+          "id": "train-263",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 6,
+          "seconds": 2.169
+        },
+        {
+          "id": "train-163",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 6,
+          "seconds": 2.278
+        },
+        {
+          "id": "train-186",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 6,
+          "seconds": 2.122
+        },
+        {
+          "id": "train-239",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.615
+        },
+        {
+          "id": "train-52",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 6,
+          "seconds": 2.072
+        },
+        {
+          "id": "train-1",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 6,
+          "seconds": 2.175
+        },
+        {
+          "id": "train-93",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 6,
+          "seconds": 2.133
+        },
+        {
+          "id": "train-175",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 6,
+          "seconds": 2.388
+        },
+        {
+          "id": "train-223",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 6,
+          "seconds": 2.398
+        },
+        {
+          "id": "dev-164",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 2.231
+        },
+        {
+          "id": "train-34",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 6,
+          "seconds": 2.199
+        },
+        {
+          "id": "train-63",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 6,
+          "seconds": 2.132
+        },
+        {
+          "id": "train-84",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 6,
+          "seconds": 2.389
+        },
+        {
+          "id": "dev-83",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 6,
+          "seconds": 2.104
+        },
+        {
+          "id": "train-23",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 63,
+          "output_tokens": 6,
+          "seconds": 2.112
+        },
+        {
+          "id": "dev-74",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 6,
+          "seconds": 2.056
+        },
+        {
+          "id": "train-47",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 6,
+          "seconds": 2.095
+        },
+        {
+          "id": "train-14",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 6,
+          "seconds": 2.188
+        },
+        {
+          "id": "train-198",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.363
+        },
+        {
+          "id": "dev-126",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 6,
+          "seconds": 2.401
+        },
+        {
+          "id": "train-97",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 2.36
+        },
+        {
+          "id": "train-5",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 6,
+          "seconds": 2.253
+        },
+        {
+          "id": "train-77",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 6,
+          "seconds": 2.335
+        },
+        {
+          "id": "train-266",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 6,
+          "seconds": 2.643
+        },
+        {
+          "id": "train-7",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 6,
+          "seconds": 2.185
+        },
+        {
+          "id": "train-170",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 6,
+          "seconds": 2.221
+        },
+        {
+          "id": "train-66",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 6,
+          "seconds": 2.096
+        },
+        {
+          "id": "dev-37",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 6,
+          "seconds": 2.117
+        },
+        {
+          "id": "train-90",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 6,
+          "seconds": 2.147
+        },
+        {
+          "id": "train-189",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 6,
+          "seconds": 2.24
+        },
+        {
+          "id": "train-108",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 2.25
+        },
+        {
+          "id": "dev-45",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 6,
+          "seconds": 2.182
+        },
+        {
+          "id": "train-203",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 2.294
+        },
+        {
+          "id": "dev-101",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.686
+        },
+        {
+          "id": "dev-20",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 6,
+          "seconds": 2.114
+        },
+        {
+          "id": "dev-256",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 2.232
+        },
+        {
+          "id": "train-261",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.669
+        },
+        {
+          "id": "train-70",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.359
+        }
+      ]
+    }
+  },
+  "temp": {
+    "items": [
+      {
+        "id": "8032",
+        "label": 0,
+        "rule": true
+      },
+      {
+        "id": "3036",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "6174",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "7789",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "4238",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "6380",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "91",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "2815",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "574",
+        "label": 0,
+        "rule": true
+      },
+      {
+        "id": "7280",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "3174",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "6977",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "6734",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "3081",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "4030",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "4878",
+        "label": 0,
+        "rule": true
+      },
+      {
+        "id": "6788",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "7136",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "7915",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "667",
+        "label": 0,
+        "rule": true
+      },
+      {
+        "id": "4925",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "5037",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "2872",
+        "label": 0,
+        "rule": true
+      },
+      {
+        "id": "6313",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "5202",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "5773",
+        "label": 0,
+        "rule": true
+      },
+      {
+        "id": "4494",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "6388",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "754",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "3233",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "5480",
+        "label": 0,
+        "rule": true
+      },
+      {
+        "id": "604",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "3783",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "5844",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "1302",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "2494",
+        "label": 0,
+        "rule": true
+      },
+      {
+        "id": "1405",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "2961",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "3968",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "4734",
+        "label": 0,
+        "rule": true
+      },
+      {
+        "id": "6273",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "3259",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "5621",
+        "label": 0,
+        "rule": true
+      },
+      {
+        "id": "7374",
+        "label": 0,
+        "rule": true
+      },
+      {
+        "id": "3121",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "2375",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "6356",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "219",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "8107",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "3348",
+        "label": 0,
+        "rule": true
+      },
+      {
+        "id": "7410",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "3391",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "2264",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "4501",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "6209",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "2225",
+        "label": 0,
+        "rule": true
+      },
+      {
+        "id": "7447",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "2150",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "387",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "2536",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "4202",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "6000",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "231",
+        "label": 0,
+        "rule": true
+      },
+      {
+        "id": "4107",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "2778",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "3278",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "5678",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "372",
+        "label": 0,
+        "rule": true
+      },
+      {
+        "id": "6486",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "7629",
+        "label": 0,
+        "rule": true
+      },
+      {
+        "id": "2857",
+        "label": 0,
+        "rule": true
+      },
+      {
+        "id": "4295",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "4062",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "5498",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "4080",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "632",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "800",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "2417",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "727",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "4703",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "4505",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "6917",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "3806",
+        "label": 0,
+        "rule": true
+      },
+      {
+        "id": "4757",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "3414",
+        "label": 1,
+        "rule": true
+      },
+      {
+        "id": "4345",
+        "label": 0,
+        "rule": true
+      },
+      {
+        "id": "7640",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "1053",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "2918",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "2332",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "5353",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "4167",
+        "label": 0,
+        "rule": true
+      },
+      {
+        "id": "3725",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "1569",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "2055",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "2102",
+        "label": 0,
+        "rule": true
+      },
+      {
+        "id": "6949",
+        "label": 1,
+        "rule": false
+      },
+      {
+        "id": "3376",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "3853",
+        "label": 0,
+        "rule": false
+      },
+      {
+        "id": "5927",
+        "label": 1,
+        "rule": false
+      }
+    ],
+    "instruction": "Is the question temporally ambiguous? Set positive to true if different reasonable reference times could yield different correct answers because the time frame is unspecified. Set false if the question anchors the relevant time or the answer is stable. Ignore other kinds of ambiguity.",
+    "Qwen": {
+      "settings": {
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "options": {
+          "num_gpu": 0,
+          "num_ctx": 1024,
+          "num_predict": 128,
+          "seed": 42,
+          "temperature": 0
+        },
+        "ollama": "0.40.23",
+        "task": "temp",
+        "schemas": {
+          "decision": {
+            "type": "object",
+            "properties": {
+              "positive": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "positive"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "sources": {
+          "train.tsv": "65d3da13b2d6ea77e7eaa45290894ffc162a5bd000e7640decd1b0a272a6e9d1",
+          "dev.tsv": "68d2a5f87eab73721979b5f45f64099a9b2f080db1d0ce4b979d9daa4249906e",
+          "temp.json": "e71fa96f389e45d73c61915461f9b0b3f6207e956fd5b3eb72d19c66cfee9942"
+        }
+      },
+      "fingerprint": "b6fab71aee35004d934db4027d12cf25b018076f9ad423db0d6f8c81a4f9e66a",
+      "rows": [
+        {
+          "id": "8032",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 7,
+          "seconds": 7.159
+        },
+        {
+          "id": "3036",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 1.556
+        },
+        {
+          "id": "6174",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 73,
+          "output_tokens": 7,
+          "seconds": 1.594
+        },
+        {
+          "id": "7789",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 77,
+          "output_tokens": 7,
+          "seconds": 1.764
+        },
+        {
+          "id": "4238",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 1.581
+        },
+        {
+          "id": "6380",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 1.55
+        },
+        {
+          "id": "91",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 7,
+          "seconds": 1.579
+        },
+        {
+          "id": "2815",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 1.546
+        },
+        {
+          "id": "574",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 7,
+          "seconds": 1.618
+        },
+        {
+          "id": "7280",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 7,
+          "seconds": 1.631
+        },
+        {
+          "id": "3174",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 7,
+          "seconds": 1.796
+        },
+        {
+          "id": "6977",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 7,
+          "seconds": 1.715
+        },
+        {
+          "id": "6734",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 7,
+          "seconds": 1.841
+        },
+        {
+          "id": "3081",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 7,
+          "seconds": 1.673
+        },
+        {
+          "id": "4030",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 7,
+          "seconds": 1.577
+        },
+        {
+          "id": "4878",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 64,
+          "output_tokens": 7,
+          "seconds": 1.423
+        },
+        {
+          "id": "6788",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 7,
+          "seconds": 1.586
+        },
+        {
+          "id": "7136",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 74,
+          "output_tokens": 7,
+          "seconds": 1.68
+        },
+        {
+          "id": "7915",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 7,
+          "seconds": 1.44
+        },
+        {
+          "id": "667",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 7,
+          "seconds": 1.559
+        },
+        {
+          "id": "4925",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 74,
+          "output_tokens": 7,
+          "seconds": 1.618
+        },
+        {
+          "id": "5037",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 7,
+          "seconds": 1.664
+        },
+        {
+          "id": "2872",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 7,
+          "seconds": 1.45
+        },
+        {
+          "id": "6313",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 7,
+          "seconds": 1.62
+        },
+        {
+          "id": "5202",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 1.548
+        },
+        {
+          "id": "5773",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 1.627
+        },
+        {
+          "id": "4494",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 7,
+          "seconds": 1.541
+        },
+        {
+          "id": "6388",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 1.579
+        },
+        {
+          "id": "754",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 7,
+          "seconds": 1.64
+        },
+        {
+          "id": "3233",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 7,
+          "seconds": 1.527
+        },
+        {
+          "id": "5480",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 7,
+          "seconds": 1.558
+        },
+        {
+          "id": "604",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 73,
+          "output_tokens": 7,
+          "seconds": 1.658
+        },
+        {
+          "id": "3783",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 7,
+          "seconds": 1.483
+        },
+        {
+          "id": "5844",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 7,
+          "seconds": 1.62
+        },
+        {
+          "id": "1302",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 7,
+          "seconds": 1.645
+        },
+        {
+          "id": "2494",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 7,
+          "seconds": 1.439
+        },
+        {
+          "id": "1405",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 7,
+          "seconds": 1.556
+        },
+        {
+          "id": "2961",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 1.547
+        },
+        {
+          "id": "3968",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 7,
+          "seconds": 1.596
+        },
+        {
+          "id": "4734",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 7,
+          "seconds": 1.553
+        },
+        {
+          "id": "6273",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 76,
+          "output_tokens": 7,
+          "seconds": 1.795
+        },
+        {
+          "id": "3259",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 7,
+          "seconds": 1.446
+        },
+        {
+          "id": "5621",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 7,
+          "seconds": 1.536
+        },
+        {
+          "id": "7374",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 7,
+          "seconds": 1.465
+        },
+        {
+          "id": "3121",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 7,
+          "seconds": 1.515
+        },
+        {
+          "id": "2375",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 7,
+          "seconds": 1.507
+        },
+        {
+          "id": "6356",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 1.74
+        },
+        {
+          "id": "219",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 7,
+          "seconds": 1.531
+        },
+        {
+          "id": "8107",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 7,
+          "seconds": 1.632
+        },
+        {
+          "id": "3348",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 7,
+          "seconds": 1.576
+        },
+        {
+          "id": "7410",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 7,
+          "seconds": 1.578
+        },
+        {
+          "id": "3391",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 73,
+          "output_tokens": 7,
+          "seconds": 1.667
+        },
+        {
+          "id": "2264",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 7,
+          "seconds": 1.555
+        },
+        {
+          "id": "4501",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 7,
+          "seconds": 1.46
+        },
+        {
+          "id": "6209",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 7,
+          "seconds": 1.546
+        },
+        {
+          "id": "2225",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 7,
+          "seconds": 1.467
+        },
+        {
+          "id": "7447",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 7,
+          "seconds": 1.562
+        },
+        {
+          "id": "2150",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 7,
+          "seconds": 1.568
+        },
+        {
+          "id": "387",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 74,
+          "output_tokens": 7,
+          "seconds": 1.632
+        },
+        {
+          "id": "2536",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 7,
+          "seconds": 1.603
+        },
+        {
+          "id": "4202",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 7,
+          "seconds": 1.484
+        },
+        {
+          "id": "6000",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 1.564
+        },
+        {
+          "id": "231",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 7,
+          "seconds": 1.465
+        },
+        {
+          "id": "4107",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 1.569
+        },
+        {
+          "id": "2778",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 7,
+          "seconds": 1.647
+        },
+        {
+          "id": "3278",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 7,
+          "seconds": 1.783
+        },
+        {
+          "id": "5678",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 7,
+          "seconds": 1.737
+        },
+        {
+          "id": "372",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 7,
+          "seconds": 1.769
+        },
+        {
+          "id": "6486",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 7,
+          "seconds": 1.634
+        },
+        {
+          "id": "7629",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 7,
+          "seconds": 1.45
+        },
+        {
+          "id": "2857",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 7,
+          "seconds": 1.556
+        },
+        {
+          "id": "4295",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 1.565
+        },
+        {
+          "id": "4062",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 7,
+          "seconds": 1.487
+        },
+        {
+          "id": "5498",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 1.561
+        },
+        {
+          "id": "4080",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 7,
+          "seconds": 1.503
+        },
+        {
+          "id": "632",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 7,
+          "seconds": 1.535
+        },
+        {
+          "id": "800",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 73,
+          "output_tokens": 7,
+          "seconds": 1.684
+        },
+        {
+          "id": "2417",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 1.548
+        },
+        {
+          "id": "727",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 67,
+          "output_tokens": 7,
+          "seconds": 1.574
+        },
+        {
+          "id": "4703",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 7,
+          "seconds": 1.605
+        },
+        {
+          "id": "4505",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 1.656
+        },
+        {
+          "id": "6917",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 73,
+          "output_tokens": 7,
+          "seconds": 1.639
+        },
+        {
+          "id": "3806",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 1.653
+        },
+        {
+          "id": "4757",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 1.497
+        },
+        {
+          "id": "3414",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 7,
+          "seconds": 1.682
+        },
+        {
+          "id": "4345",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 7,
+          "seconds": 1.585
+        },
+        {
+          "id": "7640",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 7,
+          "seconds": 1.553
+        },
+        {
+          "id": "1053",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 73,
+          "output_tokens": 7,
+          "seconds": 1.653
+        },
+        {
+          "id": "2918",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 7,
+          "seconds": 1.585
+        },
+        {
+          "id": "2332",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 7,
+          "seconds": 1.498
+        },
+        {
+          "id": "5353",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 7,
+          "seconds": 1.474
+        },
+        {
+          "id": "4167",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 75,
+          "output_tokens": 7,
+          "seconds": 1.75
+        },
+        {
+          "id": "3725",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 1.55
+        },
+        {
+          "id": "1569",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 7,
+          "seconds": 1.581
+        },
+        {
+          "id": "2055",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 7,
+          "seconds": 1.541
+        },
+        {
+          "id": "2102",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 7,
+          "seconds": 1.538
+        },
+        {
+          "id": "6949",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 7,
+          "seconds": 1.441
+        },
+        {
+          "id": "3376",
+          "response": "{ \"positive\": true }",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 7,
+          "seconds": 1.624
+        },
+        {
+          "id": "3853",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 7,
+          "seconds": 1.579
+        },
+        {
+          "id": "5927",
+          "response": "{ \"positive\": false }",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 7,
+          "seconds": 1.647
+        }
+      ]
+    },
+    "Gemma": {
+      "settings": {
+        "model": "gemma4:e4b-it-q4_K_M",
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "options": {
+          "num_gpu": 0,
+          "num_ctx": 1024,
+          "num_predict": 128,
+          "seed": 42,
+          "temperature": 0
+        },
+        "ollama": "0.40.23",
+        "think": false,
+        "task": "temp",
+        "schemas": {
+          "decision": {
+            "type": "object",
+            "properties": {
+              "positive": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "positive"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "sources": {
+          "train.tsv": "65d3da13b2d6ea77e7eaa45290894ffc162a5bd000e7640decd1b0a272a6e9d1",
+          "dev.tsv": "68d2a5f87eab73721979b5f45f64099a9b2f080db1d0ce4b979d9daa4249906e",
+          "temp.json": "e71fa96f389e45d73c61915461f9b0b3f6207e956fd5b3eb72d19c66cfee9942"
+        }
+      },
+      "fingerprint": "84b16ee078de6eb8d4f50979e1afea3a53c9b169cc52796b541d531bab759f73",
+      "rows": [
+        {
+          "id": "8032",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 6,
+          "seconds": 17.471
+        },
+        {
+          "id": "3036",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.668
+        },
+        {
+          "id": "6174",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 74,
+          "output_tokens": 6,
+          "seconds": 2.726
+        },
+        {
+          "id": "7789",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 78,
+          "output_tokens": 6,
+          "seconds": 2.802
+        },
+        {
+          "id": "4238",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.416
+        },
+        {
+          "id": "6380",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.635
+        },
+        {
+          "id": "91",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 6,
+          "seconds": 2.452
+        },
+        {
+          "id": "2815",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 3.148
+        },
+        {
+          "id": "574",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.913
+        },
+        {
+          "id": "7280",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 2.727
+        },
+        {
+          "id": "3174",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.478
+        },
+        {
+          "id": "6977",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 73,
+          "output_tokens": 6,
+          "seconds": 2.469
+        },
+        {
+          "id": "6734",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 6,
+          "seconds": 2.427
+        },
+        {
+          "id": "3081",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 6,
+          "seconds": 2.586
+        },
+        {
+          "id": "4030",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 2.642
+        },
+        {
+          "id": "4878",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 65,
+          "output_tokens": 6,
+          "seconds": 2.529
+        },
+        {
+          "id": "6788",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 73,
+          "output_tokens": 6,
+          "seconds": 2.753
+        },
+        {
+          "id": "7136",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 73,
+          "output_tokens": 6,
+          "seconds": 2.839
+        },
+        {
+          "id": "7915",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 6,
+          "seconds": 2.409
+        },
+        {
+          "id": "667",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 2.637
+        },
+        {
+          "id": "4925",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 73,
+          "output_tokens": 6,
+          "seconds": 2.5
+        },
+        {
+          "id": "5037",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 73,
+          "output_tokens": 6,
+          "seconds": 2.719
+        },
+        {
+          "id": "2872",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.725
+        },
+        {
+          "id": "6313",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 6,
+          "seconds": 2.45
+        },
+        {
+          "id": "5202",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.715
+        },
+        {
+          "id": "5773",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.709
+        },
+        {
+          "id": "4494",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.655
+        },
+        {
+          "id": "6388",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.734
+        },
+        {
+          "id": "754",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 6,
+          "seconds": 2.425
+        },
+        {
+          "id": "3233",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.589
+        },
+        {
+          "id": "5480",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.736
+        },
+        {
+          "id": "604",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 74,
+          "output_tokens": 6,
+          "seconds": 2.976
+        },
+        {
+          "id": "3783",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.831
+        },
+        {
+          "id": "5844",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 6,
+          "seconds": 2.578
+        },
+        {
+          "id": "1302",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.459
+        },
+        {
+          "id": "2494",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.928
+        },
+        {
+          "id": "1405",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 2.615
+        },
+        {
+          "id": "2961",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.669
+        },
+        {
+          "id": "3968",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 6,
+          "seconds": 2.725
+        },
+        {
+          "id": "4734",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 6,
+          "seconds": 2.7
+        },
+        {
+          "id": "6273",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 77,
+          "output_tokens": 6,
+          "seconds": 2.498
+        },
+        {
+          "id": "3259",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.71
+        },
+        {
+          "id": "5621",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 6,
+          "seconds": 2.724
+        },
+        {
+          "id": "7374",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.739
+        },
+        {
+          "id": "3121",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 66,
+          "output_tokens": 6,
+          "seconds": 2.563
+        },
+        {
+          "id": "2375",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 6,
+          "seconds": 2.488
+        },
+        {
+          "id": "6356",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.351
+        },
+        {
+          "id": "219",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 6,
+          "seconds": 2.708
+        },
+        {
+          "id": "8107",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.471
+        },
+        {
+          "id": "3348",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 6,
+          "seconds": 2.698
+        },
+        {
+          "id": "7410",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 2.295
+        },
+        {
+          "id": "3391",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 73,
+          "output_tokens": 6,
+          "seconds": 2.796
+        },
+        {
+          "id": "2264",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.345
+        },
+        {
+          "id": "4501",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.686
+        },
+        {
+          "id": "6209",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 6,
+          "seconds": 2.291
+        },
+        {
+          "id": "2225",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 2.61
+        },
+        {
+          "id": "7447",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.41
+        },
+        {
+          "id": "2150",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.405
+        },
+        {
+          "id": "387",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 73,
+          "output_tokens": 6,
+          "seconds": 2.388
+        },
+        {
+          "id": "2536",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 6,
+          "seconds": 2.385
+        },
+        {
+          "id": "4202",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 6,
+          "seconds": 2.257
+        },
+        {
+          "id": "6000",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 2.602
+        },
+        {
+          "id": "231",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 6,
+          "seconds": 2.547
+        },
+        {
+          "id": "4107",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.679
+        },
+        {
+          "id": "2778",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 73,
+          "output_tokens": 6,
+          "seconds": 2.391
+        },
+        {
+          "id": "3278",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 6,
+          "seconds": 2.703
+        },
+        {
+          "id": "5678",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.702
+        },
+        {
+          "id": "372",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 3.001
+        },
+        {
+          "id": "6486",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.65
+        },
+        {
+          "id": "7629",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 2.814
+        },
+        {
+          "id": "2857",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 6,
+          "seconds": 2.679
+        },
+        {
+          "id": "4295",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.654
+        },
+        {
+          "id": "4062",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.69
+        },
+        {
+          "id": "5498",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.364
+        },
+        {
+          "id": "4080",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 6,
+          "seconds": 2.158
+        },
+        {
+          "id": "632",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 6,
+          "seconds": 2.388
+        },
+        {
+          "id": "800",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 73,
+          "output_tokens": 6,
+          "seconds": 2.704
+        },
+        {
+          "id": "2417",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.473
+        },
+        {
+          "id": "727",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 6,
+          "seconds": 2.222
+        },
+        {
+          "id": "4703",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 73,
+          "output_tokens": 6,
+          "seconds": 2.431
+        },
+        {
+          "id": "4505",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.363
+        },
+        {
+          "id": "6917",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 74,
+          "output_tokens": 6,
+          "seconds": 2.803
+        },
+        {
+          "id": "3806",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.351
+        },
+        {
+          "id": "4757",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.4
+        },
+        {
+          "id": "3414",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 73,
+          "output_tokens": 6,
+          "seconds": 2.692
+        },
+        {
+          "id": "4345",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 68,
+          "output_tokens": 6,
+          "seconds": 2.41
+        },
+        {
+          "id": "7640",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.425
+        },
+        {
+          "id": "1053",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 74,
+          "output_tokens": 6,
+          "seconds": 2.426
+        },
+        {
+          "id": "2918",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 73,
+          "output_tokens": 6,
+          "seconds": 2.796
+        },
+        {
+          "id": "2332",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 3.106
+        },
+        {
+          "id": "5353",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.684
+        },
+        {
+          "id": "4167",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 77,
+          "output_tokens": 6,
+          "seconds": 2.533
+        },
+        {
+          "id": "3725",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 2.226
+        },
+        {
+          "id": "1569",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 2.265
+        },
+        {
+          "id": "2055",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 6,
+          "seconds": 2.393
+        },
+        {
+          "id": "2102",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 70,
+          "output_tokens": 6,
+          "seconds": 2.655
+        },
+        {
+          "id": "6949",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 71,
+          "output_tokens": 6,
+          "seconds": 2.383
+        },
+        {
+          "id": "3376",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 72,
+          "output_tokens": 6,
+          "seconds": 2.385
+        },
+        {
+          "id": "3853",
+          "response": "{\"positive\": false}",
+          "stop": "stop",
+          "input_tokens": 74,
+          "output_tokens": 6,
+          "seconds": 2.721
+        },
+        {
+          "id": "5927",
+          "response": "{\"positive\": true}",
+          "stop": "stop",
+          "input_tokens": 69,
+          "output_tokens": 6,
+          "seconds": 2.298
+        }
+      ]
+    }
+  }
+}

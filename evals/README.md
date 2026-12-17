@@ -30,6 +30,8 @@ The [Ministral screening and transfer protocol](BINARY_TRANSFER.md) adds a third
 
 The [public forum pilot](PUBLIC.md) checks standalone questions with two blind automatic annotations. See [provisional results](PUBLIC_RESULTS.md).
 
+[E3](E3.md) compares deterministic controls and local models against external ClariQ and TempAmbiQA labels. See [results](E3_RESULTS.md).
+
 ## Reproduce
 
 ```sh
