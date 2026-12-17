@@ -764,7 +764,8 @@ def pair_prompt(nodes, a, b, deepen=False):
     def ctx(k):
         nd = nodes[k]
         body = re.sub(r'^---[\s\S]*?---\s*', '', nd["text"]).replace("\n", " ")
-        return f'note: {nd["name"]}\n  summary: {nd["desc"]}\n  excerpt: {re.sub(r"\s+", " ", body)[:n_ex]}'
+        excerpt = re.sub(r"\s+", " ", body)[:n_ex]   # outside the f-string: Python < 3.12
+        return f'note: {nd["name"]}\n  summary: {nd["desc"]}\n  excerpt: {excerpt}'
 
     return ((BRIDGE_PROMPT["deepen"] if deepen else "")
             + BRIDGE_PROMPT["intro"].format(what="these two notes")
