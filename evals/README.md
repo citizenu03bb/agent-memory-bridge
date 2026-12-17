@@ -24,6 +24,8 @@ The [explicit abstention pilot](TEMPORAL_RULE.md) tests whether the temporal glo
 
 The [independent binary pilot](TEMPORAL_BINARY.md) tests a separate decision before temporal extraction. See [paired results and costs](TEMPORAL_BINARY_RESULTS.md).
 
+The [paired model comparison](BINARY_MODELS.md) replaces the Qwen binary decision with Gemma 4 E4B. See [bilingual results](BINARY_MODELS_RESULTS.md).
+
 ## Reproduce
 
 ```sh

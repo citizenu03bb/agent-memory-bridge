@@ -113,8 +113,10 @@ def run_jobs(path, inputs, cfg):
     for i, job in enumerate(inputs, 1):
         if job["id"] in done:
             continue
-        request = dict(model=MODEL, prompt=job["prompt"], format=cfg["schemas"][job["contract"]],
+        request = dict(model=cfg["model"], prompt=job["prompt"], format=cfg["schemas"][job["contract"]],
                        options=cfg["options"], stream=False, keep_alive="1m")
+        if "think" in cfg:
+            request["think"] = cfg["think"]
         start = time.monotonic()
         res = local("generate", request)
         append(path, dict(**job, settings=cfg, fingerprint=fingerprint,
