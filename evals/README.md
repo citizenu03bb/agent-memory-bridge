@@ -16,6 +16,8 @@ The [property and unit pilot](PROPERTIES.md) compares direct decisions with stru
 
 The [independent extraction pilot](INDEPENDENT.md) hides the question during passage reading. See [bilingual crossover results](INDEPENDENT_RESULTS.md).
 
+The [temporal question pilot](TEMPORAL.md) varies wording while holding event boundaries fixed. See [bilingual results](TEMPORAL_RESULTS.md).
+
 ## Reproduce
 
 ```sh

@@ -1,0 +1,1481 @@
+{
+  "jobs": [
+    {
+      "id": "backup-duration-named-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Quelle est la durée de la sauvegarde en h ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-retention-named-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: What is the retention period for the saved scan result in s?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-interval-named-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: What is the interval in min between consecutive export starts?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-retention-natural-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How long in min do we keep the saved export result before removing it?",
+      "contract": "en-question"
+    },
+    {
+      "id": "scan-interval-named-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Quel est l’intervalle en s entre deux lancements successifs de l’analyse ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-retention-boundary-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How many s elapse between saving the scan result and deleting it?",
+      "contract": "en-question"
+    },
+    {
+      "id": "scan-delay-boundary-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Combien de s séparent le début prévu de l’analyse de son début effectif plus tardif ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-interval-boundary-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Combien de min séparent le début de l’export du début du suivant ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "backup-duration-natural-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How long does the backup itself take in h?",
+      "contract": "en-question"
+    },
+    {
+      "id": "scan-duration-natural-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How long does the scan itself take in s?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-delay-named-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: What is the export start delay in min relative to schedule?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-retention-named-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: What is the retention period for the saved export result in min?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-retention-named-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Quelle est la période de conservation du résultat enregistré de l’export en min ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "backup-duration-named-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: What is the duration of one backup in h?",
+      "contract": "en-question"
+    },
+    {
+      "id": "scan-delay-natural-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How many s late did the scan start?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-interval-boundary-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Combien de h séparent le début de la sauvegarde du début de la suivante ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-duration-natural-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: En combien de min se fait l’export une fois lancé ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "backup-interval-boundary-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How many h elapse from the start of one backup to the start of the next?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-retention-boundary-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How many h elapse between saving the backup result and deleting it?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-delay-boundary-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How many h elapse from the scheduled start of the backup to its later actual start?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-duration-natural-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: En combien de h se fait la sauvegarde une fois lancée ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "backup-retention-natural-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How long in h do we keep the saved backup result before removing it?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-delay-boundary-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Combien de min séparent le début prévu de l’export de son début effectif plus tardif ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-retention-natural-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Pendant combien de min garde-t-on le résultat enregistré de l’export avant de l’effacer ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-retention-natural-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Pendant combien de s garde-t-on le résultat enregistré de l’analyse avant de l’effacer ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "backup-interval-named-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Quel est l’intervalle en h entre deux lancements successifs de la sauvegarde ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-duration-named-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Quelle est la durée de l’export en min ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-interval-boundary-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How many s elapse from the start of one scan to the start of the next?",
+      "contract": "en-question"
+    },
+    {
+      "id": "scan-retention-named-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Quelle est la période de conservation du résultat enregistré de l’analyse en s ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "backup-delay-natural-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How many h late did the backup start?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-duration-boundary-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Combien de h s’écoulent entre le début effectif de la sauvegarde et sa fin ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-retention-natural-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How long in s do we keep the saved scan result before removing it?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-delay-boundary-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Combien de h séparent le début prévu de la sauvegarde de son début effectif plus tardif ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-duration-named-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: What is the duration of one export in min?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-delay-named-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: What is the backup start delay in h relative to schedule?",
+      "contract": "en-question"
+    },
+    {
+      "id": "scan-interval-named-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: What is the interval in s between consecutive scan starts?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-delay-natural-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How many min late did the export start?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-interval-natural-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Toutes les combien de h relance-t-on la sauvegarde ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-interval-boundary-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Combien de s séparent le début de l’analyse du début de la suivante ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "backup-duration-boundary-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How many h elapse from the actual start of the backup to its completion?",
+      "contract": "en-question"
+    },
+    {
+      "id": "scan-retention-boundary-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Combien de s séparent l’enregistrement du résultat de l’analyse de sa suppression ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-duration-boundary-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Combien de min s’écoulent entre le début effectif de l’export et sa fin ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-interval-natural-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: Every how many s does a new scan start?",
+      "contract": "en-question"
+    },
+    {
+      "id": "scan-duration-named-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: What is the duration of one scan in s?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-retention-named-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: What is the retention period for the saved backup result in h?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-delay-named-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Quel est le retard en min du lancement de l’export par rapport à l’horaire prévu ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "backup-retention-named-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Quelle est la période de conservation du résultat enregistré de la sauvegarde en h ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "backup-interval-natural-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: Every how many h does a new backup start?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-duration-boundary-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How many min elapse from the actual start of the export to its completion?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-interval-natural-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: Every how many min does a new export start?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-retention-boundary-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How many min elapse between saving the export result and deleting it?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-delay-natural-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: De combien de min a-t-on dépassé l’heure prévue pour lancer l’export ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-retention-boundary-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Combien de min séparent l’enregistrement du résultat de l’export de sa suppression ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-delay-named-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: What is the scan start delay in s relative to schedule?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-retention-boundary-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Combien de h séparent l’enregistrement du résultat de la sauvegarde de sa suppression ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "backup-delay-named-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Quel est le retard en h du lancement de la sauvegarde par rapport à l’horaire prévu ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-delay-boundary-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How many min elapse from the scheduled start of the export to its later actual start?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-interval-boundary-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How many min elapse from the start of one export to the start of the next?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-retention-natural-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Pendant combien de h garde-t-on le résultat enregistré de la sauvegarde avant de l’effacer ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "backup-delay-natural-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: De combien de h a-t-on dépassé l’heure prévue pour lancer la sauvegarde ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-duration-natural-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: En combien de s se fait l’analyse une fois lancée ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-duration-named-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Quelle est la durée de l’analyse en s ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-duration-boundary-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How many s elapse from the actual start of the scan to its completion?",
+      "contract": "en-question"
+    },
+    {
+      "id": "backup-interval-named-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: What is the interval in h between consecutive backup starts?",
+      "contract": "en-question"
+    },
+    {
+      "id": "scan-interval-natural-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Toutes les combien de s relance-t-on l’analyse ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-delay-named-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Quel est le retard en s du lancement de l’analyse par rapport à l’horaire prévu ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-delay-natural-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: De combien de s a-t-on dépassé l’heure prévue pour lancer l’analyse ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-duration-natural-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How long does the export itself take in min?",
+      "contract": "en-question"
+    },
+    {
+      "id": "export-interval-named-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Quel est l’intervalle en min entre deux lancements successifs de l’export ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "export-interval-natural-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Toutes les combien de min relance-t-on l’export ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-duration-boundary-fr",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Combien de s s’écoulent entre le début effectif de l’analyse et sa fin ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "scan-delay-boundary-en",
+      "prompt": "Extract the requested property and unit from the question. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How many s elapse from the scheduled start of the scan to its later actual start?",
+      "contract": "en-question"
+    }
+  ],
+  "settings": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.23",
+    "options": {
+      "num_gpu": 0,
+      "num_ctx": 1024,
+      "num_predict": 128,
+      "seed": 42,
+      "temperature": 0
+    },
+    "data": "c08c1325e6c2e9dc4f215e1d1d11ff2cbba1281cebb3fd90d7bee482a0564d5d",
+    "schemas": {
+      "en-base": {
+        "type": "object",
+        "properties": {
+          "answerable": {
+            "type": "boolean"
+          },
+          "quote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answerable",
+          "quote"
+        ],
+        "additionalProperties": false
+      },
+      "en-structured": {
+        "type": "object",
+        "properties": {
+          "requested_property": {
+            "type": "string",
+            "enum": [
+              "browser",
+              "credential",
+              "delay",
+              "distance",
+              "duration",
+              "energy",
+              "frequency",
+              "height",
+              "interval",
+              "mass",
+              "power",
+              "price",
+              "retention",
+              "size",
+              "temperature",
+              "throughput",
+              "unknown",
+              "width"
+            ]
+          },
+          "requested_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          },
+          "observed_property": {
+            "type": "string",
+            "enum": [
+              "browser",
+              "credential",
+              "delay",
+              "distance",
+              "duration",
+              "energy",
+              "frequency",
+              "height",
+              "interval",
+              "mass",
+              "power",
+              "price",
+              "retention",
+              "size",
+              "temperature",
+              "throughput",
+              "unknown",
+              "width"
+            ]
+          },
+          "observed_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          },
+          "quote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "requested_property",
+          "requested_unit",
+          "observed_property",
+          "observed_unit",
+          "quote"
+        ],
+        "additionalProperties": false
+      },
+      "fr-base": {
+        "type": "object",
+        "properties": {
+          "answerable": {
+            "type": "boolean"
+          },
+          "quote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answerable",
+          "quote"
+        ],
+        "additionalProperties": false
+      },
+      "fr-structured": {
+        "type": "object",
+        "properties": {
+          "requested_property": {
+            "type": "string",
+            "enum": [
+              "authentification",
+              "conservation",
+              "distance",
+              "durée",
+              "débit",
+              "fréquence",
+              "hauteur",
+              "inconnu",
+              "intervalle",
+              "largeur",
+              "masse",
+              "navigateur",
+              "prix",
+              "puissance",
+              "retard",
+              "taille",
+              "température",
+              "énergie"
+            ]
+          },
+          "requested_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          },
+          "observed_property": {
+            "type": "string",
+            "enum": [
+              "authentification",
+              "conservation",
+              "distance",
+              "durée",
+              "débit",
+              "fréquence",
+              "hauteur",
+              "inconnu",
+              "intervalle",
+              "largeur",
+              "masse",
+              "navigateur",
+              "prix",
+              "puissance",
+              "retard",
+              "taille",
+              "température",
+              "énergie"
+            ]
+          },
+          "observed_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          },
+          "quote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "requested_property",
+          "requested_unit",
+          "observed_property",
+          "observed_unit",
+          "quote"
+        ],
+        "additionalProperties": false
+      },
+      "en-question": {
+        "type": "object",
+        "properties": {
+          "requested_property": {
+            "type": "string",
+            "enum": [
+              "browser",
+              "credential",
+              "delay",
+              "distance",
+              "duration",
+              "energy",
+              "frequency",
+              "height",
+              "interval",
+              "mass",
+              "power",
+              "price",
+              "retention",
+              "size",
+              "temperature",
+              "throughput",
+              "unknown",
+              "width"
+            ]
+          },
+          "requested_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          }
+        },
+        "required": [
+          "requested_property",
+          "requested_unit"
+        ],
+        "additionalProperties": false
+      },
+      "en-passage": {
+        "type": "object",
+        "properties": {
+          "observed_property": {
+            "type": "string",
+            "enum": [
+              "browser",
+              "credential",
+              "delay",
+              "distance",
+              "duration",
+              "energy",
+              "frequency",
+              "height",
+              "interval",
+              "mass",
+              "power",
+              "price",
+              "retention",
+              "size",
+              "temperature",
+              "throughput",
+              "unknown",
+              "width"
+            ]
+          },
+          "observed_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          },
+          "quote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "observed_property",
+          "observed_unit",
+          "quote"
+        ],
+        "additionalProperties": false
+      },
+      "fr-question": {
+        "type": "object",
+        "properties": {
+          "requested_property": {
+            "type": "string",
+            "enum": [
+              "authentification",
+              "conservation",
+              "distance",
+              "durée",
+              "débit",
+              "fréquence",
+              "hauteur",
+              "inconnu",
+              "intervalle",
+              "largeur",
+              "masse",
+              "navigateur",
+              "prix",
+              "puissance",
+              "retard",
+              "taille",
+              "température",
+              "énergie"
+            ]
+          },
+          "requested_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          }
+        },
+        "required": [
+          "requested_property",
+          "requested_unit"
+        ],
+        "additionalProperties": false
+      },
+      "fr-passage": {
+        "type": "object",
+        "properties": {
+          "observed_property": {
+            "type": "string",
+            "enum": [
+              "authentification",
+              "conservation",
+              "distance",
+              "durée",
+              "débit",
+              "fréquence",
+              "hauteur",
+              "inconnu",
+              "intervalle",
+              "largeur",
+              "masse",
+              "navigateur",
+              "prix",
+              "puissance",
+              "retard",
+              "taille",
+              "température",
+              "énergie"
+            ]
+          },
+          "observed_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          },
+          "quote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "observed_property",
+          "observed_unit",
+          "quote"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "challenge": "a317a30fc8b1d7298deb85824fa834e28b386b77a7c89ee1a6e29be119079487",
+    "prior": "8c798c7d753a238b46c44ac7db880648d2ddb69e0f0f70b049e105fb24f8dc75",
+    "independent": "95666bc5bde67cf6f9584c72fbea35f6719817e3598f1b79bc91573fec1cca93"
+  },
+  "fingerprint": "49c8b5c618bd63ab7f53d4d8546157987e0271dcfea64794cd5b440f1f1562d8",
+  "rows": [
+    {
+      "id": "backup-duration-named-fr",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"h\"\n}",
+      "stop": "stop",
+      "input_tokens": 135,
+      "output_tokens": 23,
+      "seconds": 11.983
+    },
+    {
+      "id": "scan-retention-named-en",
+      "response": "{ \"requested_property\": \"retention\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 86,
+      "output_tokens": 18,
+      "seconds": 5.345
+    },
+    {
+      "id": "export-interval-named-en",
+      "response": "{ \"requested_property\": \"interval\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 84,
+      "output_tokens": 17,
+      "seconds": 3.034
+    },
+    {
+      "id": "export-retention-natural-en",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 88,
+      "output_tokens": 17,
+      "seconds": 2.954
+    },
+    {
+      "id": "scan-interval-named-fr",
+      "response": "{\n  \"requested_property\": \"intervalle\",\n  \"requested_unit\": \"s\"\n}",
+      "stop": "stop",
+      "input_tokens": 142,
+      "output_tokens": 24,
+      "seconds": 4.169
+    },
+    {
+      "id": "scan-retention-boundary-en",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 87,
+      "output_tokens": 17,
+      "seconds": 2.925
+    },
+    {
+      "id": "scan-delay-boundary-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 144,
+      "output_tokens": 21,
+      "seconds": 4.024
+    },
+    {
+      "id": "export-interval-boundary-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 139,
+      "output_tokens": 20,
+      "seconds": 4.06
+    },
+    {
+      "id": "backup-duration-natural-en",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 83,
+      "output_tokens": 17,
+      "seconds": 3.076
+    },
+    {
+      "id": "scan-duration-natural-en",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 83,
+      "output_tokens": 17,
+      "seconds": 2.967
+    },
+    {
+      "id": "export-delay-named-en",
+      "response": "{ \"requested_property\": \"delay\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 85,
+      "output_tokens": 17,
+      "seconds": 3.016
+    },
+    {
+      "id": "export-retention-named-en",
+      "response": "{ \"requested_property\": \"retention\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 86,
+      "output_tokens": 18,
+      "seconds": 3.125
+    },
+    {
+      "id": "export-retention-named-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 140,
+      "output_tokens": 21,
+      "seconds": 3.83
+    },
+    {
+      "id": "backup-duration-named-en",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 83,
+      "output_tokens": 17,
+      "seconds": 3.22
+    },
+    {
+      "id": "scan-delay-natural-en",
+      "response": "{ \"requested_property\": \"delay\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 82,
+      "output_tokens": 17,
+      "seconds": 3.882
+    },
+    {
+      "id": "backup-interval-boundary-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 142,
+      "output_tokens": 20,
+      "seconds": 4.727
+    },
+    {
+      "id": "export-duration-natural-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 136,
+      "output_tokens": 21,
+      "seconds": 4.805
+    },
+    {
+      "id": "backup-interval-boundary-en",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 91,
+      "output_tokens": 17,
+      "seconds": 4.079
+    },
+    {
+      "id": "backup-retention-boundary-en",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 87,
+      "output_tokens": 17,
+      "seconds": 3.386
+    },
+    {
+      "id": "backup-delay-boundary-en",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 91,
+      "output_tokens": 17,
+      "seconds": 3.095
+    },
+    {
+      "id": "backup-duration-natural-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 138,
+      "output_tokens": 21,
+      "seconds": 3.851
+    },
+    {
+      "id": "backup-retention-natural-en",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 88,
+      "output_tokens": 17,
+      "seconds": 3.095
+    },
+    {
+      "id": "export-delay-boundary-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 143,
+      "output_tokens": 21,
+      "seconds": 4.022
+    },
+    {
+      "id": "export-retention-natural-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 146,
+      "output_tokens": 21,
+      "seconds": 4.571
+    },
+    {
+      "id": "scan-retention-natural-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 147,
+      "output_tokens": 21,
+      "seconds": 4.099
+    },
+    {
+      "id": "backup-interval-named-fr",
+      "response": "{\n  \"requested_property\": \"intervalle\",\n  \"requested_unit\": \"h\"\n}",
+      "stop": "stop",
+      "input_tokens": 143,
+      "output_tokens": 24,
+      "seconds": 4.573
+    },
+    {
+      "id": "export-duration-named-fr",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 133,
+      "output_tokens": 23,
+      "seconds": 3.764
+    },
+    {
+      "id": "scan-interval-boundary-en",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 91,
+      "output_tokens": 17,
+      "seconds": 3.21
+    },
+    {
+      "id": "scan-retention-named-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 141,
+      "output_tokens": 21,
+      "seconds": 3.804
+    },
+    {
+      "id": "backup-delay-natural-en",
+      "response": "{ \"requested_property\": \"delay\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 82,
+      "output_tokens": 17,
+      "seconds": 2.895
+    },
+    {
+      "id": "backup-duration-boundary-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 145,
+      "output_tokens": 21,
+      "seconds": 4.117
+    },
+    {
+      "id": "scan-retention-natural-en",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 88,
+      "output_tokens": 17,
+      "seconds": 3.07
+    },
+    {
+      "id": "backup-delay-boundary-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 145,
+      "output_tokens": 20,
+      "seconds": 3.849
+    },
+    {
+      "id": "export-duration-named-en",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 83,
+      "output_tokens": 17,
+      "seconds": 3.062
+    },
+    {
+      "id": "backup-delay-named-en",
+      "response": "{\n  \"requested_property\": \"delay\",\n  \"requested_unit\": \"h\"\n}",
+      "stop": "stop",
+      "input_tokens": 85,
+      "output_tokens": 19,
+      "seconds": 3.288
+    },
+    {
+      "id": "scan-interval-named-en",
+      "response": "{ \"requested_property\": \"interval\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 84,
+      "output_tokens": 17,
+      "seconds": 2.987
+    },
+    {
+      "id": "export-delay-natural-en",
+      "response": "{ \"requested_property\": \"delay\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 82,
+      "output_tokens": 17,
+      "seconds": 3.013
+    },
+    {
+      "id": "backup-interval-natural-fr",
+      "response": "{ \"requested_property\": \"fréquence\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 138,
+      "output_tokens": 22,
+      "seconds": 4.03
+    },
+    {
+      "id": "scan-interval-boundary-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 141,
+      "output_tokens": 20,
+      "seconds": 3.826
+    },
+    {
+      "id": "backup-duration-boundary-en",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 89,
+      "output_tokens": 17,
+      "seconds": 3.141
+    },
+    {
+      "id": "scan-retention-boundary-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 142,
+      "output_tokens": 21,
+      "seconds": 4.203
+    },
+    {
+      "id": "export-duration-boundary-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 143,
+      "output_tokens": 21,
+      "seconds": 4.209
+    },
+    {
+      "id": "scan-interval-natural-en",
+      "response": "{ \"requested_property\": \"interval\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 83,
+      "output_tokens": 17,
+      "seconds": 3.24
+    },
+    {
+      "id": "scan-duration-named-en",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 83,
+      "output_tokens": 17,
+      "seconds": 3.066
+    },
+    {
+      "id": "backup-retention-named-en",
+      "response": "{ \"requested_property\": \"retention\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 86,
+      "output_tokens": 18,
+      "seconds": 3.759
+    },
+    {
+      "id": "export-delay-named-fr",
+      "response": "{ \"requested_property\": \"retard\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 144,
+      "output_tokens": 21,
+      "seconds": 4.368
+    },
+    {
+      "id": "backup-retention-named-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 142,
+      "output_tokens": 21,
+      "seconds": 4.558
+    },
+    {
+      "id": "backup-interval-natural-en",
+      "response": "{ \"requested_property\": \"interval\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 83,
+      "output_tokens": 17,
+      "seconds": 3.231
+    },
+    {
+      "id": "export-duration-boundary-en",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 89,
+      "output_tokens": 17,
+      "seconds": 3.633
+    },
+    {
+      "id": "export-interval-natural-en",
+      "response": "{ \"requested_property\": \"interval\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 83,
+      "output_tokens": 17,
+      "seconds": 3.446
+    },
+    {
+      "id": "export-retention-boundary-en",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 87,
+      "output_tokens": 17,
+      "seconds": 3.442
+    },
+    {
+      "id": "export-delay-natural-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 144,
+      "output_tokens": 21,
+      "seconds": 4.381
+    },
+    {
+      "id": "export-retention-boundary-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 141,
+      "output_tokens": 21,
+      "seconds": 4.326
+    },
+    {
+      "id": "scan-delay-named-en",
+      "response": "{\n  \"requested_property\": \"delay\",\n  \"requested_unit\": \"s\"\n}",
+      "stop": "stop",
+      "input_tokens": 85,
+      "output_tokens": 19,
+      "seconds": 3.587
+    },
+    {
+      "id": "backup-retention-boundary-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 143,
+      "output_tokens": 21,
+      "seconds": 4.301
+    },
+    {
+      "id": "backup-delay-named-fr",
+      "response": "{ \"requested_property\": \"retard\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 146,
+      "output_tokens": 21,
+      "seconds": 4.465
+    },
+    {
+      "id": "export-delay-boundary-en",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 91,
+      "output_tokens": 17,
+      "seconds": 3.364
+    },
+    {
+      "id": "export-interval-boundary-en",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 91,
+      "output_tokens": 17,
+      "seconds": 2.98
+    },
+    {
+      "id": "backup-retention-natural-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 148,
+      "output_tokens": 21,
+      "seconds": 4.129
+    },
+    {
+      "id": "backup-delay-natural-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 146,
+      "output_tokens": 21,
+      "seconds": 4.655
+    },
+    {
+      "id": "scan-duration-natural-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 137,
+      "output_tokens": 21,
+      "seconds": 4.173
+    },
+    {
+      "id": "scan-duration-named-fr",
+      "response": "{\n  \"requested_property\": \"durée\",\n  \"requested_unit\": \"s\"\n}",
+      "stop": "stop",
+      "input_tokens": 134,
+      "output_tokens": 23,
+      "seconds": 3.896
+    },
+    {
+      "id": "scan-duration-boundary-en",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 89,
+      "output_tokens": 17,
+      "seconds": 3.054
+    },
+    {
+      "id": "backup-interval-named-en",
+      "response": "{ \"requested_property\": \"interval\", \"requested_unit\": \"h\" }",
+      "stop": "stop",
+      "input_tokens": 84,
+      "output_tokens": 17,
+      "seconds": 2.87
+    },
+    {
+      "id": "scan-interval-natural-fr",
+      "response": "{ \"requested_property\": \"fréquence\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 137,
+      "output_tokens": 22,
+      "seconds": 3.964
+    },
+    {
+      "id": "scan-delay-named-fr",
+      "response": "{ \"requested_property\": \"retard\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 145,
+      "output_tokens": 21,
+      "seconds": 4.128
+    },
+    {
+      "id": "scan-delay-natural-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 145,
+      "output_tokens": 21,
+      "seconds": 4.13
+    },
+    {
+      "id": "export-duration-natural-en",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 83,
+      "output_tokens": 17,
+      "seconds": 3.007
+    },
+    {
+      "id": "export-interval-named-fr",
+      "response": "{\n  \"requested_property\": \"intervalle\",\n  \"requested_unit\": \"min\"\n}",
+      "stop": "stop",
+      "input_tokens": 141,
+      "output_tokens": 24,
+      "seconds": 4.316
+    },
+    {
+      "id": "export-interval-natural-fr",
+      "response": "{ \"requested_property\": \"fréquence\", \"requested_unit\": \"min\" }",
+      "stop": "stop",
+      "input_tokens": 136,
+      "output_tokens": 22,
+      "seconds": 3.925
+    },
+    {
+      "id": "scan-duration-boundary-fr",
+      "response": "{ \"requested_property\": \"durée\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 144,
+      "output_tokens": 21,
+      "seconds": 4.218
+    },
+    {
+      "id": "scan-delay-boundary-en",
+      "response": "{ \"requested_property\": \"duration\", \"requested_unit\": \"s\" }",
+      "stop": "stop",
+      "input_tokens": 91,
+      "output_tokens": 17,
+      "seconds": 2.85
+    }
+  ]
+}
