@@ -320,7 +320,7 @@ providers:
 models:
   gemma: {provider: ollama, model: "gemma4:latest", think: true}
   codex: {provider: codex, label: "Codex (ChatGPT subscription)"}
-  dsv4:  {provider: deepseek, model: deepseek-v4-pro, label: "DeepSeek V4 Pro (paid API)"}
+  dsv4:  {provider: deepseek, model: deepseek-flash, label: "DeepSeek V4.1 Flash (paid API)"}
 spark: [codex, gemma]           # tried in order; empty or absent = no spark
 reflect: [gemma, codex, dsv4]   # the page's menu, default first
 cloud_exclude: 'bank[-_ ]?ledger|medical'   # note ids never sent to a cloud model

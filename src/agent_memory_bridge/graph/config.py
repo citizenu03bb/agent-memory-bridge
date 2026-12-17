@@ -12,7 +12,7 @@ empty live-reflection menu, and suggest_bridge says no model is configured.
     models:                         # names used everywhere else
       gemma: {provider: ollama, model: "gemma4:latest", think: true}
       codex: {provider: codex, label: "Codex (ChatGPT subscription)"}
-      dsv4:  {provider: deepseek, model: deepseek-v4-pro, label: "DeepSeek V4 Pro (paid API)"}
+      dsv4:  {provider: deepseek, model: deepseek-flash, label: "DeepSeek V4.1 Flash (paid API)"}
     spark:   [codex, gemma]         # build-time spark: tried in order; empty = off
     reflect: [gemma, codex, dsv4]   # the page's live-reflection menu
     cloud_exclude: 'bank[-_ ]?ledger'   # note ids never sent to a cloud model

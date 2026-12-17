@@ -43,8 +43,8 @@ models:
     label: "Codex (ChatGPT subscription)"
   dsv4:
     provider: deepseek
-    model: deepseek-v4-pro
-    label: "DeepSeek V4 Pro (paid API)"
+    model: deepseek-flash
+    label: "DeepSeek V4.1 Flash (paid API)"
 
 # Spark: one bridge proposal per `graph build`, models tried in order.
 # Empty or absent = no spark.
