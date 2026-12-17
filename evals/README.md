@@ -12,6 +12,8 @@ The [RRF and abstention protocol](RRF.md) separates ranking from deciding whethe
 
 The [answerability pilot](ANSWERABILITY.md) tests whether the retrieved passage supplies the requested fact. See [local reader results](ANSWERABILITY_RESULTS.md).
 
+The [property and unit pilot](PROPERTIES.md) compares direct decisions with structured extraction by Qwen 4B. See [bilingual results](PROPERTIES_RESULTS.md).
+
 ## Reproduce
 
 ```sh

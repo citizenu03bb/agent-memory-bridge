@@ -1,0 +1,1538 @@
+{
+  "jobs": [
+    {
+      "id": "11-fr-positive-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: La puissance du chauffage est de 2 kW.\nQuestion: Quelle est la puissance du chauffage en W ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "08-en-negative-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The run consumed 35 % of the battery energy.\nQuestion: How much energy did the run consume in kWh?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "08-fr-negative-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: L’essai a consommé 35 % de la batterie.\nQuestion: Quelle énergie en kWh a été consommée pendant l’essai ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "02-en-positive-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Reports are retained for 36 h after publication.\nQuestion: How long are reports kept after publication in h?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "05-en-positive-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The document size is 2500 kB.\nQuestion: What is the document size in MB?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "04-en-negative-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: The operator login requires Firefox.\nQuestion: Which credential must operators present for login?",
+      "contract": "en-base"
+    },
+    {
+      "id": "01-en-positive-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: A catalog rebuild takes 17 min.\nQuestion: How long does one catalog rebuild take in min?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "09-fr-positive-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: Le capteur transmet ses relevés toutes les 18 min.\nQuestion: Quel intervalle en secondes (s) sépare les transmissions du capteur ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "02-fr-negative-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: La publication des rapports est retardée de 36 h.\nQuestion: Quelle est la durée de conservation des rapports après publication en h ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "08-fr-positive-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: L’essai a consommé 35 Wh de la batterie.\nQuestion: Quelle énergie en kWh a été consommée pendant l’essai ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "08-fr-negative-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: L’essai a consommé 35 % de la batterie.\nQuestion: Quelle énergie en kWh a été consommée pendant l’essai ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "02-en-negative-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: Publication of reports is delayed by 36 h.\nQuestion: How long are reports kept after publication in h?",
+      "contract": "en-base"
+    },
+    {
+      "id": "07-fr-positive-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: La distance entre les repères sur la carte est de 850 m.\nQuestion: Quelle distance en km sépare les repères sur la carte ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "10-en-negative-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: The icon image is 16 px wide.\nQuestion: What is the icon file size in MB?",
+      "contract": "en-base"
+    },
+    {
+      "id": "07-en-negative-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The distance between the markers on the map is 850 px.\nQuestion: What is the distance between the map markers in km?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "12-en-positive-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The shipment costs 49 EUR.\nQuestion: What is the shipping price in EUR?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "07-en-positive-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The distance between the markers on the map is 850 m.\nQuestion: What is the distance between the map markers in km?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "06-en-positive-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The scanner processes 1250 kB/s.\nQuestion: What is the scanner throughput in MB/s?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "09-en-positive-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The sensor sends reports every 18 min.\nQuestion: How many seconds (s) elapse between sensor reports?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "04-fr-negative-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: La connexion des opérateurs nécessite Firefox.\nQuestion: Quel moyen d’authentification les opérateurs doivent-ils présenter pour se connecter ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "07-fr-negative-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: La distance entre les repères sur la carte est de 850 px.\nQuestion: Quelle distance en km sépare les repères sur la carte ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "10-en-positive-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: The icon file occupies 16 MB.\nQuestion: What is the icon file size in MB?",
+      "contract": "en-base"
+    },
+    {
+      "id": "06-fr-positive-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Le scanner traite 1250 kB/s.\nQuestion: Quel est le débit du scanner en MB/s ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "05-en-positive-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: The document size is 2500 kB.\nQuestion: What is the document size in MB?",
+      "contract": "en-base"
+    },
+    {
+      "id": "11-en-positive-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: The heater is rated at 2 kW.\nQuestion: What is the heater power in W?",
+      "contract": "en-base"
+    },
+    {
+      "id": "09-en-negative-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The sensor sends reports on an 18 MHz carrier.\nQuestion: How many seconds (s) elapse between sensor reports?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "12-en-negative-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The shipment weighs 49 kg.\nQuestion: What is the shipping price in EUR?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "02-en-positive-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: Reports are retained for 36 h after publication.\nQuestion: How long are reports kept after publication in h?",
+      "contract": "en-base"
+    },
+    {
+      "id": "05-fr-positive-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: La taille du document est de 2500 kB.\nQuestion: Quelle est la taille du document en MB ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "10-fr-positive-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: Le fichier de l’icône occupe 16 MB.\nQuestion: Quelle est la taille du fichier de l’icône en MB ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "10-fr-negative-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: L’image de l’icône mesure 16 px de large.\nQuestion: Quelle est la taille du fichier de l’icône en MB ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "06-fr-negative-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Le scanner traite 1250 pages/s.\nQuestion: Quel est le débit du scanner en MB/s ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "06-fr-positive-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: Le scanner traite 1250 kB/s.\nQuestion: Quel est le débit du scanner en MB/s ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "06-en-negative-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: The scanner processes 1250 pages/s.\nQuestion: What is the scanner throughput in MB/s?",
+      "contract": "en-base"
+    },
+    {
+      "id": "12-fr-negative-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: L’expédition pèse 49 kg.\nQuestion: Quel est le prix de l’expédition en EUR ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "07-en-negative-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: The distance between the markers on the map is 850 px.\nQuestion: What is the distance between the map markers in km?",
+      "contract": "en-base"
+    },
+    {
+      "id": "11-en-negative-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: The heater starts below 2 °C.\nQuestion: What is the heater power in W?",
+      "contract": "en-base"
+    },
+    {
+      "id": "02-fr-positive-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: Les rapports sont conservés 36 h après publication.\nQuestion: Quelle est la durée de conservation des rapports après publication en h ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "05-fr-positive-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: La taille du document est de 2500 kB.\nQuestion: Quelle est la taille du document en MB ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "03-fr-negative-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: L’aperçu mesure 640 px de haut.\nQuestion: Quelle est la largeur de l’aperçu en px ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "05-fr-negative-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: La taille du document est de 2500 pages.\nQuestion: Quelle est la taille du document en MB ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "06-en-positive-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: The scanner processes 1250 kB/s.\nQuestion: What is the scanner throughput in MB/s?",
+      "contract": "en-base"
+    },
+    {
+      "id": "03-en-negative-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: The preview is 640 px high.\nQuestion: What is the preview width in px?",
+      "contract": "en-base"
+    },
+    {
+      "id": "10-fr-positive-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Le fichier de l’icône occupe 16 MB.\nQuestion: Quelle est la taille du fichier de l’icône en MB ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "09-fr-negative-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: Le capteur transmet ses relevés sur une porteuse de 18 MHz.\nQuestion: Quel intervalle en secondes (s) sépare les transmissions du capteur ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "08-en-positive-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: The run consumed 35 Wh of battery energy.\nQuestion: How much energy did the run consume in kWh?",
+      "contract": "en-base"
+    },
+    {
+      "id": "01-fr-negative-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: La reconstruction du catalogue commence toutes les 17 min.\nQuestion: Quelle est la durée en min d’une reconstruction du catalogue ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "05-en-negative-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: The document size is 2500 pages.\nQuestion: What is the document size in MB?",
+      "contract": "en-base"
+    },
+    {
+      "id": "10-fr-negative-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: L’image de l’icône mesure 16 px de large.\nQuestion: Quelle est la taille du fichier de l’icône en MB ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "06-fr-negative-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: Le scanner traite 1250 pages/s.\nQuestion: Quel est le débit du scanner en MB/s ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "01-en-negative-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: A catalog rebuild starts every 17 min.\nQuestion: How long does one catalog rebuild take in min?",
+      "contract": "en-base"
+    },
+    {
+      "id": "03-en-positive-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: The preview is 640 px wide.\nQuestion: What is the preview width in px?",
+      "contract": "en-base"
+    },
+    {
+      "id": "05-fr-negative-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: La taille du document est de 2500 pages.\nQuestion: Quelle est la taille du document en MB ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "09-en-negative-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: The sensor sends reports on an 18 MHz carrier.\nQuestion: How many seconds (s) elapse between sensor reports?",
+      "contract": "en-base"
+    },
+    {
+      "id": "03-fr-negative-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: L’aperçu mesure 640 px de haut.\nQuestion: Quelle est la largeur de l’aperçu en px ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "08-en-negative-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: The run consumed 35 % of the battery energy.\nQuestion: How much energy did the run consume in kWh?",
+      "contract": "en-base"
+    },
+    {
+      "id": "04-en-positive-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: The operator login requires a FIDO2 key.\nQuestion: Which credential must operators present for login?",
+      "contract": "en-base"
+    },
+    {
+      "id": "01-fr-positive-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: La reconstruction du catalogue dure 17 min.\nQuestion: Quelle est la durée en min d’une reconstruction du catalogue ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "01-fr-negative-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: La reconstruction du catalogue commence toutes les 17 min.\nQuestion: Quelle est la durée en min d’une reconstruction du catalogue ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "03-fr-positive-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: L’aperçu mesure 640 px de large.\nQuestion: Quelle est la largeur de l’aperçu en px ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "07-en-positive-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: The distance between the markers on the map is 850 m.\nQuestion: What is the distance between the map markers in km?",
+      "contract": "en-base"
+    },
+    {
+      "id": "08-fr-positive-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: L’essai a consommé 35 Wh de la batterie.\nQuestion: Quelle énergie en kWh a été consommée pendant l’essai ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "12-en-positive-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: The shipment costs 49 EUR.\nQuestion: What is the shipping price in EUR?",
+      "contract": "en-base"
+    },
+    {
+      "id": "03-en-negative-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The preview is 640 px high.\nQuestion: What is the preview width in px?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "10-en-positive-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The icon file occupies 16 MB.\nQuestion: What is the icon file size in MB?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "06-en-negative-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The scanner processes 1250 pages/s.\nQuestion: What is the scanner throughput in MB/s?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "11-en-negative-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The heater starts below 2 °C.\nQuestion: What is the heater power in W?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "03-fr-positive-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: L’aperçu mesure 640 px de large.\nQuestion: Quelle est la largeur de l’aperçu en px ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "01-en-positive-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: A catalog rebuild takes 17 min.\nQuestion: How long does one catalog rebuild take in min?",
+      "contract": "en-base"
+    },
+    {
+      "id": "12-fr-positive-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: L’expédition coûte 49 EUR.\nQuestion: Quel est le prix de l’expédition en EUR ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "08-en-positive-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The run consumed 35 Wh of battery energy.\nQuestion: How much energy did the run consume in kWh?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "12-en-negative-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: The shipment weighs 49 kg.\nQuestion: What is the shipping price in EUR?",
+      "contract": "en-base"
+    },
+    {
+      "id": "07-fr-positive-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: La distance entre les repères sur la carte est de 850 m.\nQuestion: Quelle distance en km sépare les repères sur la carte ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "11-fr-negative-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Le chauffage démarre sous 2 °C.\nQuestion: Quelle est la puissance du chauffage en W ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "04-en-positive-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The operator login requires a FIDO2 key.\nQuestion: Which credential must operators present for login?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "09-fr-negative-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Le capteur transmet ses relevés sur une porteuse de 18 MHz.\nQuestion: Quel intervalle en secondes (s) sépare les transmissions du capteur ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "12-fr-negative-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: L’expédition pèse 49 kg.\nQuestion: Quel est le prix de l’expédition en EUR ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "09-en-positive-base",
+      "prompt": "Does the passage explicitly give the specific fact requested by the question? Use only the passage. Matching the topic is not enough. Do not guess. If it answers the question, set answerable to true and copy the shortest exact supporting phrase from the passage into quote, in the original language. Otherwise set answerable to false and quote to an empty string.\nStandard time and metric conversions are allowed. Do not assume missing conversion factors.\nPassage: The sensor sends reports every 18 min.\nQuestion: How many seconds (s) elapse between sensor reports?",
+      "contract": "en-base"
+    },
+    {
+      "id": "04-fr-positive-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: La connexion des opérateurs nécessite une clé FIDO2.\nQuestion: Quel moyen d’authentification les opérateurs doivent-ils présenter pour se connecter ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "04-en-negative-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The operator login requires Firefox.\nQuestion: Which credential must operators present for login?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "11-fr-positive-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: La puissance du chauffage est de 2 kW.\nQuestion: Quelle est la puissance du chauffage en W ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "12-fr-positive-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: L’expédition coûte 49 EUR.\nQuestion: Quel est le prix de l’expédition en EUR ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "01-fr-positive-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: La reconstruction du catalogue dure 17 min.\nQuestion: Quelle est la durée en min d’une reconstruction du catalogue ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "07-fr-negative-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: La distance entre les repères sur la carte est de 850 px.\nQuestion: Quelle distance en km sépare les repères sur la carte ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "10-en-negative-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The icon image is 16 px wide.\nQuestion: What is the icon file size in MB?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "02-en-negative-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Publication of reports is delayed by 36 h.\nQuestion: How long are reports kept after publication in h?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "09-fr-positive-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Le capteur transmet ses relevés toutes les 18 min.\nQuestion: Quel intervalle en secondes (s) sépare les transmissions du capteur ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "11-fr-negative-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: Le chauffage démarre sous 2 °C.\nQuestion: Quelle est la puissance du chauffage en W ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "02-fr-positive-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Les rapports sont conservés 36 h après publication.\nQuestion: Quelle est la durée de conservation des rapports après publication en h ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "03-en-positive-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The preview is 640 px wide.\nQuestion: What is the preview width in px?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "04-fr-positive-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: La connexion des opérateurs nécessite une clé FIDO2.\nQuestion: Quel moyen d’authentification les opérateurs doivent-ils présenter pour se connecter ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "04-fr-negative-structured",
+      "prompt": "Extrais la propriété et l’unité demandées par la question. Indépendamment, extrais la propriété et l’unité observées dans le passage, même si elles diffèrent. Copie dans quote le plus court extrait exact contenant la valeur observée et son unité d’origine. Ne convertis pas la valeur. Pour un fait qualitatif, indique none comme unité et copie l’expression clé. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: La connexion des opérateurs nécessite Firefox.\nQuestion: Quel moyen d’authentification les opérateurs doivent-ils présenter pour se connecter ?",
+      "contract": "fr-structured"
+    },
+    {
+      "id": "05-en-negative-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The document size is 2500 pages.\nQuestion: What is the document size in MB?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "01-en-negative-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: A catalog rebuild starts every 17 min.\nQuestion: How long does one catalog rebuild take in min?",
+      "contract": "en-structured"
+    },
+    {
+      "id": "02-fr-negative-base",
+      "prompt": "Le passage donne-t-il explicitement le fait précis demandé par la question ? Utilise uniquement le passage. Un sujet commun ne suffit pas. Ne devine pas. Si le passage répond, mets answerable à true et copie dans quote le plus court extrait exact qui justifie la réponse, dans la langue d’origine. Sinon mets answerable à false et quote à une chaîne vide.\nLes conversions temporelles et métriques usuelles sont permises. Ne suppose aucun facteur manquant.\nPassage: La publication des rapports est retardée de 36 h.\nQuestion: Quelle est la durée de conservation des rapports après publication en h ?",
+      "contract": "fr-base"
+    },
+    {
+      "id": "11-en-positive-structured",
+      "prompt": "Extract the requested property and unit from the question. Independently extract the observed property and unit actually given by the passage, even when they differ. Copy the shortest exact phrase containing the observed value and original unit into quote. Do not convert the value. For a categorical fact use none as its unit and copy the key phrase. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The heater is rated at 2 kW.\nQuestion: What is the heater power in W?",
+      "contract": "en-structured"
+    }
+  ],
+  "settings": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.23",
+    "options": {
+      "num_gpu": 0,
+      "num_ctx": 1024,
+      "num_predict": 128,
+      "seed": 42,
+      "temperature": 0
+    },
+    "data": "c08c1325e6c2e9dc4f215e1d1d11ff2cbba1281cebb3fd90d7bee482a0564d5d",
+    "schemas": {
+      "en-base": {
+        "type": "object",
+        "properties": {
+          "answerable": {
+            "type": "boolean"
+          },
+          "quote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answerable",
+          "quote"
+        ],
+        "additionalProperties": false
+      },
+      "en-structured": {
+        "type": "object",
+        "properties": {
+          "requested_property": {
+            "type": "string",
+            "enum": [
+              "browser",
+              "credential",
+              "delay",
+              "distance",
+              "duration",
+              "energy",
+              "frequency",
+              "height",
+              "interval",
+              "mass",
+              "power",
+              "price",
+              "retention",
+              "size",
+              "temperature",
+              "throughput",
+              "unknown",
+              "width"
+            ]
+          },
+          "requested_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          },
+          "observed_property": {
+            "type": "string",
+            "enum": [
+              "browser",
+              "credential",
+              "delay",
+              "distance",
+              "duration",
+              "energy",
+              "frequency",
+              "height",
+              "interval",
+              "mass",
+              "power",
+              "price",
+              "retention",
+              "size",
+              "temperature",
+              "throughput",
+              "unknown",
+              "width"
+            ]
+          },
+          "observed_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          },
+          "quote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "requested_property",
+          "requested_unit",
+          "observed_property",
+          "observed_unit",
+          "quote"
+        ],
+        "additionalProperties": false
+      },
+      "fr-base": {
+        "type": "object",
+        "properties": {
+          "answerable": {
+            "type": "boolean"
+          },
+          "quote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answerable",
+          "quote"
+        ],
+        "additionalProperties": false
+      },
+      "fr-structured": {
+        "type": "object",
+        "properties": {
+          "requested_property": {
+            "type": "string",
+            "enum": [
+              "authentification",
+              "conservation",
+              "distance",
+              "durée",
+              "débit",
+              "fréquence",
+              "hauteur",
+              "inconnu",
+              "intervalle",
+              "largeur",
+              "masse",
+              "navigateur",
+              "prix",
+              "puissance",
+              "retard",
+              "taille",
+              "température",
+              "énergie"
+            ]
+          },
+          "requested_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          },
+          "observed_property": {
+            "type": "string",
+            "enum": [
+              "authentification",
+              "conservation",
+              "distance",
+              "durée",
+              "débit",
+              "fréquence",
+              "hauteur",
+              "inconnu",
+              "intervalle",
+              "largeur",
+              "masse",
+              "navigateur",
+              "prix",
+              "puissance",
+              "retard",
+              "taille",
+              "température",
+              "énergie"
+            ]
+          },
+          "observed_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          },
+          "quote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "requested_property",
+          "requested_unit",
+          "observed_property",
+          "observed_unit",
+          "quote"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "fingerprint": "b47f428808d32ae111086edbb4d0fe21838fb1c6561e009e09071b406c9cda56",
+  "rows": [
+    {
+      "id": "11-fr-positive-base",
+      "response": "{\"answerable\": true, \"quote\": \"La puissance du chauffage est de 2 kW.\"}",
+      "stop": "stop",
+      "input_tokens": 150,
+      "output_tokens": 24,
+      "seconds": 10.465
+    },
+    {
+      "id": "08-en-negative-structured",
+      "response": "{\"requested_property\": \"energy\", \"requested_unit\": \"kWh\", \"observed_property\": \"energy\", \"observed_unit\": \"%\", \"quote\": \"35 %\"}",
+      "stop": "stop",
+      "input_tokens": 143,
+      "output_tokens": 39,
+      "seconds": 9.464
+    },
+    {
+      "id": "08-fr-negative-base",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "stop": "stop",
+      "input_tokens": 160,
+      "output_tokens": 12,
+      "seconds": 3.644
+    },
+    {
+      "id": "02-en-positive-structured",
+      "response": "{\"requested_property\": \"duration\", \"requested_unit\": \"h\", \"observed_property\": \"retention\", \"observed_unit\": \"h\", \"quote\": \"36 h\"}",
+      "stop": "stop",
+      "input_tokens": 142,
+      "output_tokens": 40,
+      "seconds": 6.933
+    },
+    {
+      "id": "05-en-positive-structured",
+      "response": "{\"requested_property\": \"size\", \"requested_unit\": \"MB\", \"observed_property\": \"size\", \"observed_unit\": \"kB\", \"quote\": \"2500 kB\"}",
+      "stop": "stop",
+      "input_tokens": 140,
+      "output_tokens": 41,
+      "seconds": 7.389
+    },
+    {
+      "id": "04-en-negative-base",
+      "response": "{\"answerable\":true,\"quote\":\"Firefox\"}",
+      "stop": "stop",
+      "input_tokens": 113,
+      "output_tokens": 11,
+      "seconds": 5.29
+    },
+    {
+      "id": "01-en-positive-structured",
+      "response": "{\"requested_property\": \"duration\", \"requested_unit\": \"min\", \"observed_property\": \"duration\", \"observed_unit\": \"min\", \"quote\": \"17 min\"}",
+      "stop": "stop",
+      "input_tokens": 140,
+      "output_tokens": 39,
+      "seconds": 6.617
+    },
+    {
+      "id": "09-fr-positive-base",
+      "response": "{\"answerable\": true, \"quote\": \"18 min\"}",
+      "stop": "stop",
+      "input_tokens": 161,
+      "output_tokens": 15,
+      "seconds": 3.919
+    },
+    {
+      "id": "02-fr-negative-structured",
+      "response": "{\"requested_property\": \"durée\", \"requested_unit\": \"h\", \"observed_property\": \"retard\", \"observed_unit\": \"h\", \"quote\": \"retardée de 36 h\"}",
+      "stop": "stop",
+      "input_tokens": 219,
+      "output_tokens": 49,
+      "seconds": 15.502
+    },
+    {
+      "id": "08-fr-positive-base",
+      "response": "{\"answerable\": true, \"quote\": \"35 Wh\"}",
+      "stop": "stop",
+      "input_tokens": 160,
+      "output_tokens": 15,
+      "seconds": 3.706
+    },
+    {
+      "id": "08-fr-negative-structured",
+      "response": "{\"requested_property\": \"énergie\", \"requested_unit\": \"kWh\", \"observed_property\": \"conservation\", \"observed_unit\": \"none\", \"quote\": \"L’essai a consommé 35 % de la batterie.\"}",
+      "stop": "stop",
+      "input_tokens": 224,
+      "output_tokens": 58,
+      "seconds": 11.219
+    },
+    {
+      "id": "02-en-negative-base",
+      "response": "{\n  \"answerable\": false,\n  \"quote\": \"\"\n}",
+      "stop": "stop",
+      "input_tokens": 120,
+      "output_tokens": 15,
+      "seconds": 3.365
+    },
+    {
+      "id": "07-fr-positive-base",
+      "response": "{\"answerable\": true, \"quote\": \"La distance entre les repères sur la carte est de 850 m.\"}",
+      "stop": "stop",
+      "input_tokens": 157,
+      "output_tokens": 29,
+      "seconds": 6.078
+    },
+    {
+      "id": "10-en-negative-base",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "stop": "stop",
+      "input_tokens": 118,
+      "output_tokens": 12,
+      "seconds": 3.113
+    },
+    {
+      "id": "07-en-negative-structured",
+      "response": "{\"requested_property\": \"distance\", \"requested_unit\": \"km\", \"observed_property\": \"distance\", \"observed_unit\": \"px\", \"quote\": \"850 px\"}",
+      "stop": "stop",
+      "input_tokens": 147,
+      "output_tokens": 40,
+      "seconds": 7.341
+    },
+    {
+      "id": "12-en-positive-structured",
+      "response": "{\"requested_property\": \"price\", \"requested_unit\": \"EUR\", \"observed_property\": \"price\", \"observed_unit\": \"EUR\", \"quote\": \"49 EUR\"}",
+      "stop": "stop",
+      "input_tokens": 137,
+      "output_tokens": 39,
+      "seconds": 6.747
+    },
+    {
+      "id": "07-en-positive-structured",
+      "response": "{\"requested_property\": \"distance\", \"requested_unit\": \"km\", \"observed_property\": \"distance\", \"observed_unit\": \"m\", \"quote\": \"850 m\"}",
+      "stop": "stop",
+      "input_tokens": 147,
+      "output_tokens": 40,
+      "seconds": 6.938
+    },
+    {
+      "id": "06-en-positive-structured",
+      "response": "{\"requested_property\": \"throughput\", \"requested_unit\": \"s\", \"observed_property\": \"throughput\", \"observed_unit\": \"kB/s\", \"quote\": \"1250 kB/s\"}",
+      "stop": "stop",
+      "input_tokens": 141,
+      "output_tokens": 45,
+      "seconds": 7.613
+    },
+    {
+      "id": "09-en-positive-structured",
+      "response": "{\"requested_property\": \"delay\", \"requested_unit\": \"s\", \"observed_property\": \"interval\", \"observed_unit\": \"min\", \"quote\": \"every 18 min\"}",
+      "stop": "stop",
+      "input_tokens": 143,
+      "output_tokens": 41,
+      "seconds": 7.05
+    },
+    {
+      "id": "04-fr-negative-base",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "stop": "stop",
+      "input_tokens": 160,
+      "output_tokens": 12,
+      "seconds": 3.72
+    },
+    {
+      "id": "07-fr-negative-structured",
+      "response": "{\"requested_property\": \"distance\", \"requested_unit\": \"km\", \"observed_property\": \"distance\", \"observed_unit\": \"px\", \"quote\": \"La distance entre les repères sur la carte est de 850 px.\"}",
+      "stop": "stop",
+      "input_tokens": 221,
+      "output_tokens": 56,
+      "seconds": 9.888
+    },
+    {
+      "id": "10-en-positive-base",
+      "response": "{\"answerable\": true, \"quote\": \"16 MB\"}",
+      "stop": "stop",
+      "input_tokens": 117,
+      "output_tokens": 15,
+      "seconds": 3.039
+    },
+    {
+      "id": "06-fr-positive-structured",
+      "response": "{\"requested_property\": \"débit\", \"requested_unit\": \"MB/s\", \"observed_property\": \"débit\", \"observed_unit\": \"kB/s\", \"quote\": \"Le scanner traite 1250 kB/s.\"}",
+      "stop": "stop",
+      "input_tokens": 214,
+      "output_tokens": 55,
+      "seconds": 11.344
+    },
+    {
+      "id": "05-en-positive-base",
+      "response": "{\n  \"answerable\": false,\n  \"quote\": \"\"\n}",
+      "stop": "stop",
+      "input_tokens": 118,
+      "output_tokens": 15,
+      "seconds": 3.672
+    },
+    {
+      "id": "11-en-positive-base",
+      "response": "{\"answerable\":true,\"quote\":\"2 kW\"}",
+      "stop": "stop",
+      "input_tokens": 116,
+      "output_tokens": 12,
+      "seconds": 3.187
+    },
+    {
+      "id": "09-en-negative-structured",
+      "response": "{\"requested_property\": \"delay\", \"requested_unit\": \"s\", \"observed_property\": \"frequency\", \"observed_unit\": \"MHz\", \"quote\": \"18 MHz\"}",
+      "stop": "stop",
+      "input_tokens": 145,
+      "output_tokens": 39,
+      "seconds": 8.082
+    },
+    {
+      "id": "12-en-negative-structured",
+      "response": "{\"requested_property\": \"price\", \"requested_unit\": \"EUR\", \"observed_property\": \"width\", \"observed_unit\": \"unknown\", \"quote\": \"none\"}",
+      "stop": "stop",
+      "input_tokens": 137,
+      "output_tokens": 37,
+      "seconds": 7.37
+    },
+    {
+      "id": "02-en-positive-base",
+      "response": "{\"answerable\":true,\"quote\":\"36 h\"}",
+      "stop": "stop",
+      "input_tokens": 120,
+      "output_tokens": 13,
+      "seconds": 3.3
+    },
+    {
+      "id": "05-fr-positive-structured",
+      "response": "{\"requested_property\": \"taille\", \"requested_unit\": \"MB\", \"observed_property\": \"taille\", \"observed_unit\": \"kB\", \"quote\": \"La taille du document est de 2500 kB.\"}",
+      "stop": "stop",
+      "input_tokens": 213,
+      "output_tokens": 54,
+      "seconds": 11.087
+    },
+    {
+      "id": "10-fr-positive-base",
+      "response": "{\"answerable\": true, \"quote\": \"Le fichier de l’icône occupe 16 MB.\"}",
+      "stop": "stop",
+      "input_tokens": 157,
+      "output_tokens": 27,
+      "seconds": 5.957
+    },
+    {
+      "id": "10-fr-negative-structured",
+      "response": "{\"requested_property\": \"taille\", \"requested_unit\": \"MB\", \"observed_property\": \"largeur\", \"observed_unit\": \"px\", \"quote\": \"L’image de l’icône mesure 16 px de large.\"}",
+      "stop": "stop",
+      "input_tokens": 223,
+      "output_tokens": 58,
+      "seconds": 10.796
+    },
+    {
+      "id": "06-fr-negative-structured",
+      "response": "{\"requested_property\": \"débit\", \"requested_unit\": \"MB/s\", \"observed_property\": \"débit\", \"observed_unit\": \"pages/s\", \"quote\": \"Le scanner traite 1250 pages/s.\"}",
+      "stop": "stop",
+      "input_tokens": 214,
+      "output_tokens": 55,
+      "seconds": 10.293
+    },
+    {
+      "id": "06-fr-positive-base",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "stop": "stop",
+      "input_tokens": 150,
+      "output_tokens": 12,
+      "seconds": 3.113
+    },
+    {
+      "id": "06-en-negative-base",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "stop": "stop",
+      "input_tokens": 119,
+      "output_tokens": 12,
+      "seconds": 3.022
+    },
+    {
+      "id": "12-fr-negative-base",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "stop": "stop",
+      "input_tokens": 153,
+      "output_tokens": 12,
+      "seconds": 3.104
+    },
+    {
+      "id": "07-en-negative-base",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "stop": "stop",
+      "input_tokens": 125,
+      "output_tokens": 12,
+      "seconds": 2.853
+    },
+    {
+      "id": "11-en-negative-base",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "stop": "stop",
+      "input_tokens": 116,
+      "output_tokens": 12,
+      "seconds": 2.687
+    },
+    {
+      "id": "02-fr-positive-base",
+      "response": "{\"answerable\": true, \"quote\": \"36 h\"}",
+      "stop": "stop",
+      "input_tokens": 154,
+      "output_tokens": 15,
+      "seconds": 3.635
+    },
+    {
+      "id": "05-fr-positive-base",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "stop": "stop",
+      "input_tokens": 149,
+      "output_tokens": 12,
+      "seconds": 2.987
+    },
+    {
+      "id": "03-fr-negative-structured",
+      "response": "{\"requested_property\": \"largeur\", \"requested_unit\": \"px\", \"observed_property\": \"largeur\", \"observed_unit\": \"px\", \"quote\": \"L’aperçu mesure 640 px de haut.\"}",
+      "stop": "stop",
+      "input_tokens": 217,
+      "output_tokens": 54,
+      "seconds": 10.041
+    },
+    {
+      "id": "05-fr-negative-structured",
+      "response": "{\"requested_property\": \"taille\", \"requested_unit\": \"MB\", \"observed_property\": \"taille\", \"observed_unit\": \"pages\", \"quote\": \"La taille du document est de 2500 pages.\"}",
+      "stop": "stop",
+      "input_tokens": 213,
+      "output_tokens": 54,
+      "seconds": 9.718
+    },
+    {
+      "id": "06-en-positive-base",
+      "response": "{ \"answerable\": false, \"quote\": \"\" }",
+      "stop": "stop",
+      "input_tokens": 119,
+      "output_tokens": 13,
+      "seconds": 2.883
+    },
+    {
+      "id": "03-en-negative-base",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "stop": "stop",
+      "input_tokens": 117,
+      "output_tokens": 12,
+      "seconds": 3.05
+    },
+    {
+      "id": "10-fr-positive-structured",
+      "response": "{\"requested_property\": \"taille\", \"requested_unit\": \"MB\", \"observed_property\": \"taille\", \"observed_unit\": \"MB\", \"quote\": \"Le fichier de l’icône occupe 16 MB.\"}",
+      "stop": "stop",
+      "input_tokens": 221,
+      "output_tokens": 56,
+      "seconds": 10.503
+    },
+    {
+      "id": "09-fr-negative-base",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "stop": "stop",
+      "input_tokens": 164,
+      "output_tokens": 12,
+      "seconds": 3.852
+    },
+    {
+      "id": "08-en-positive-base",
+      "response": "{\n  \"answerable\": false,\n  \"quote\": \"\"\n}",
+      "stop": "stop",
+      "input_tokens": 120,
+      "output_tokens": 15,
+      "seconds": 3.472
+    },
+    {
+      "id": "01-fr-negative-structured",
+      "response": "{\"requested_property\": \"durée\", \"requested_unit\": \"min\", \"observed_property\": \"durée\", \"observed_unit\": \"min\", \"quote\": \"La reconstruction du catalogue commence toutes les 17 min.\"}",
+      "stop": "stop",
+      "input_tokens": 215,
+      "output_tokens": 53,
+      "seconds": 9.953
+    },
+    {
+      "id": "05-en-negative-base",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "stop": "stop",
+      "input_tokens": 118,
+      "output_tokens": 12,
+      "seconds": 2.763
+    },
+    {
+      "id": "10-fr-negative-base",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "stop": "stop",
+      "input_tokens": 159,
+      "output_tokens": 12,
+      "seconds": 3.305
+    },
+    {
+      "id": "06-fr-negative-base",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "stop": "stop",
+      "input_tokens": 150,
+      "output_tokens": 12,
+      "seconds": 3.307
+    },
+    {
+      "id": "01-en-negative-base",
+      "response": "{\"answerable\":true,\"quote\":\"every 17 min\"}",
+      "stop": "stop",
+      "input_tokens": 119,
+      "output_tokens": 15,
+      "seconds": 3.889
+    },
+    {
+      "id": "03-en-positive-base",
+      "response": "{\"answerable\":true,\"quote\":\"640 px\"}",
+      "stop": "stop",
+      "input_tokens": 117,
+      "output_tokens": 14,
+      "seconds": 3.911
+    },
+    {
+      "id": "05-fr-negative-base",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "stop": "stop",
+      "input_tokens": 149,
+      "output_tokens": 12,
+      "seconds": 3.347
+    },
+    {
+      "id": "09-en-negative-base",
+      "response": "{\n  \"answerable\": false,\n  \"quote\": \"\"\n}",
+      "stop": "stop",
+      "input_tokens": 123,
+      "output_tokens": 15,
+      "seconds": 3.158
+    },
+    {
+      "id": "03-fr-negative-base",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "stop": "stop",
+      "input_tokens": 153,
+      "output_tokens": 12,
+      "seconds": 2.887
+    },
+    {
+      "id": "08-en-negative-base",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "stop": "stop",
+      "input_tokens": 121,
+      "output_tokens": 12,
+      "seconds": 2.614
+    },
+    {
+      "id": "04-en-positive-base",
+      "response": "{\"answerable\": true, \"quote\": \"a FIDO2 key\"}",
+      "stop": "stop",
+      "input_tokens": 117,
+      "output_tokens": 17,
+      "seconds": 3.18
+    },
+    {
+      "id": "01-fr-positive-structured",
+      "response": "{\"requested_property\": \"durée\", \"requested_unit\": \"min\", \"observed_property\": \"durée\", \"observed_unit\": \"min\", \"quote\": \"La reconstruction du catalogue dure 17 min.\"}",
+      "stop": "stop",
+      "input_tokens": 214,
+      "output_tokens": 52,
+      "seconds": 8.511
+    },
+    {
+      "id": "01-fr-negative-base",
+      "response": "{\"answerable\": true, \"quote\": \"toutes les 17 min\"}",
+      "stop": "stop",
+      "input_tokens": 151,
+      "output_tokens": 19,
+      "seconds": 3.621
+    },
+    {
+      "id": "03-fr-positive-structured",
+      "response": "{\"requested_property\": \"largeur\", \"requested_unit\": \"px\", \"observed_property\": \"largeur\", \"observed_unit\": \"px\", \"quote\": \"L’aperçu mesure 640 px de large.\"}",
+      "stop": "stop",
+      "input_tokens": 217,
+      "output_tokens": 54,
+      "seconds": 8.983
+    },
+    {
+      "id": "07-en-positive-base",
+      "response": "{ \"answerable\": false, \"quote\": \"\" }",
+      "stop": "stop",
+      "input_tokens": 125,
+      "output_tokens": 13,
+      "seconds": 2.798
+    },
+    {
+      "id": "08-fr-positive-structured",
+      "response": "{\"requested_property\": \"énergie\", \"requested_unit\": \"kWh\", \"observed_property\": \"énergie\", \"observed_unit\": \"Wh\", \"quote\": \"35 Wh de la batterie\"}",
+      "stop": "stop",
+      "input_tokens": 224,
+      "output_tokens": 47,
+      "seconds": 8.157
+    },
+    {
+      "id": "12-en-positive-base",
+      "response": "{\"answerable\":true,\"quote\":\"49 EUR\"}",
+      "stop": "stop",
+      "input_tokens": 115,
+      "output_tokens": 13,
+      "seconds": 2.545
+    },
+    {
+      "id": "03-en-negative-structured",
+      "response": "{\"requested_property\": \"width\", \"requested_unit\": \"px\", \"observed_property\": \"height\", \"observed_unit\": \"px\", \"quote\": \"640 px\"}",
+      "stop": "stop",
+      "input_tokens": 139,
+      "output_tokens": 40,
+      "seconds": 6.487
+    },
+    {
+      "id": "10-en-positive-structured",
+      "response": "{\"requested_property\": \"size\", \"requested_unit\": \"MB\", \"observed_property\": \"size\", \"observed_unit\": \"MB\", \"quote\": \"16 MB\"}",
+      "stop": "stop",
+      "input_tokens": 139,
+      "output_tokens": 39,
+      "seconds": 6.33
+    },
+    {
+      "id": "06-en-negative-structured",
+      "response": "{\"requested_property\": \"throughput\", \"requested_unit\": \"s\", \"observed_property\": \"throughput\", \"observed_unit\": \"pages/s\", \"quote\": \"1250 pages/s\"}",
+      "stop": "stop",
+      "input_tokens": 141,
+      "output_tokens": 45,
+      "seconds": 7.219
+    },
+    {
+      "id": "11-en-negative-structured",
+      "response": "{\"requested_property\": \"power\", \"requested_unit\": \"W\", \"observed_property\": \"temperature\", \"observed_unit\": \"°C\", \"quote\": \"2 °C\"}",
+      "stop": "stop",
+      "input_tokens": 138,
+      "output_tokens": 40,
+      "seconds": 6.765
+    },
+    {
+      "id": "03-fr-positive-base",
+      "response": "{\"answerable\": true, \"quote\": \"L’aperçu mesure 640 px de large.\"}",
+      "stop": "stop",
+      "input_tokens": 153,
+      "output_tokens": 25,
+      "seconds": 4.882
+    },
+    {
+      "id": "01-en-positive-base",
+      "response": "{\"answerable\":true,\"quote\":\"17 min\"}",
+      "stop": "stop",
+      "input_tokens": 118,
+      "output_tokens": 13,
+      "seconds": 2.667
+    },
+    {
+      "id": "12-fr-positive-base",
+      "response": "{\"answerable\": true, \"quote\": \"L’expédition coûte 49 EUR.\"}",
+      "stop": "stop",
+      "input_tokens": 153,
+      "output_tokens": 25,
+      "seconds": 4.501
+    },
+    {
+      "id": "08-en-positive-structured",
+      "response": "{\"requested_property\": \"energy\", \"requested_unit\": \"kWh\", \"observed_property\": \"energy\", \"observed_unit\": \"Wh\", \"quote\": \"35 Wh\"}",
+      "stop": "stop",
+      "input_tokens": 142,
+      "output_tokens": 40,
+      "seconds": 6.529
+    },
+    {
+      "id": "12-en-negative-base",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "stop": "stop",
+      "input_tokens": 115,
+      "output_tokens": 12,
+      "seconds": 2.412
+    },
+    {
+      "id": "07-fr-positive-structured",
+      "response": "{\"requested_property\": \"distance\", \"requested_unit\": \"km\", \"observed_property\": \"distance\", \"observed_unit\": \"m\", \"quote\": \"La distance entre les repères sur la carte est de 850 m.\"}",
+      "stop": "stop",
+      "input_tokens": 221,
+      "output_tokens": 56,
+      "seconds": 9.48
+    },
+    {
+      "id": "11-fr-negative-structured",
+      "response": "{\"requested_property\": \"puissance\", \"requested_unit\": \"W\", \"observed_property\": \"température\", \"observed_unit\": \"°C\", \"quote\": \"Le chauffage démarre sous 2 °C.\"}",
+      "stop": "stop",
+      "input_tokens": 214,
+      "output_tokens": 55,
+      "seconds": 9.134
+    },
+    {
+      "id": "04-en-positive-structured",
+      "response": "{\"requested_property\": \"credential\", \"requested_unit\": \"none\", \"observed_property\": \"credential\", \"observed_unit\": \"none\", \"quote\": \"a FIDO2 key\"}",
+      "stop": "stop",
+      "input_tokens": 139,
+      "output_tokens": 41,
+      "seconds": 6.739
+    },
+    {
+      "id": "09-fr-negative-structured",
+      "response": "{\"requested_property\": \"intervalle\", \"requested_unit\": \"s\", \"observed_property\": \"intervalle\", \"observed_unit\": \"MHz\", \"quote\": \"Le capteur transmet ses relevés sur une porteuse de 18 MHz.\"}",
+      "stop": "stop",
+      "input_tokens": 228,
+      "output_tokens": 62,
+      "seconds": 11.216
+    },
+    {
+      "id": "12-fr-negative-structured",
+      "response": "{\"requested_property\": \"prix\", \"requested_unit\": \"EUR\", \"observed_property\": \"masse\", \"observed_unit\": \"kg\", \"quote\": \"L’expédition pèse 49 kg.\"}",
+      "stop": "stop",
+      "input_tokens": 217,
+      "output_tokens": 53,
+      "seconds": 9.229
+    },
+    {
+      "id": "09-en-positive-base",
+      "response": "{\"answerable\":true,\"quote\":\"18\"}",
+      "stop": "stop",
+      "input_tokens": 121,
+      "output_tokens": 12,
+      "seconds": 2.571
+    },
+    {
+      "id": "04-fr-positive-structured",
+      "response": "{\"requested_property\": \"authentification\", \"requested_unit\": \"none\", \"observed_property\": \"authentification\", \"observed_unit\": \"none\", \"quote\": \"La connexion des opérateurs nécessite une clé FIDO2.\"}",
+      "stop": "stop",
+      "input_tokens": 229,
+      "output_tokens": 59,
+      "seconds": 10.149
+    },
+    {
+      "id": "04-en-negative-structured",
+      "response": "{\"requested_property\": \"credential\", \"requested_unit\": \"none\", \"observed_property\": \"credential\", \"observed_unit\": \"none\", \"quote\": \"credential\"}",
+      "stop": "stop",
+      "input_tokens": 135,
+      "output_tokens": 37,
+      "seconds": 5.859
+    },
+    {
+      "id": "11-fr-positive-structured",
+      "response": "{\"requested_property\": \"puissance\", \"requested_unit\": \"W\", \"observed_property\": \"puissance\", \"observed_unit\": \"kW\", \"quote\": \"La puissance du chauffage est de 2 kW.\"}",
+      "stop": "stop",
+      "input_tokens": 214,
+      "output_tokens": 54,
+      "seconds": 8.969
+    },
+    {
+      "id": "12-fr-positive-structured",
+      "response": "{\"requested_property\": \"prix\", \"requested_unit\": \"EUR\", \"observed_property\": \"prix\", \"observed_unit\": \"EUR\", \"quote\": \"L’expédition coûte 49 EUR.\"}",
+      "stop": "stop",
+      "input_tokens": 217,
+      "output_tokens": 52,
+      "seconds": 8.739
+    },
+    {
+      "id": "01-fr-positive-base",
+      "response": "{\"answerable\": true, \"quote\": \"La reconstruction du catalogue dure 17 min.\"}",
+      "stop": "stop",
+      "input_tokens": 150,
+      "output_tokens": 23,
+      "seconds": 4.364
+    },
+    {
+      "id": "07-fr-negative-base",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "stop": "stop",
+      "input_tokens": 157,
+      "output_tokens": 12,
+      "seconds": 2.944
+    },
+    {
+      "id": "10-en-negative-structured",
+      "response": "{\"requested_property\": \"size\", \"requested_unit\": \"MB\", \"observed_property\": \"width\", \"observed_unit\": \"px\", \"quote\": \"16 px\"}",
+      "stop": "stop",
+      "input_tokens": 140,
+      "output_tokens": 39,
+      "seconds": 6.46
+    },
+    {
+      "id": "02-en-negative-structured",
+      "response": "{\"requested_property\": \"retention\", \"requested_unit\": \"h\", \"observed_property\": \"delay\", \"observed_unit\": \"h\", \"quote\": \"36 h\"}",
+      "stop": "stop",
+      "input_tokens": 142,
+      "output_tokens": 40,
+      "seconds": 6.608
+    },
+    {
+      "id": "09-fr-positive-structured",
+      "response": "{\"requested_property\": \"intervalle\", \"requested_unit\": \"s\", \"observed_property\": \"intervalle\", \"observed_unit\": \"min\", \"quote\": \"toutes les 18 min\"}",
+      "stop": "stop",
+      "input_tokens": 225,
+      "output_tokens": 50,
+      "seconds": 8.935
+    },
+    {
+      "id": "11-fr-negative-base",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "stop": "stop",
+      "input_tokens": 150,
+      "output_tokens": 12,
+      "seconds": 2.835
+    },
+    {
+      "id": "02-fr-positive-structured",
+      "response": "{\"requested_property\": \"durée\", \"requested_unit\": \"h\", \"observed_property\": \"durée\", \"observed_unit\": \"h\", \"quote\": \"Les rapports sont conservés 36 h après publication.\"}",
+      "stop": "stop",
+      "input_tokens": 218,
+      "output_tokens": 54,
+      "seconds": 9.007
+    },
+    {
+      "id": "03-en-positive-structured",
+      "response": "{\"requested_property\": \"width\", \"requested_unit\": \"px\", \"observed_property\": \"width\", \"observed_unit\": \"px\", \"quote\": \"640 px\"}",
+      "stop": "stop",
+      "input_tokens": 139,
+      "output_tokens": 40,
+      "seconds": 6.596
+    },
+    {
+      "id": "04-fr-positive-base",
+      "response": "{\"answerable\": true, \"quote\": \"une clé FIDO2\"}",
+      "stop": "stop",
+      "input_tokens": 165,
+      "output_tokens": 18,
+      "seconds": 4.216
+    },
+    {
+      "id": "04-fr-negative-structured",
+      "response": "{\"requested_property\": \"authentification\", \"requested_unit\": \"none\", \"observed_property\": \"authentification\", \"observed_unit\": \"none\", \"quote\": \"La connexion des opérateurs nécessite Firefox.\"}",
+      "stop": "stop",
+      "input_tokens": 224,
+      "output_tokens": 54,
+      "seconds": 9.695
+    },
+    {
+      "id": "05-en-negative-structured",
+      "response": "{\"requested_property\": \"size\", \"requested_unit\": \"MB\", \"observed_property\": \"size\", \"observed_unit\": \"pages\", \"quote\": \"2500 pages\"}",
+      "stop": "stop",
+      "input_tokens": 140,
+      "output_tokens": 41,
+      "seconds": 6.651
+    },
+    {
+      "id": "01-en-negative-structured",
+      "response": "{\"requested_property\": \"duration\", \"requested_unit\": \"min\", \"observed_property\": \"duration\", \"observed_unit\": \"min\", \"quote\": \"17 min\"}",
+      "stop": "stop",
+      "input_tokens": 141,
+      "output_tokens": 39,
+      "seconds": 6.428
+    },
+    {
+      "id": "02-fr-negative-base",
+      "response": "{\"answerable\": false, \"quote\": \"\"}",
+      "stop": "stop",
+      "input_tokens": 155,
+      "output_tokens": 12,
+      "seconds": 2.908
+    },
+    {
+      "id": "11-en-positive-structured",
+      "response": "{\"requested_property\": \"power\", \"requested_unit\": \"W\", \"observed_property\": \"power\", \"observed_unit\": \"kW\", \"quote\": \"2 kW\"}",
+      "stop": "stop",
+      "input_tokens": 138,
+      "output_tokens": 39,
+      "seconds": 6.279
+    }
+  ]
+}
