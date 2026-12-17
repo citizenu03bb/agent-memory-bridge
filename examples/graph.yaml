@@ -1,0 +1,61 @@
+# Example model configuration for the memory graph (optional).
+#
+# Copy to ~/.config/agent-memory-bridge/graph.yaml ($XDG_CONFIG_HOME, or point
+# AMB_GRAPH_CONFIG at it) and keep only what you use. Without this file nothing
+# is ever sent to a model. Check it with: agent-memory-bridge graph models
+#
+# Each call sends note text: about 4-5k characters per `graph build` (spark) and
+# about 3k per reflection in the page. Anything not local is a cloud model.
+
+providers:
+  # Local: free, nothing leaves the machine.
+  ollama:
+    type: ollama
+    url: http://127.0.0.1:11434
+
+  # A subscription CLI: counts against that plan's usage; the prompt goes to its
+  # vendor. Runs in an empty temp dir with a minimal environment; the prompt
+  # comes on stdin, the answer is stdout or the {output_file} it writes.
+  # {model} is replaced by the model's `model` value.
+  codex:
+    type: cli
+    command: [codex, exec, --skip-git-repo-check, --ephemeral, -s, read-only, -o, "{output_file}", -]
+    # env_keys: [SOME_VAR]   # extra variables passed through (none by default)
+    # local: true            # only for a CLI that runs a local model
+
+  # A paid API (any OpenAI-compatible endpoint): billed per token by that vendor.
+  # The key is never written here. api_key_cmd prints it at each call (a keyring
+  # lookup); store it once with:
+  #   secret-tool store --label="DeepSeek API" service deepseek account api
+  deepseek:
+    type: openai
+    base_url: https://api.deepseek.com/v1
+    api_key_cmd: [secret-tool, lookup, service, deepseek, account, api]
+    # api_key_env: DEEPSEEK_API_KEY   # alternative: read it from this variable
+
+models:
+  gemma:
+    provider: ollama
+    model: "gemma4:latest"
+    think: true
+  codex:
+    provider: codex
+    label: "Codex (ChatGPT subscription)"
+  dsv4:
+    provider: deepseek
+    model: deepseek-v4-pro
+    label: "DeepSeek V4 Pro (paid API)"
+
+# Spark: one bridge proposal per `graph build`, models tried in order.
+# Empty or absent = no spark.
+spark: [gemma]
+
+# Reflect: the page's model menu (shift-click two stars), default first.
+reflect: [gemma, codex, dsv4]
+
+# Note ids (regex) never sent to a cloud model; local models still see them.
+cloud_exclude: 'bank[-_ ]?ledger|medical'
+
+# Optional:
+# title: "My Memory"                 # page title
+# quorum_command: ~/bin/quorum.sh    # printed by `graph deepen compose`

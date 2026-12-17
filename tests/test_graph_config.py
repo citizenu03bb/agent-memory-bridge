@@ -2,6 +2,7 @@
 
 import os
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -101,3 +102,11 @@ spark: [first, second]
     sel = {"a": keys[0], "b": keys[1], "am": keys[:2], "bm": keys[1:3], "dist": 0.9}
     spark = build._spark(g.nodes, sel, no_spark=False)
     assert spark["none"] is True and spark["model"] == "second" and spark["reason"] == "unrelated"
+
+
+def test_shipped_example_config_is_valid(monkeypatch):
+    example = Path(__file__).resolve().parent.parent / "examples" / "graph.yaml"
+    monkeypatch.setenv("AMB_GRAPH_CONFIG", str(example))
+    cfg = config.load()
+    assert set(cfg["models"]) == {"gemma", "codex", "dsv4"}
+    assert cfg["spark"] == ["gemma"] and cfg["reflect"][0] == "gemma"

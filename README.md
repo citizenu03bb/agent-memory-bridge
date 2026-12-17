@@ -234,7 +234,7 @@ The MCP server also exposes `memory_overview`, `memory_health`, `memory_betweenn
 
 ### Models (optional)
 
-Without `~/.config/agent-memory-bridge/graph.yaml` (`$XDG_CONFIG_HOME`, or `AMB_GRAPH_CONFIG`), nothing is ever sent to a model. With it, two features use one:
+Without `~/.config/agent-memory-bridge/graph.yaml` (`$XDG_CONFIG_HOME`, or `AMB_GRAPH_CONFIG`), nothing is ever sent to a model. [`examples/graph.yaml`](examples/graph.yaml) is a commented starting point: copy it there and keep what you use. With it, two features use one:
 
 - **spark**: at each `graph build`, one model is asked whether a genuine bridge exists between the two clusters of a top gap. The prompt holds each cluster's hub note (summary + 700-character excerpt) and up to 8 other note summaries: about 4–5k characters (roughly 1.2k tokens) per build.
 - **reflect**: in the served page, shift-click two stars (or "deepen" a spark) to ask the chosen model about those two notes: about 3k characters (roughly 0.8k tokens) per click.
