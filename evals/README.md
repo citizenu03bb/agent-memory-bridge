@@ -28,6 +28,8 @@ The [paired model comparison](BINARY_MODELS.md) replaces the Qwen binary decisio
 
 The [Ministral screening and transfer protocol](BINARY_TRANSFER.md) adds a third local model and tests new scenarios. See [three-model screening](MINISTRAL_RESULTS.md) and [transfer results](TRANSFER_RESULTS.md).
 
+The [public forum pilot](PUBLIC.md) checks standalone questions with two blind automatic annotations. See [provisional results](PUBLIC_RESULTS.md).
+
 ## Reproduce
 
 ```sh

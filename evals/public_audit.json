@@ -1,0 +1,118 @@
+{
+  "qwen3.5:4b": {
+    "settings": {
+      "model": "qwen3.5:4b",
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "options": {
+        "num_gpu": 0,
+        "num_ctx": 1024,
+        "num_predict": 128,
+        "seed": 42,
+        "temperature": 0
+      },
+      "ollama": "0.40.23",
+      "schemas": {
+        "audit": {
+          "type": "object",
+          "properties": {
+            "grounded": {
+              "type": "boolean"
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "duration",
+                "interval",
+                "delay",
+                "retention",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "grounded",
+            "category"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "think": false
+    },
+    "answers": {
+      "fr08": false,
+      "en02": false,
+      "fr06": false,
+      "fr07": false,
+      "en07": false,
+      "en03": false,
+      "en05": false,
+      "en01": false,
+      "fr02": false,
+      "fr03": false,
+      "en06": false,
+      "en08": false,
+      "fr05": false,
+      "en04": false,
+      "fr01": false,
+      "fr04": false
+    }
+  },
+  "gemma4-12b-text:latest": {
+    "settings": {
+      "model": "gemma4-12b-text:latest",
+      "digest": "71de260bd6a35c221059bfd23b06034de09095e80934ff902257c20c8ea387fd",
+      "options": {
+        "num_gpu": 0,
+        "num_ctx": 1024,
+        "num_predict": 128,
+        "seed": 42,
+        "temperature": 0
+      },
+      "ollama": "0.40.23",
+      "schemas": {
+        "audit": {
+          "type": "object",
+          "properties": {
+            "grounded": {
+              "type": "boolean"
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "duration",
+                "interval",
+                "delay",
+                "retention",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "grounded",
+            "category"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "think": false
+    },
+    "answers": {
+      "fr08": false,
+      "en02": false,
+      "fr06": false,
+      "fr07": false,
+      "en07": false,
+      "en03": false,
+      "en05": false,
+      "en01": false,
+      "fr02": false,
+      "fr03": true,
+      "en06": false,
+      "en08": false,
+      "fr05": false,
+      "en04": false,
+      "fr01": false,
+      "fr04": false
+    }
+  }
+}
