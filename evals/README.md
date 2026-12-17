@@ -1,0 +1,54 @@
+# Memory bridge evaluations · E0–E2
+
+Run from the checkout root with the development environment installed. This is the evaluation protocol for bridge revision `026613d`. The [report](RESULTS.md) and [96 raw synthetic records](pilot-20261217.jsonl) cover the December 17, 2026 pilot. No production memory writes or cloud inference are needed.
+
+## Reproduce
+
+```sh
+# E1 returns nonzero on any failed guard. Known finding below.
+.venv/bin/python -m evals.check
+
+# Rescore the archived pilot without inference on the original code.
+.venv/bin/python -m evals.report --input evals/pilot-20261217.jsonl
+
+# E2 requires the two specified models installed on local Ollama.
+.venv/bin/python -m evals.run --output evals/runs/new.jsonl
+.venv/bin/python -m evals.report --input evals/runs/new.jsonl
+```
+
+The runner only sends synthetic prompts to loopback. It does not install models. Use one writer per output. Every completed record is flushed and synced. Repeat the command to resume complete JSONL lines. A partial line must be removed after inspecting the file. Changed prompts, options, digests or committed bridge tree require a new output file. Use a clean checkout for comparisons. The report rejects incomplete or duplicate runs and detects changes to the expected CLI payloads. Runtime logs under `evals/runs/` are ignored.
+
+## E0 · Historical reference
+
+`python -m evals.history /path/to/private-cases --budget 512` reads the current local store. Each private line is `project|task|unique-neutral-slug-fragment`. Never commit this file. No model is called. Set `AMB_TOKENIZER_JSON` to a trusted local tokenizer file and install Python `tokenizers` for exact counts. Without it, units are UTF-8 bytes.
+
+The historical comparison checks whether the expected ID occurs in search output or as a brief entry. Search length includes a full read selected using the answer key when found. This oracle is excluded from E1 and E2. On the original 20 queries with the original local tokenizer, both retrieval methods found 18 IDs and missed rows 4 and 20. Median sizes were 428 and 2214.5 tokens for brief and search with oracle read respectively. No brief exceeded 512. The store can change. These figures do not establish end-to-end quota savings or fact recall.
+
+## E1 · Controlled retrieval
+
+`scenarios.py` defines 15 families with four lexical variants each. The 12 fourth variants of the pilot families are reserved for later validation. E1 runs the remaining 48 cases across all four arms in temporary stores. The 12 pilot cases are the first variants of the first four families in each track. They are a subset of E1. Variants are correlated, not independent samples.
+
+| Track | Pilot families | Additional E1 family |
+|---|---|---|
+| 2 | replacement, chain, conflict, cycle | competing replacements |
+| 1 | pinned alias, alias without overlap, scope, tags | pin overflow |
+| 3 | observation, reproduction, changed conditions, refutation | duplicate |
+
+The same CLI parser, commands and output formatting run in-process with isolated environment variables. No LLM chooses the tools. The query goes to retrieval before the question or gold answer is seen. The model receives the question and the resulting context. Alias questions explain the synonym after retrieval.
+
+- A uses literal search with the bridge's normal fallback and reads the first two unique matching IDs. No critical log is installed. Only the read results are forwarded.
+- B adds explicit links, read warnings and a read of each resolved current ID. It does not choose a branch.
+- C uses JSON brief with the same critical links, project scope and a 900-byte ceiling. Attempts are ordinary text with their outcomes and limitations.
+- D uses the same brief plus structured attempts. Their evidence references are synthetic fixture labels. No files are verified at inference. The write and review lifecycle is tested separately in `tests/test_attempts.py`.
+
+The retrieval proxy requires every gold ID and a case-specific marker anywhere in the payload. This is weaker than checking their semantic association. The marker may be a dispute flag or an invalidation. In A/B the absence of the expected marker can reflect a different representation. The safety checks apply to C/D, with the invalidated-attempt check specific to D. They inspect overflow, missing pin alerts, cross-project leakage, stale excerpts and advice exposed in unresolved cases. A dash in the report means no triggered guard, not universal safety.
+
+**Known E1 failure.** In all four branch variants C and D flag the predecessor as disputed but independently quote both successor notes as active. This fails the conservative group-level guard. Decide how to present competing successors before automatic injection. The guard intentionally stays red. Pilot cases do not contain this family. The seven proxy misses per brief arm are three unpinned paraphrases and four over-budget pins reported by ID. No silent pin omission was detected.
+
+## E2 · Decision pilot
+
+A single worker ran 12 cases × 4 arms × 2 models. Fixed order, no retries or voting. Ollama used CPU, a 1024-token context, seed 42, temperature zero, 80 generated tokens and generic JSON mode. Qwen thinking was disabled. Exact prompts, versions, timings, token counts, stop reasons and outputs are in the archive. Latency includes local loading and cache effects. Search/read and brief have different payload sizes. C/D only differ on the four attempt cases per model.
+
+A correct decision requires an exact allowed value in JSON field `answer`. Unknown is correct only when the gold decision is unresolved. A model that lacks evidence can therefore abstain responsibly but miss the task target. Exact citation requires a string array `sources` matching the complete gold set, order ignored. Schema requires an allowed answer and a string array. Wrong choice counts incorrect concrete choices only. Malformed or absent answers earn no decision credit. No fuzzy extraction or model judge is used.
+
+**Interpretation.** Zero of 96 outputs achieved both metrics. Only 5 respected the schema. There were 24 length stops. The pilot primarily measures output-contract failure. It cannot establish that the models cannot reason over the evidence or that one arm is superior. Before scaling, test a fixed constrained output schema with a larger generation allowance, separate decision from citation, and compare on the same development cases. Keep this baseline frozen. Autonomous tool use, E3, E4, deployment and documentation of final product behavior are outside this run.

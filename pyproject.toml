@@ -35,3 +35,6 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 "agent_memory_bridge.graph" = ["template.html"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
