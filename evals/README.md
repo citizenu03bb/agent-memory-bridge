@@ -18,6 +18,8 @@ The [independent extraction pilot](INDEPENDENT.md) hides the question during pas
 
 The [temporal question pilot](TEMPORAL.md) varies wording while holding event boundaries fixed. See [bilingual results](TEMPORAL_RESULTS.md).
 
+The [temporal glossary pilot](GLOSSARY.md) measures the effect of defining event pairs in the prompt. See [bilingual results](GLOSSARY_RESULTS.md).
+
 ## Reproduce
 
 ```sh

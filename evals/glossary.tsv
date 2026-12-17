@@ -1,0 +1,13 @@
+id	prop	unit	en	fr
+01	duration	s	How many s does the printer spend printing one ticket from start to finish?	Combien de s met l’imprimante pour imprimer un ticket du début à la fin ?
+02	duration	min	Once the build is running, how many min until it finishes?	Une fois la compilation lancée, combien de min faut-il pour la terminer ?
+03	interval	s	How many s apart are the starts of successive light pulses?	De combien de s les débuts de deux impulsions lumineuses consécutives sont-ils espacés ?
+04	interval	min	A train leaves now. In how many min will the next one depart?	Un train part maintenant. Dans combien de min partira le suivant ?
+05	delay	min	By how many min did the train miss its scheduled departure time when it left late?	De combien de min le train parti trop tard a-t-il dépassé son horaire de départ ?
+06	delay	s	The alarm rang after its programmed time. How many s late was it?	L’alarme a sonné après l’heure programmée. De combien de s a-t-elle dépassé cette heure ?
+07	retention	h	For how many h do uploaded photos stay on the server before automatic removal?	Pendant combien de h les photos déposées restent-elles sur le serveur avant leur effacement automatique ?
+08	retention	min	How many min after a chat is archived is its history purged?	Combien de min après l’archivage d’une discussion son historique est-il purgé ?
+09	unknown	s	Which time value in s should I enter for the alarm?	Quelle valeur temporelle en s dois-je saisir pour l’alarme ?
+10	unknown	min	What is the time setting in min for the build?	Quel est le paramètre de temps en min pour la compilation ?
+11	unknown	h	What time metric in h applies to the photos?	Quelle mesure temporelle en h s’applique aux photos ?
+12	unknown	min	What is the train timing figure in min?	Quelle est la donnée temporelle en min pour le train ?
