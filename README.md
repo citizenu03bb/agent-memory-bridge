@@ -25,6 +25,7 @@ Most memory servers (Mem0/OpenMemory, basic-memory, the reference MCP `memory` s
 3. **Dual interface**:
    - **CLI / Shell**: `agent-memory-bridge` command plus thin POSIX wrappers (`list_memories.sh`, `grep_memories.sh`, `read_memory.sh`, `record_memory.sh`).
    - **MCP Server**: Stdio Model Context Protocol server exposing `list_memories`, `search_memories`, `read_memory`, and `record_memory` to Antigravity, Cursor, and other MCP clients.
+4. **Memory graph**: links between memories for every agent, a structural analysis of the federated store (bridges, gaps, orphans) and an interactive local page. See [Memory graph](#memory-graph).
 
 ## Architecture
 
@@ -139,11 +140,84 @@ Notes, observed with Antigravity CLI 1.5.14:
 
 Antigravity's `brain/` artifacts and conversation databases are deliberately not federated: they are session transcripts and plans, not curated memory. Promote what matters into the neutral store with `record_memory` instead.
 
+## Memory graph
+
+The bridge treats the federated store as a graph: each note is a node keyed by its qualified id (`claude:global/<slug>`, `claude:<project>/<slug>`, `codex:rollout/<name>`, `neutral:<slug>`), and links are edges.
+
+```bash
+agent-memory-bridge graph build                       # write the page, print the stats
+agent-memory-bridge graph serve --background --open   # serve it on 127.0.0.1:8731
+agent-memory-bridge graph report                      # health, bridges, gaps, orphans (JSON)
+agent-memory-bridge graph check <path|id>             # one note against the graph
+agent-memory-bridge graph models                      # configured models, reachable, local or cloud
+```
+
+The analysis finds communities, **bridge** memories (betweenness centrality), **structural gaps** (sizeable, distant clusters with no links between them), a **health** read (focused, diversified, dispersed, biased) and **orphans**. The page (`$XDG_DATA_HOME/agent-memory-bridge/memory_graph.html`) is a dependency-free canvas graph: click a star to read the note, search, filter, browse the gaps. Notes without any link are placed next to their most similar notes with dashed, layout-only edges.
+
+### Links
+
+Native stores stay read-only, so links are written in two places only:
+
+- `[[slug]]` or `[[<full id>]]` inside notes. They are read in every store; a short slug resolves in its own project first, then `claude:global`, then `neutral`. Links inside code spans are ignored.
+- `$XDG_DATA_HOME/agent-memory/links.jsonl`, an append-only log of `{op, src, dst, reason, agent, ts}`:
+
+```bash
+agent-memory-bridge link claude:global/deploy_notes neutral:2026-10-21-ci-rules \
+  --reason "the deploy steps depend on these CI rules" --agent pi
+agent-memory-bridge links claude:global/deploy_notes
+agent-memory-bridge unlink claude:global/deploy_notes neutral:2026-10-21-ci-rules --reason "rules replaced" --agent pi
+agent-memory-bridge record --title "…" --evidence "user:…" --links claude:global/deploy_notes   # adds **Related:**
+```
+
+A reason is required, both ids must exist, and nothing is linked automatically: similarity and model suggestions only ever propose. MCP clients get the same through `link_memories`, `unlink_memories` and `record_memory(links=…)`.
+
+Every `record_memory` call checks the new note against the graph after writing it (never blocking it, 2 s at most, `AMB_GRAPH_CHECK_TIMEOUT`) and returns what to act on: orphan with notes to link, unlinked near-duplicates, dead links. For Claude Code's own memory, a `PostToolUse` hook on `Write|Edit` running `agent-memory-bridge graph check --format claude-hook` does the same.
+
+The MCP server also exposes `memory_overview`, `memory_health`, `memory_betweenness`, `memory_gaps`, `memory_neighbors`, `memory_graph_search` and `suggest_bridge`.
+
+### Models (optional)
+
+Without `~/.config/agent-memory-bridge/graph.yaml` (`$XDG_CONFIG_HOME`, or `AMB_GRAPH_CONFIG`), nothing is ever sent to a model. With it, two features use one:
+
+- **spark**: at each `graph build`, one model is asked whether a genuine bridge exists between the two clusters of a top gap. The prompt holds each cluster's hub note (summary + 700-character excerpt) and up to 8 other note summaries: about 4–5k characters (roughly 1.2k tokens) per build.
+- **reflect**: in the served page, shift-click two stars (or "deepen" a spark) to ask the chosen model about those two notes: about 3k characters (roughly 0.8k tokens) per click.
+
+"No real bridge" (∅) is a normal, useful answer: most distant pairs have none. A bridge is shown, never written as a link.
+
+```yaml
+providers:
+  # 1. Local: free, nothing leaves the machine
+  ollama: {type: ollama, url: http://127.0.0.1:11434}
+  # 2. A subscription CLI: counts against that plan's usage; the prompt goes to its vendor
+  codex:
+    type: cli
+    command: [codex, exec, --skip-git-repo-check, --ephemeral, -s, read-only, -o, "{output_file}", -]
+  # 3. A paid API (any OpenAI-compatible endpoint): billed per token by that vendor
+  deepseek: {type: openai, base_url: https://api.deepseek.com/v1, api_key_env: DEEPSEEK_API_KEY}
+models:
+  gemma: {provider: ollama, model: "gemma4:latest", think: true}
+  codex: {provider: codex, label: "Codex (ChatGPT subscription)"}
+  dsv4:  {provider: deepseek, model: deepseek-v4-pro, label: "DeepSeek V4 Pro (paid API)"}
+spark: [codex, gemma]           # tried in order; empty or absent = no spark
+reflect: [gemma, codex, dsv4]   # the page's menu, default first
+cloud_exclude: 'bank[-_ ]?ledger|medical'   # note ids never sent to a cloud model
+title: "Ada's Memory"
+quorum_command: ~/bin/quorum.sh # used by `graph deepen compose`
+```
+
+- `ollama` and `openai` providers are local when their URL is a loopback address; a `cli` provider is cloud unless it says `local: true`. Anything not local is cloud.
+- `cli` runs the command in an empty temporary directory with a minimal environment (`HOME`, `PATH`, locale, plus the names in `env_keys`); the prompt comes on stdin, the answer is stdout or the `{output_file}` it writes.
+- API keys are read from the environment variable named by `api_key_env`; they are never written in the file.
+- A cloud model receives the note text described above. Ids matching `cloud_exclude` are never sent to one, neither as anchors nor as cluster members.
+- `MEMORY_GRAPH_MODEL` (a model name, or `ollama:<tag>`) and `MEMORY_GRAPH_NO_SPARK=1` override the spark for one run.
+
+### Privacy and state
+
+The page inlines the full text of every note: open it locally, never publish it. The server binds to 127.0.0.1, serves only that page, and answers `/api/*` only to same-origin requests. Saved sparks, the quorum queue and verdicts live in `$XDG_STATE_HOME/agent-memory-bridge/memory-graph/`. `agent-memory-bridge graph migrate` upgrades state saved before notes had qualified ids.
+
 ## Skill Installation & Symlinks
 
-The repo ships a `consult-memory` skill in two flavours: read-write (`skill/`) for agents without native memory, and read-only (`skill-readonly/`) for Claude Code and Codex, which record through their own mechanism. It also ships `memory-graph/`, a Claude Code skill (`/memory-graph`) that renders the federated store as an interactive, offline HTML constellation: notes as stars, `[[wikilinks]]` as edges, with bridge nodes, structural gaps and an optional LLM-proposed bridge between distant clusters. It needs only the standard library; see [`memory-graph/SKILL.md`](memory-graph/SKILL.md).
-
-To link the skills into every installed agent:
+The repo ships a `consult-memory` skill in two flavours: read-write (`skill/`) for agents without native memory, and read-only (`skill-readonly/`) for Claude Code and Codex, which record through their own mechanism. It also ships `memory-graph/`, a skill for every agent that drives the `graph`, `link` and `record --links` commands (see [Memory graph](#memory-graph)). To link the skills into every installed agent:
 
 ```bash
 # Preview changes

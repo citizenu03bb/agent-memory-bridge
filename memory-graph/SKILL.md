@@ -1,61 +1,63 @@
 ---
 name: memory-graph
-description: Regenerate and open the interactive memory constellation — a force-directed graph of the consolidated agent memory (Claude Code projects + Codex summaries + shared notes, via agent-memory-bridge) where each star is a memory, edges are [[wikilinks]], and clicking a star reads the note. Use when the user runs /memory-graph, or asks to see / refresh / visualize their memory graph or knowledge constellation.
+description: Build, open and query the memory graph of the federated agent memory (Claude Code projects, Codex session summaries, the neutral shared store, via agent-memory-bridge) — an interactive constellation where each star is a memory and edges are links — and link memories together. Use when the user asks to see, refresh or visualize their memory graph or knowledge constellation, asks what is orphaned, central or disconnected in their memory, or asks to link two memories.
 ---
 
-# Memory constellation
+# Memory graph
 
-Builds a self-contained interactive HTML app from the **consolidated memory store** and opens it. It ships inside agent-memory-bridge (`memory-graph/` in the repo; installed as `~/.claude/skills/memory-graph` by `scripts/install_symlinks.sh`) and reads the bridge's federated view (`core.build_catalog()`, run in the checkout's `.venv`, the `uv tool` install, or `MEMORY_GRAPH_BRIDGE_PYTHON`): the home Claude Code memory (bare ids, as before), every other Claude Code project memory (`claude:<project>/<slug>`), Codex session summaries (`codex:rollout/<slug>`, blue) and the neutral shared notes (`neutral:<slug>`, green). Codex's aggregate files (`MEMORY.md`, `memory_summary.md`, `raw_memories.md`) are skipped because the session summaries already hold that content. Notes from other stores have no `[[links]]`, so each unlinked note gets up to 2 **inferred** links to its most similar notes (TF-IDF ≥ 0.08). These are drawn dashed, listed as "similar content" in the panel, and only shape the layout: health, bridges and gaps use real links alone. `MEMORY_GRAPH_SOURCE=claude` restores the old Claude-only graph. If the bridge is missing, the build falls back to it automatically. The MCP tools and the write hook see the same consolidated graph. Personal-finance notes (ids matching `MEMORY_GRAPH_CLOUD_EXCLUDE`, default: bank ledger / statements), in any store, are never sent to a cloud model. `MEMORY_GRAPH_TITLE` names the page (default "Agent memory"). The app is dependency-free and runs offline: canvas force-graph that settles to rest and idle-pauses, hover/select neighbour highlighting, greedy label collision-skip, click-a-star → side panel rendering the note's markdown (incl. tables) with clickable `[[wikilinks]]` for star-to-star navigation, **directed edges** (source→sink gradient, arrowheads on the focused node, in/out counts in the panel), search, and type filters.
+`agent-memory-bridge graph …` turns the federated store into a graph: every note is a node with its qualified id (`claude:global/<slug>`, `claude:<project>/<slug>`, `codex:rollout/<name>`, `neutral:<slug>`), and edges are links. It computes communities, **bridge** memories (betweenness), **structural gaps** (distant clusters with no links between them), a **health** read (focused / diversified / dispersed / biased) and **orphans**, and renders a self-contained HTML page. Any agent that can run a shell command can use it.
 
-It also runs **InfraNodus-grade structural analysis** (all in `memgraph_core.py`, see Architecture below): a **discourse-health** read in the subtitle (focused / diversified / dispersed / biased + modularity Q), **bridge nodes** ringed by betweenness centrality (the keystones whose removal fragments the graph), and a **⌗ gaps panel** listing the ranked structural holes — the most distant, comparably-sized, sparsely-linked cluster pairs (Burt's structural holes). The build-time spark now targets the top-ranked gap (not just the most-distant pair), and each gap in the panel has a "reflect on this bridge ↗" link that fires the live LLM reflection on that exact hole.
+## Show the graph
 
-It also draws one **exploratory spark** — a 💡 magenta ghost node bridging the two most *distant* clusters, synthesized by the local LLM. The panel shows the idea, the one-line synthesis ("why it bridges"), and a collapsible full reasoning trace. It is a *provocation to think with*, never a stored link: never written to a memory file or the real edge set.
-
-The user can also **shift-click any two stars** to make the model reflect *live* on that specific bridge (and "↻ deepen" any spark for a sharper take). The **model dropdown** picks who answers: any installed Ollama model (≥2B, tagged slow / very slow) or a **frontier model** (☁ Codex via the ChatGPT subscription, ☁ DeepSeek V4 Pro, paid). The choice persists in the browser. Live reflection goes through `memgraph_server.py` (`POST /api/reflect`), which builds the prompt from the two note ids itself.
-
-**"No real bridge" is a first-class answer** (`VERDICT: NONE` + one-line reason, drawn as a grey ∅). Small local models (gemma4:latest) still tend to invent keyword bridges; Codex reliably says NONE for unrelated pairs and finds specific bridges for related ones. One prompt (`BRIDGE_PROMPT` in `memgraph_core.py`) serves the build-time spark and live reflection.
-
-## Steps
-
-1. **Regenerate** (always rebuild so it reflects the latest memory):
+1. Rebuild (always: it reflects the memory as it is now):
    ```bash
    agent-memory-bridge graph build
    ```
-   It writes `~/.local/share/agent-memory-bridge/memory_graph.html` and prints `nodes · links · communities`, the top 3 `hubs`, the `orphans` count, and the `spark` line (or why it was skipped).
-
-2. **Serve & open.** Live reflection and the shelf→quorum sync need an http origin:
+   It writes `~/.local/share/agent-memory-bridge/memory_graph.html` and prints notes, links, communities, top hubs, orphans, health, bridge memories, the top gap and the spark (or `spark off`).
+2. Serve and open it (live reflection and the quorum shelf need http):
    ```bash
    agent-memory-bridge graph serve --background --open
    ```
-   It reuses a server that already answers on the port. If no browser opens, give the user the printed URL.
+   It reuses a server already running on the port. If no browser opens, give the user the printed URL.
+3. Report the stats in a few lines. **If there are orphans**, name them and offer to link them (below). Never link on similarity alone.
 
-3. **Report** the builder's one-line stats: node/edge count, top hubs, and the spark (its title + rating, if one was generated). **If `orphans > 0`, flag it** — those memories have no `[[wikilinks]]` and are invisible to the graph's structure. Offer to stitch honest `**Related:**` links and re-run.
+The page: click a star to read the note (links are clickable), search, filter by type, ⌗ lists the gaps. Dashed edges are inferred by text similarity and only place unlinked notes; they never count as links. With a model configured, shift-click two stars to ask whether a genuine bridge exists (∅, "no real bridge", is a normal answer); a bridge is a provocation, never written anywhere.
 
-## Architecture — one core, three consumers
-`memgraph_core.py` is the shared analysis foundation (parse + graph + TF-IDF/communities + betweenness/gaps/health/neighbors/near-duplicates + the Ollama `suggest_bridge`). Three consumers sit on it:
-- **`build_memory_graph.py`** — the viz. Feeds its OWN parsed graph to core's pure fns (no double-parse drift). Run it as a CLI for a one-shot report: `python3 memgraph_core.py` prints health, bridges, ranked gaps, near-dups as JSON.
-- **`memgraph_mcp.py`** — a zero-dep stdio MCP server (no `mcp` pip pkg; newline-delimited JSON-RPC). Tools: `memory_overview / memory_health / memory_betweenness / memory_gaps / memory_neighbors / memory_search / memory_get / suggest_bridge`. Registered at user scope as `memgraph` (`claude mcp add memgraph --scope user -- python3 …/memgraph_mcp.py`), so Claude Code sessions and other agents (Pi, Codex, a quorum) can query the memory's structure as tools. Remove with `claude mcp remove memgraph`.
-- **`memgraph_server.py`** — the local server (replaces `python -m http.server`): serves the HTML over http AND backs the shelf→quorum pipeline with `POST /api/shelf` (persist the watch-later shelf to the state dir), `POST /api/queue` (the viz's "⚖ send to quorum" button enqueues a spark), and `GET /api/verdicts` (serve synthesized verdicts back to the viz).
-- **`memgraph_hook.py`** — a `PostToolUse` hook (matcher `Write|Edit`) wired in `~/.claude/settings.json`. After any write, if the file is an auto-memory note it flags (to the agent, via `additionalContext`) an **orphan** (with nearest-by-content link suggestions), a **near-duplicate** that isn't linked, or a positive **bridge**. Fast-bails (~40ms, no heavy import) on every non-memory edit; silent on a healthy write. Disable by removing the `PostToolUse` block from settings.json.
+## Query without the page
 
-## Shelf → quorum pipeline (deepen a local spark with frontier models)
-The local gemma spark is breadth (free, every build); a **frontier quorum** (Gemini · Codex/GPT · DeepSeek, via the `quorum` skill) is the on-demand depth escalation, fed from the watch-later shelf. It is **agent-mediated by design** — the quorum skill forbids voting, requires the synthesizer (Claude) to write the synthesis, and mandates a question-audit before firing — so the browser is only the input hopper + verdict display:
-1. In the viz, a saved spark's **⚖ send to quorum** button POSTs it to `/api/queue` (or `⚖ to quorum` in the ★ saved list).
-2. When the user asks to deepen, drive `agent-memory-bridge graph deepen`:
-   - `list` — saved + queued sparks (index, sig, title, A ⇄ B, whether a verdict exists).
-   - `compose <sig|idx>` — assembles both anchors' **authoritative** context PLUS every note they `[[link]]` to (1-hop), each with a summary + an excerpt that surfaces **revision/supersession signals from anywhere in the body** (so a linked note that *corrects* an anchor shows up in the audit, not just the two anchor notes). Plus the local spark, into a **draft** quorum question with the mandatory reframe clause, written to the temp dir.
-   - **AUDIT** the draft per the quorum pre-launch checklist (verify cluster terms against the real notes; keep the reframe clause), then run the quorum command (`MEMORY_GRAPH_QUORUM_CMD`, default `~/.claude/skills/quorum/quorum.sh`) on the draft.
-   - Read the 3 outputs, write the **4-layer synthesis** (convergences / divergences / draft / verbatim) to a `.md` — NO vote.
-   - `verdict <sig> <md>` — stores it into `verdicts.json` in the state dir (pops the queue); the viz then renders a **⚖ Quorum verdict** block on that spark.
-- This spends the user's frontier API budget (3 calls/spark) — confirm before firing. The verdict is still a provocation: never auto-written as a `[[Related:]]` link.
+- `agent-memory-bridge graph report`: JSON with health, bridges, gaps, orphans, unlinked near-duplicates.
+- `agent-memory-bridge graph check <path|id>`: one note against the graph (orphan + notes to link, near-duplicates, bridge, dead links). `--format json` for tools.
+- MCP (`agent-memory-mcp`): `memory_overview`, `memory_health`, `memory_betweenness`, `memory_gaps`, `memory_neighbors`, `memory_graph_search`, `suggest_bridge`, `link_memories`, `unlink_memories`.
 
-## Notes
-- **State** (saved sparks, quorum queue + verdicts, last build) lives in `~/.local/state/agent-memory-bridge/memory-graph/` (`$XDG_STATE_HOME`, or `MEMORY_GRAPH_STATE_DIR`), never in the checkout.
-- The builder is the single source of truth for the viz; the analysis is the single source of truth in `memgraph_core.py` (the viz, MCP server, and hook all import it — edit the math once, there).
-- Community detection is label-propagation: it tends to under-segment (lumps the quorum/LARQL/nerve-band mass into one big community → health reads "biased"). Gaps still work via min-cluster-size + TF-IDF centroids. If finer clusters are wanted, swap in Louvain.
-- **Frontier models** run text-only: `codex exec -s read-only --ephemeral` / `pi --no-tools …` in an empty temp dir, with a minimal env. They receive both notes' text (live) or both clusters' summaries (build-time), so they are never the default for live reflection. `CLOUD_EXCLUDE` in the core (`MEMORY_GRAPH_CLOUD_EXCLUDE`) is never sent to a cloud model. Local-only build: `MEMORY_GRAPH_MODEL=gemma4:latest python3 build_memory_graph.py`.
-- **Server hardening:** only `memory_graph.html` is served (not the rest of `~`), and `/api/*` answers only same-origin requests (Host + Origin = 127.0.0.1/localhost:port, POST must be JSON), so another web page cannot read notes or spend cloud calls through it.
-- The **build-time spark** uses **Codex by default** (~10 s, a little ChatGPT quota, sends the two gap clusters' summaries to OpenAI). If Codex fails it falls back to local `gemma4:latest` (needs Ollama). Override with `MEMORY_GRAPH_MODEL` (`gemma4:latest`, `cloud:deepseek`, …); `MEMORY_GRAPH_NO_SPARK=1` skips it. The MCP server's `suggest_bridge` keeps the local default. It uses `think:true` — disabling thinking returns an empty response, and reasoning is what makes the bridge good. `MEMORY_GRAPH_NO_SPARK=1` skips it; if Ollama is down it's skipped gracefully and the graph still builds offline. The spark is a provocation — never auto-write it as a `[[Related:]]` link; promote it only if the user judges it real.
-- **Live reflection** (shift-click two stars / ↻ deepen) calls Ollama from the browser; it needs the page served over http (step 2) and Ollama up. It degrades gracefully with an in-panel message otherwise. Like the build-time spark, a live bridge is display-only — never auto-written as a `[[Related:]]` link.
-- **Saved sparks ("watch later")**: the ☆ button on any spark stores it in browser `localStorage` (per origin) — survives reloads and rebuilds; the ★ button top-right opens the shelf to re-view or remove. Still display-only; promoting a saved spark to a real link stays a manual act.
-- Don't pipe the HTML anywhere external — it inlines the full note text and is for local viewing only.
+## Link memories
+
+Native stores (Claude Code, Codex) are never written by the bridge. Links go two ways:
+
+- While recording a neutral note: `agent-memory-bridge record … --links claude:global/<slug> neutral:<slug>` (MCP: `record_memory(links=[…])`) adds a validated `**Related:**` line.
+- Between existing notes: `agent-memory-bridge link <src-id> <dst-id> --reason "why they belong together" --agent <your name>` (MCP: `link_memories`). `unlink` removes one, also with a reason; `agent-memory-bridge links [id]` lists them.
+
+Rules: link only what you verified belongs together, always with a concrete reason; never link just because the check or the spark suggested it. Both ids must exist (`agent-memory-bridge list`). Agents with native memory may also write `[[slug]]` or `[[<full id>]]` in their own notes.
+
+Every `record_memory` already runs the check and returns its findings (non-blocking, ~2 s at most): act on an orphan or a near-duplicate it reports.
+
+## Models (optional)
+
+Nothing is sent to any model unless `~/.config/agent-memory-bridge/graph.yaml` exists. It declares providers (Ollama, an OpenAI-compatible API, or a CLI), named models, `spark` (build-time bridge, tried in order) and `reflect` (the page's menu). `agent-memory-bridge graph models` shows what is configured, reachable, local or cloud. A cloud model receives note text; ids matching `cloud_exclude` are never sent to one. Format and examples: the "Memory graph" section of the agent-memory-bridge README.
+
+## Shelf → quorum (when a quorum command is configured)
+
+Saved sparks (☆ in the page) can be sent to a frontier quorum for a deeper verdict:
+1. In the page, ⚖ queues a spark.
+2. `agent-memory-bridge graph deepen list`, then `graph deepen compose <sig|idx>` writes a draft question (both notes, their linked context, the spark, a reframe clause).
+3. Audit the draft against the real notes, run the configured quorum command on it, write your own synthesis (convergences, divergences, draft, verbatim; no vote) to a `.md`.
+4. `graph deepen verdict <sig> <file.md>` stores it; the page shows it on that spark.
+This spends the user's frontier budget: confirm before running the quorum. A verdict is still never written as a link.
+
+## Hooks by agent
+
+- Claude Code: a `PostToolUse` hook on `Write|Edit` running `agent-memory-bridge graph check --format claude-hook` reports on memory notes Claude writes.
+- Agents writing through `record_memory` (Pi, Antigravity, CLI): the check runs on every write; nothing to install.
+
+## Privacy
+
+The HTML page contains the full text of every note: keep it local, never upload or share it. State (saved sparks, queue, verdicts) lives in `~/.local/state/agent-memory-bridge/memory-graph/`.

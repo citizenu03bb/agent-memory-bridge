@@ -1,5 +1,5 @@
 #!/bin/bash
-# Install or update consult-memory symlinks across agent configs.
+# Install or update the consult-memory and memory-graph skill symlinks across agent configs.
 # Read-Write skill for Antigravity and Pi; Read-Only skill for Claude Code, Codex, and .agents.
 set -e
 
@@ -20,9 +20,13 @@ TARGETS_RO=(
   "$HOME/.agents/skills/consult-memory"
 )
 
-# The memory-graph skill (interactive constellation of the federated store).
+# The memory-graph skill (graph of the federated store), for every agent.
 TARGETS_GRAPH=(
   "$HOME/.claude/skills/memory-graph"
+  "$HOME/.codex/skills/memory-graph"
+  "$HOME/.pi/agent/skills/memory-graph"
+  "$HOME/.gemini/skills/memory-graph"
+  "$HOME/.agents/skills/memory-graph"
 )
 
 APPLY=false
@@ -103,7 +107,7 @@ for target in "${TARGETS_RO[@]}"; do
   _install_target "$target" "$SKILL_RO" "Read-Only"
 done
 
-echo "=== 3. Memory graph (Claude Code) ==="
+echo "=== 3. Memory graph (all agents) ==="
 for target in "${TARGETS_GRAPH[@]}"; do
   _install_target "$target" "$SKILL_GRAPH" "Memory graph"
 done
