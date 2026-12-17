@@ -10,6 +10,7 @@ import tempfile
 from typing import Dict, List
 import yaml
 
+from .brief import brief
 from .core import (
     AmbiguousMemoryError,
     MemoryNotFoundError,
@@ -33,6 +34,12 @@ def build_parser() -> argparse.ArgumentParser:
         description="Federated cross-agent persistent memory bridge.",
     )
     subparsers = parser.add_subparsers(dest="subcommand", required=True)
+
+    bp = subparsers.add_parser("brief", help="Budgeted project context with sources and critical warnings.")
+    bp.add_argument("--project", required=True)
+    bp.add_argument("--task", required=True)
+    bp.add_argument("--budget", type=int, default=1500)
+    bp.add_argument("--format", choices=("text", "json"), default="text")
 
     # list
     subparsers.add_parser("list", help="List summary overview across all memory stores.")
@@ -105,6 +112,14 @@ def parse_tag_args(tags_raw: List[str]) -> List[str]:
 def main(argv: List[str] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.subcommand == "brief":
+        try:
+            print(brief(args.project, args.task, args.budget, args.format), end="")
+            return 0
+        except ValueError as exc:
+            print(f"Error: {exc}", file=sys.stderr)
+            return 1
 
     if args.subcommand == "list":
         print(list_memories())

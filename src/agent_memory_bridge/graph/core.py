@@ -129,7 +129,7 @@ def note_from(qid, txt):
                 desc=body[:220], label=nice[:60], text=txt)
 
 
-def load_notes(source=None, paths=None):
+def load_notes(source=None, paths=None, *, strict=False):
     """{id: node} and {id: [raw link targets]}, ids as the bridge's catalog gives them.
 
     source "all" (default): every store; "claude": the home Claude Code memory only."""
@@ -141,8 +141,11 @@ def load_notes(source=None, paths=None):
         if source == "claude" and not qid.startswith("claude:global/"):
             continue
         try:
-            txt = open(path, encoding="utf-8").read()
-        except OSError:
+            with open(path, encoding="utf-8") as stream:
+                txt = stream.read()
+        except (OSError, UnicodeError) as exc:
+            if strict:
+                raise ValueError(f"Cannot check pins and critical links: unreadable note {qid}") from exc
             continue
         nodes[qid] = note_from(qid, txt)
         if paths is not None:
@@ -241,7 +244,7 @@ def similar_edges(vecs, edges, k=2, thr=0.08):
 class Graph:
     """Parsed memory graph + lazily-computed analysis."""
 
-    def __init__(self, source=None):
+    def __init__(self, source=None, *, strict=False):
         self.source = source or os.environ.get("MEMORY_GRAPH_SOURCE", "all")
         self.nodes = {}            # key -> {id,type,store,scope,name,desc,label,text}
         self.raw_links = {}        # key -> [link targets, as written]
@@ -255,10 +258,10 @@ class Graph:
         self.outdeg = {}
         self._vecs = None          # TF-IDF vectors (lazy)
         self._comms = None         # communities (lazy)
-        self._parse()
+        self._parse(strict=strict)
 
-    def _parse(self):
-        self.nodes, self.raw_links = load_notes(self.source, self.paths)
+    def _parse(self, *, strict=False):
+        self.nodes, self.raw_links = load_notes(self.source, self.paths, strict=strict)
         self.edges, self.directed = link_edges(self.nodes, self.raw_links, self.dead_links)
         from .critical import CriticalIndex
         from .links import active_links

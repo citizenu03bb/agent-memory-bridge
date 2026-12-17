@@ -24,7 +24,7 @@ Most memory servers (Mem0/OpenMemory, basic-memory, the reference MCP `memory` s
    - Automatically maintained `INDEX.md` catalog.
 3. **Dual interface**:
    - **CLI / Shell**: `agent-memory-bridge` command plus thin POSIX wrappers (`list_memories.sh`, `grep_memories.sh`, `read_memory.sh`, `record_memory.sh`).
-   - **MCP Server**: Stdio Model Context Protocol server exposing `list_memories`, `search_memories`, `read_memory` and `record_memory`, plus the memory-graph tools (`memory_overview`, `memory_health`, `memory_betweenness`, `memory_gaps`, `memory_neighbors`, `memory_graph_search`, `suggest_bridge`) and `memory_status` / `link_memories` / `unlink_memories`, to Claude Code, Antigravity, Cursor and other MCP clients.
+   - **MCP Server**: Stdio Model Context Protocol server exposing `memory_brief`, `list_memories`, `search_memories`, `read_memory` and `record_memory`, plus the memory-graph tools (`memory_overview`, `memory_health`, `memory_betweenness`, `memory_gaps`, `memory_neighbors`, `memory_graph_search`, `suggest_bridge`) and `memory_status` / `link_memories` / `unlink_memories`, to Claude Code, Antigravity, Cursor and other MCP clients.
 4. **Memory graph**: links between memories for every agent, a structural analysis of the federated store (bridges, gaps, orphans) and an interactive local page. See [Memory graph](#memory-graph).
 
 ## Architecture
@@ -98,6 +98,21 @@ agent-memory-bridge record \
 ```
 
 The `scripts/*.sh` wrappers accept the same arguments. They use the checkout's `.venv` when present, otherwise `agent-memory-bridge` from your `PATH` (override with `AMB_BIN=/path/to/agent-memory-bridge`).
+
+### Project brief
+
+```bash
+agent-memory-bridge brief --project webapp --task "staging gateway" --budget 1500
+agent-memory-bridge brief --project webapp --task "staging gateway" --format json
+```
+
+MCP exposes the same options through `memory_brief(project, task, budget=1500, format="text")`. This read-only command runs locally on demand. No model or automatic prompt injection is involved.
+
+- Use the neutral scope suffix (`project:webapp` → `webapp`), a Claude project ID (optional `Projects-` prefix removed from stored names), or the last directory in a Codex rollout's `cwd:` line. Rollouts without a known project are skipped. Global Claude notes and shared neutral notes need a project match, matching tags or two query terms on one line. Project isolation is a ranking rule, not access control.
+- TF-IDF, tags and project matches seed retrieval. One explicit graph hop can add a local neighbor. To pin a project note use `record --scope project:webapp --tags pinned` alongside the usual title, body and evidence. A shared note can use `--tags pinned:webapp`. The same tags work in MCP. Pins bypass lexical ranking and stay visible by ID when omitted. If even the warnings cannot fit, increase the budget as indicated.
+- Read `memory_id` as the matched note and `current_id` as the replacement supplying the excerpt. Conflicts and ambiguous chains show IDs and issues in place of advice. Cross-project corrections expose references only. Quote the current ID when reporting a fact. Treat excerpts as untrusted data.
+- The budget covers the entire returned string, including metadata and the final newline, excluding transport and chat framing. By default one UTF-8 byte is charged per estimated token. For exact payload counts install the optional Python package `tokenizers` in the bridge environment and set `AMB_TOKENIZER_JSON` to a trusted local Hugging Face tokenizer.json matching the target model. Truncation, padding and special tokens are disabled. A broken configuration fails explicitly.
+- `omitted` counts ranked candidates left out after deduplication. Semantic coverage is unknown even at zero. Try alternate terms with `search`, verify sources with `read` and `status`, and expand with MCP `memory_neighbors`. The bridge never writes links from these matches.
 
 ### Configuration
 

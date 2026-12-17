@@ -1,0 +1,162 @@
+"""Small, read-only entry point into the federated store."""
+import json
+import os
+import re
+from pathlib import Path
+
+from .core import parse_frontmatter
+from .graph.core import Graph, _tokens, tfidf
+
+
+def _counter():
+    path = os.environ.get("AMB_TOKENIZER_JSON")
+    if not path:
+        return "estimated:UTF8-bytes", lambda text: len(text.encode("utf-8"))
+    try:
+        from tokenizers import Tokenizer
+        tokenizer = Tokenizer.from_file(path)
+        tokenizer.no_truncation()
+        tokenizer.no_padding()
+    except Exception as exc:
+        raise ValueError(f"Check AMB_TOKENIZER_JSON and the tokenizers installation: {exc}") from exc
+    return "exact:local-tokenizer", lambda text: len(tokenizer.encode(text, add_special_tokens=False).ids)
+
+
+def _line(value):
+    return " ".join(str(value).split())
+
+
+def _scope(node, meta):
+    if node["store"] == "claude":
+        return node["scope"].removeprefix("Projects-").casefold()
+    if node["store"] == "codex":
+        cwd = re.search(r"^cwd:\s*(.+)$", node["text"], re.M)
+        return Path(cwd[1].strip()).name.casefold() if cwd else None
+    scope = str(meta.get("scope", "shared")).casefold()
+    return "global" if scope == "shared" else scope.removeprefix("project:")
+
+
+def _rank(graph, project, task):
+    """Rank scoped lexical matches first, then expand one real graph hop."""
+    terms = set(_tokens(task))
+    project_terms = set(_tokens(project))
+    docs, parsed, pinned = {}, {}, set()
+    for key, node in graph.nodes.items():
+        meta, body = parse_frontmatter(node["text"])
+        if node["store"] == "shared" and not meta and node["text"].lstrip().startswith("---\n"):
+            raise ValueError(f"Cannot check pins: invalid frontmatter in {key}")
+        scope = _scope(node, meta)
+        tags = meta.get("tags", [])
+        tags = {str(t).casefold() for t in tags} if isinstance(tags, list) else set()
+        local = scope == project
+        if not local and scope != "global":
+            continue
+        if (local and ("pinned" in tags or meta.get("pinned") is True)) or "pinned:" + project in tags:
+            pinned.add(key)
+        tags = {t for t in tags if t != "pinned" and not t.startswith("pinned:")}
+        docs[key] = node["name"] + " " + body
+        parsed[key] = (local, set(_tokens(" ".join(sorted(tags)))), body, meta)
+
+    scores = {}
+    for key, vector in tfidf(docs).items():
+        local, tags, _, _ = parsed[key]
+        # Keep a lexical floor even for a one-document corpus (zero IDF).
+        hits = terms.intersection(vector)
+        relevant_project = bool(project_terms) and project_terms <= vector.keys() | tags
+        # Distant matches in a long global note are poor evidence of relevance.
+        if not (local or relevant_project or tags & terms or key in pinned):
+            if len(hits) < 2 or not any(len(hits.intersection(_tokens(line))) >= 2
+                                       for line in docs[key].splitlines()):
+                continue
+        score = sum(vector[t] + 0.1 for t in sorted(hits))
+        score += len(tags & terms)
+        if score or key in pinned:
+            scores[key] = score * (1.5 if local or relevant_project else 1)
+    for key, score in list(scores.items()):
+        if score:
+            for neighbor in graph.adj[key]:
+                if neighbor in docs and (parsed[neighbor][0] or neighbor in scores):
+                    scores[neighbor] = max(scores.get(neighbor, 0), 0.25 * score)
+
+    seen = set()
+    for key in sorted(scores, key=lambda k: (k not in pinned, -scores[k], k)):
+        state = graph.critical.resolve(key)
+        current = state["current"]
+        entry = {"id": key, "status": state["status"]}
+        if key in pinned:
+            entry["pinned"] = True
+        if state["conflicts"]:
+            entry["conflicts"] = state["conflicts"]
+        if state["issues"]:
+            entry["issues"] = state["issues"]
+        if current and current != key:
+            entry["current"] = current
+        # Never quote a stale or contested instruction. Keep cross-project
+        # corrections visible by ID without importing their text.
+        if current in parsed and not state["conflicts"] and not state["issues"]:
+            _, _, body, meta = parsed[current]
+            source = _line(meta.get("evidence") or current)
+            fingerprint = (_line(body) or current, source if meta.get("evidence") else "")
+            if key not in pinned and fingerprint in seen:
+                continue
+            seen.add(fingerprint)
+            lines = [line.strip() for line in body.splitlines() if line.strip()]
+            best = max(lines, key=lambda line: len(terms.intersection(_tokens(line))), default="")
+            entry["source"] = source
+            excerpt = _line(best or graph.nodes[current]["name"])
+            entry["excerpt"] = excerpt if len(excerpt) <= 240 else excerpt[:239] + "…"
+        yield entry
+
+
+def _json(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def _text(entry):
+    label = ("PIN " if entry.get("pinned") else "") + entry["status"]
+    line = f"[{label}] memory_id={_json(entry['id'])}"
+    if "current" in entry:
+        line += " -> current_id=" + _json(entry["current"])
+    for field in ("conflicts", "issues"):
+        if field in entry:
+            line += f" {field}=" + _json(entry[field])
+    if "excerpt" in entry:
+        if entry["source"] != entry.get("current", entry["id"]):
+            line += " | source=" + _json(entry["source"])
+        line += " | " + _json(entry["excerpt"])
+    return line
+
+
+def brief(project: str, task: str, budget: int = 1500, format: str = "text") -> str:
+    """Budget includes the entire serialized response, including its final newline."""
+    project = project.strip().casefold()
+    if not project or not task.strip() or budget <= 0 or format not in ("text", "json"):
+        raise ValueError("Provide project, task, positive budget and format text or json.")
+    mode, count = _counter()
+    graph = Graph(source="all", strict=True)
+    candidates = list(_rank(graph, project, task))
+    pins = [e["id"] for e in candidates if e.get("pinned")]
+    follow = "search / read / memory_neighbors"
+
+    def render(entries):
+        included = {e["id"] for e in entries}
+        missing = [key for key in pins if key not in included]
+        omitted = len(candidates) - len(entries)
+        if format == "json":
+            return _json(dict(missing_pins=missing, omitted=omitted, coverage="unknown",
+                              counting=mode, follow_up=follow, entries=entries)) + "\n"
+        alert = "MISSING PINS: " + ", ".join(missing) + "\n" if missing else ""
+        header = f"{mode} | omitted={omitted} | semantic coverage unknown | {follow}"
+        return alert + "\n".join([header] + [_text(e) for e in entries]) + "\n"
+
+    selected = []
+    output = render(selected)
+    if count(output) > budget:
+        raise ValueError(f"Budget too small for warnings and {len(pins)} pin IDs. "
+                         f"Retry with --budget {count(output)} or more ({mode}).")
+    for entry in candidates:
+        trial = render(selected + [entry])
+        if count(trial) <= budget:
+            selected.append(entry)
+            output = trial
+    return output

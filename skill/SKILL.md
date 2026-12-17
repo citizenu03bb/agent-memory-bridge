@@ -42,6 +42,10 @@ Invoke the `agent-memory-bridge` command (installed with `uv tool install` or `p
 ### `agent-memory-bridge list`
 Print aggregated memory summaries from Claude, Codex, and Neutral stores in real time. Use this first to explore available knowledge.
 
+### `agent-memory-bridge brief --project <id> --task "<query>" --budget 1500`
+
+Optional starting point (MCP `memory_brief`). Check omitted pins, disputes and replacements. Cite the current ID after verifying with `read`. Search alternate terms even when no candidates were omitted. The budget is estimated unless a matching local tokenizer is configured.
+
 ### `agent-memory-bridge search <query> [-s] [--regex]`
 Search across memory bodies in Claude, Codex, and Neutral stores. Returns matching files, line numbers, and snippets.
 - Defaults to literal search. Pass `--regex` for regular expressions. Pass `-s` for case-sensitive match.

@@ -5,6 +5,7 @@ from typing import List, Optional
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
+from .brief import brief
 from .core import (
     AmbiguousMemoryError,
     MemoryNotFoundError,
@@ -28,6 +29,15 @@ app = MCPServer("agent-memory-bridge")
 def list_memories() -> str:
     """List memory summaries."""
     return core_list()
+
+
+@app.tool(name="memory_brief", description="Compact project context. Check missing pins and conflicts. "
+          "Coverage is unknown: follow up with search_memories, read_memory and memory_neighbors.")
+def memory_brief(project: str, task: str, budget: int = 1500, format: str = "text") -> str:
+    try:
+        return brief(project, task, budget, format)
+    except ValueError as exc:
+        raise ToolError(str(exc)) from exc
 
 
 @app.tool(

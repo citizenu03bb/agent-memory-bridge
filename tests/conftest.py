@@ -64,6 +64,7 @@ def isolate_environment(tmp_path, monkeypatch):
         "AMB_CLAUDE_PROJECTS_DIR",
         "AMB_CODEX_DIR",
         "AMB_NEUTRAL_DIR",
+        "AMB_TOKENIZER_JSON",
         "MEMORY_DIR",
         "CODEX_MEMORY_DIR",
         "NEUTRAL_MEMORY_DIR",
