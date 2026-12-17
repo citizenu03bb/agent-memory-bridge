@@ -1,0 +1,25 @@
+split	id	lang	query	missing_detail	unrelated
+cal	01	en	Which storage device receives the nightly document copies?	How many backup copies fit on the removable drive?	Which railway station serves the airport?
+val	02	en	How can I get back images that I accidentally erased?	What is the recycle bin capacity in gigabytes?	When does the library close?
+cal	03	en	Where are installers kept for use without an internet connection?	Which command empties the package cache?	What is the new office address?
+val	04	en	What should I replace if my signing credentials are exposed?	Which signature algorithm is mandatory?	Where do I submit travel receipts?
+cal	05	en	What happens to interrupted transfers when connectivity returns?	How long is the delay between upload retries?	Who is the annual conference sponsor?
+val	06	en	How do I reclaim storage from old compilation results?	How many days until a build artifact expires?	Where is the spare bicycle stored?
+cal	07	en	How should I silence alerts during planned downtime?	Who receives notification emails after maintenance?	How many floors are in the headquarters?
+val	08	en	What does the gateway require to accept a request?	What is the maximum token lifetime in seconds?	Which flights leave on Sunday?
+cal	09	en	What causes a delay on the secondary database?	Which database engine is used for replication?	How much does a postage stamp cost?
+val	10	en	How do I avoid running out of video RAM during training?	What is the GPU driver version?	Who owns the red bicycle?
+cal	11	en	Where do automated checks store their data?	How many integration tests failed last week?	What are the parking regulations?
+val	12	en	What is required before an application release can go live?	What is the name of the deployment approver?	Can I reserve a meeting room for Thursday?
+cal	13	fr	Par quel moyen relier le mobile pour sauvegarder les contacts ?	Quel est le format du fichier de contacts exporté ?	Combien coûte un billet de train ?
+val	14	fr	À quel moment les logiciels sont-ils actualisés ?	Quel jour a eu lieu la dernière mise à jour des outils ?	Quelle est la population de Lyon ?
+cal	15	fr	Comment écouter la bibliothèque musicale sur des haut-parleurs ?	Quel codec audio le serveur de musique utilise-t-il ?	Où peut-on louer un vélo ?
+val	16	fr	Où se trouve le code des deux applications pour téléphone ?	Quelle licence couvre le dépôt principal ?	Quelle est la capitale du Japon ?
+cal	17	fr	Où vérifier les incidents de mise à jour des rendez-vous ?	Quelle est la taille maximale du journal du calendrier ?	Comment renouveler ma carte de transport ?
+val	18	fr	Quel type de clé faut-il pour protéger une archive ?	Quand expire la clé publique de chiffrement ?	Quels sont les ingrédients du pain ?
+cal	19	fr	Que fait la passerelle quand un utilisateur non reconnu donne un ordre ?	Qui administre les comptes autorisés par la passerelle ?	Comment obtenir un extrait de naissance ?
+val	20	fr	Comment rejoindre le réseau avec un identifiant provisoire ?	Combien de minutes le mot de passe temporaire est-il valide ?	Quel est le prix du café ?
+cal	21	fr	Avec quel appareil puis-je changer le son de la TV ?	Quel est le modèle exact du téléviseur ?	Quels oiseaux migrent en hiver ?
+val	22	fr	Faut-il un processeur graphique pour exécuter le modèle en local ?	Combien de paramètres possède le modèle local ?	À quelle heure décolle l’avion ?
+cal	23	fr	Pourquoi le service ne se lance-t-il pas avant que le lecteur externe soit accessible ?	Quelle est la capacité du disque externe en téraoctets ?	Quelle est la hauteur du pont ?
+val	24	fr	Où sont gardés les emails qui ne sont pas encore partis ?	Combien de messages la file peut-elle contenir ?	Quel jour a lieu la collecte du verre ?

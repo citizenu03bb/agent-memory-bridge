@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from .e2c import ARMS, FILES, ROOT, changes, expansion, lexical, metrics, ranks, sha, synthetic
-from agent_memory_bridge.graph.core import tfidf
+from .e2c import tfidf
 
 
 def validate(data):

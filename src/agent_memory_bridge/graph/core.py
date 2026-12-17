@@ -18,6 +18,7 @@ Pure Python, no third-party deps (Brandes betweenness, label-propagation
 communities, TF-IDF). Optional: Ollama for suggest_bridge (the spark).
 """
 import os, re, json, math, random, collections, urllib.request, urllib.parse, urllib.error
+import unicodedata
 
 
 # ──────────────────────────── paths + catalog ───────────────────────────────
@@ -327,14 +328,28 @@ _STOP = set((
     "est sont was now into out off don can't doesn won").split())
 
 
+# Common short technical terms would otherwise be lost with French articles.
+_SHORT = frozenset("ai ia tv ip db os ui pc vm io ci cd id ml go js py pr".split())
+_FR_STOP = frozenset("aux ces cette dans elle elles est etre leur leurs lui mais mes mon nos nous "
+                     "ont par pour que quel quelle quels quelles qui ses sont "
+                     "sur une vos votre vous".split())
+
+
+def _fold(text):
+    text = text.casefold().replace("œ", "oe").replace("æ", "ae")
+    return "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.combining(c))
+
+
 def _tokens(text):
-    text = re.sub(r'`[^`]*`', ' ', text)              # strip code spans
-    text = re.sub(r'\[\[[a-z0-9_-]+\]\]', ' ', text)  # strip wikilinks
-    return [t for t in re.findall(r'[a-zA-Z][a-zA-Z0-9_]{2,}', text.lower()) if t not in _STOP]
+    """Use the same accent-insensitive terms for both notes and queries."""
+    text = re.sub(r'`[^`]*`', ' ', text)
+    text = re.sub(r'\[\[[\w-]+\]\]', ' ', text)
+    return [t for t in re.findall(r'[^\W\d_]\w*', _fold(text))
+            if (len(t) >= 3 or t in _SHORT) and t not in _STOP and t not in _FR_STOP]
 
 
-def tfidf(docs):
-    tf = {k: collections.Counter(_tokens(t)) for k, t in docs.items()}
+def tfidf(docs, *, tokenize=_tokens):
+    tf = {k: collections.Counter(tokenize(t)) for k, t in docs.items()}
     df = collections.Counter()
     for c in tf.values():
         df.update(c.keys())

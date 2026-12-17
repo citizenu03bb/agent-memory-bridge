@@ -6,6 +6,8 @@ The follow-up [E2 bis protocol](E2BIS.md) and [constrained pilot results](BIS_RE
 
 [E2c](E2C.md) compares lexical retrieval, a synonym dictionary and two local embedding models without generation. See [E2c results](E2C_RESULTS.md).
 
+The [E2c follow-up](E2C2.md) covers French tokenization, private local EmbeddingGemma retrieval and threshold calibration on additional negative cases. See [validation results](E2C2_RESULTS.md).
+
 ## Reproduce
 
 ```sh

@@ -25,7 +25,7 @@ def test_archived_candidates_and_input_integrity():
 
 
 def test_aliases_are_whole_phrase_and_not_recursive():
-    # The bridge indexes ASCII runs of at least three characters.
+    # The frozen E2c baseline indexes ASCII runs of at least three characters.
     assert "vision" in expansion("TV")[1]
     assert not expansion("TVs")[1]
     assert "tv" not in expansion("TÉLÉVISION")[1]

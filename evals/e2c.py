@@ -10,7 +10,19 @@ from time import perf_counter
 
 from agent_memory_bridge.core import parse_frontmatter
 from agent_memory_bridge.config import get_neutral_notes_dir
-from agent_memory_bridge.graph.core import _tokens, tfidf
+from agent_memory_bridge.graph.core import _STOP, tfidf as bridge_tfidf
+
+
+# Frozen E2c lexical reference. Keep archived rankings reproducible.
+def _tokens(text):
+    text = re.sub(r'`[^`]*`', ' ', text)
+    text = re.sub(r'\[\[[a-z0-9_-]+\]\]', ' ', text)
+    return [t for t in re.findall(r'[a-zA-Z][a-zA-Z0-9_]{2,}', text.lower()) if t not in _STOP]
+
+
+def tfidf(docs):
+    return bridge_tfidf(docs, tokenize=_tokens)
+
 
 ROOT = Path(__file__).resolve().parent
 MODEL = Path.home() / ".cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx"
