@@ -1,0 +1,144 @@
+"""Explicit links between memories, for every agent.
+
+Native stores (Claude Code, Codex) stay read-only, so a link an agent wants to
+assert goes to an append-only log next to the neutral store:
+
+    $XDG_DATA_HOME/agent-memory/links.jsonl
+    {"op": "link"|"unlink", "src": id, "dst": id, "reason": str, "agent": str, "ts": iso}
+
+The current set of links is the replay of that log (the last op on a pair
+wins). Every link needs a reason and two ids that exist in the catalog;
+nothing here is ever written automatically: similarity and the spark only
+suggest.
+"""
+import json
+import os
+from datetime import datetime
+from typing import Dict, List, Optional, Tuple
+
+MAX_REASON = 500
+
+
+def links_path():
+    from agent_memory_bridge.config import get_neutral_memory_dir
+    return get_neutral_memory_dir() / "links.jsonl"
+
+
+def canonical_ids() -> Dict[str, str]:
+    """{any catalog id (aliases included): canonical id}, canonical = first id per file."""
+    from agent_memory_bridge.core import build_catalog
+    by_real, out = {}, {}
+    for qid, path in build_catalog().items():
+        real = os.path.realpath(path)
+        canon = by_real.setdefault(real, qid)
+        out[qid] = canon
+    return out
+
+
+def canonical(note_id: str, ids: Optional[Dict[str, str]] = None) -> str:
+    ids = canonical_ids() if ids is None else ids
+    note_id = (note_id or "").strip()
+    if note_id not in ids:
+        raise ValueError(f"Unknown memory id '{note_id}'. Use a qualified id from `agent-memory-bridge list`, "
+                         "e.g. claude:global/<slug>, codex:rollout/<name> or neutral:<slug>.")
+    return ids[note_id]
+
+
+def _read_log() -> List[dict]:
+    p = links_path()
+    if not p.exists():
+        return []
+    out = []
+    for line in p.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rec = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(rec, dict) and rec.get("src") and rec.get("dst"):
+            out.append(rec)
+    return out
+
+
+def active_links() -> Dict[Tuple[str, str], dict]:
+    """{(src, dst): last link record} for pairs whose last op is "link"."""
+    state: Dict[Tuple[str, str], dict] = {}
+    for rec in _read_log():
+        key = (rec["src"], rec["dst"])
+        if rec.get("op") == "unlink":
+            state.pop(key, None)
+        elif rec.get("op") == "link":
+            state[key] = rec
+    return state
+
+
+def _append(rec: dict) -> None:
+    p = links_path()
+    p.parent.mkdir(parents=True, exist_ok=True)
+    line = json.dumps(rec, ensure_ascii=False) + "\n"
+    fd = os.open(str(p), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
+    try:
+        os.write(fd, line.encode("utf-8"))
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def _clean(reason: str, agent: str) -> Tuple[str, str]:
+    reason = " ".join((reason or "").split())
+    if not reason:
+        raise ValueError("A link needs a reason: say why these two memories belong together.")
+    if len(reason) > MAX_REASON:
+        raise ValueError(f"Reason is too long ({len(reason)} > {MAX_REASON} characters).")
+    agent = (agent or "").strip().lower()
+    if not agent:
+        raise ValueError("Agent name cannot be empty.")
+    return reason, agent
+
+
+def link(src: str, dst: str, reason: str, agent: str = "cli") -> dict:
+    reason, agent = _clean(reason, agent)
+    ids = canonical_ids()
+    s, d = canonical(src, ids), canonical(dst, ids)
+    if s == d:
+        raise ValueError("Cannot link a memory to itself.")
+    if (s, d) in active_links():
+        raise ValueError(f"Already linked: {s} -> {d}.")
+    rec = {"op": "link", "src": s, "dst": d, "reason": reason, "agent": agent,
+           "ts": datetime.now().astimezone().isoformat(timespec="seconds")}
+    _append(rec)
+    return rec
+
+
+def unlink(src: str, dst: str, reason: str, agent: str = "cli") -> dict:
+    reason, agent = _clean(reason, agent)
+    # ids may no longer exist (a removed note): unlink by the ids as stored
+    ids = canonical_ids()
+    s = ids.get(src.strip(), src.strip())
+    d = ids.get(dst.strip(), dst.strip())
+    if (s, d) not in active_links():
+        raise ValueError(f"No such link: {s} -> {d}.")
+    rec = {"op": "unlink", "src": s, "dst": d, "reason": reason, "agent": agent,
+           "ts": datetime.now().astimezone().isoformat(timespec="seconds")}
+    _append(rec)
+    return rec
+
+
+def list_links(note_id: Optional[str] = None) -> List[dict]:
+    out = list(active_links().values())
+    if note_id:
+        out = [r for r in out if note_id in (r["src"], r["dst"])]
+    return sorted(out, key=lambda r: (r["src"], r["dst"]))
+
+
+def related_line(ids: List[str]) -> str:
+    """The `**Related:**` line record_memory appends, after validating every id."""
+    known = canonical_ids()
+    canon = []
+    for i in ids:
+        c = canonical(i, known)
+        if c not in canon:
+            canon.append(c)
+    return "**Related:** " + " ".join(f"[[{c}]]" for c in canon)

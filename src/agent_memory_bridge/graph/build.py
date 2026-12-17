@@ -15,16 +15,22 @@ from importlib import resources
 from . import core
 
 
-def _edge_records(undirected, directed):
+def _edge_records(undirected, directed, reasons=None):
+    reasons = reasons or {}
     recs = []
     for a, b in sorted(undirected):
         ab, ba = (a, b) in directed, (b, a) in directed
         if ab and ba:
-            recs.append({"s": a, "t": b, "bi": True})
+            rec = {"s": a, "t": b, "bi": True}
         elif ba:
-            recs.append({"s": b, "t": a, "bi": False})   # b references a
+            rec = {"s": b, "t": a, "bi": False}   # b references a
         else:
-            recs.append({"s": a, "t": b, "bi": False})   # a references b
+            rec = {"s": a, "t": b, "bi": False}   # a references b
+        why = reasons.get((a, b)) or reasons.get((b, a))
+        if why:
+            rec["via"] = "links"
+            rec["reason"] = why
+        recs.append(rec)
     return recs
 
 
@@ -49,6 +55,7 @@ def build(out=None, no_spark=False, quiet=False):
 
     # edge_set: undirected (degree, communities, springs); dir_set: (src references dst)
     edge_set, dir_set = core.link_edges(nodes, raw_links)
+    reasons = core.file_links(nodes, edge_set, dir_set)
 
     deg = {k: 0 for k in nodes}
     indeg = {k: 0 for k in nodes}
@@ -91,7 +98,7 @@ def build(out=None, no_spark=False, quiet=False):
 
     data = {
         "nodes": list(nodes.values()),
-        "edges": _edge_records(edge_set, dir_set)
+        "edges": _edge_records(edge_set, dir_set, reasons)
                  + [{"s": a, "t": b, "bi": True, "sim": True} for a, b in sorted(sim)],
         "spark": spark,
         "bridges": {k: round(bw[k], 4) for k in nodes},

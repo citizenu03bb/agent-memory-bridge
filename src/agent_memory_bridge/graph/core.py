@@ -67,8 +67,9 @@ def reflect_models():
 
 
 def linkable(node):
-    """Whether a note's store uses [[links]] (orphans are only counted there)."""
-    return node.get("store") == "claude"
+    """Whether orphans are counted for this note: stores written by agents that
+    link (Claude Code memory, the neutral store). Codex summaries are generated."""
+    return node.get("store") in ("claude", "shared")
 
 
 def federated_catalog():
@@ -138,7 +139,7 @@ def load_notes(source=None, paths=None):
         if paths is not None:
             paths[qid] = path
     for key, d in nodes.items():
-        raw[key] = wikilinks(d["text"]) if linkable(d) else []
+        raw[key] = wikilinks(d["text"])
     return nodes, raw
 
 
@@ -148,6 +149,20 @@ _CODE_RE = re.compile(r"```[\s\S]*?```|`[^`\n]*`")
 def wikilinks(text):
     """[[link]] targets written in a note, ignoring code spans and fenced blocks."""
     return re.findall(r'\[\[([A-Za-z0-9_./:-]+)\]\]', _CODE_RE.sub(" ", text))
+
+
+def file_links(nodes, edges, directed, dead=None):
+    """Merge links.jsonl into the edge sets. Returns {(src, dst): reason}."""
+    from .links import active_links
+    reasons = {}
+    for (src, dst), rec in active_links().items():
+        if src in nodes and dst in nodes:
+            edges.add(tuple(sorted((src, dst))))
+            directed.add((src, dst))
+            reasons[(src, dst)] = rec.get("reason", "")
+        elif src in nodes and dead is not None:
+            dead.setdefault(src, []).append(dst)
+    return reasons
 
 
 def link_edges(nodes, raw, dead=None):
@@ -232,6 +247,7 @@ class Graph:
     def _parse(self):
         self.nodes, self.raw_links = load_notes(self.source, self.paths)
         self.edges, self.directed = link_edges(self.nodes, self.raw_links, self.dead_links)
+        self.link_reasons = file_links(self.nodes, self.edges, self.directed, self.dead_links)
 
         self.adj = {k: set() for k in self.nodes}
         self.deg = {k: 0 for k in self.nodes}

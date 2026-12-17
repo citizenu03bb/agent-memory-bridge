@@ -55,6 +55,18 @@ def build_parser() -> argparse.ArgumentParser:
     record_parser.add_argument("--scope", default="shared", help="Scope: 'shared' or 'project:<id>'.")
     record_parser.add_argument("--kind", default="fact", help="Kind: 'fact', 'preference', 'convention'.")
     record_parser.add_argument("--evidence", required=False, help="Verifiable external proof ('file:...', 'commit:...', 'user:...').")
+    record_parser.add_argument("--links", nargs="*", default=[], help="Qualified ids of related memories (validated; adds a **Related:** line).")
+
+    # link / unlink / links
+    for name, helptext in (("link", "Link two memories (append-only links.jsonl; a reason is required)."),
+                           ("unlink", "Remove a link made with `link` (a reason is required).")):
+        lp = subparsers.add_parser(name, help=helptext)
+        lp.add_argument("src", help="Qualified id of the source memory.")
+        lp.add_argument("dst", help="Qualified id of the target memory.")
+        lp.add_argument("--reason", required=True, help="Why these two memories belong together (or no longer).")
+        lp.add_argument("--agent", default="cli", help="Agent identifier (default: cli).")
+    links_parser = subparsers.add_parser("links", help="List links made with `link`.")
+    links_parser.add_argument("id", nargs="?", help="Only links touching this memory id.")
 
     # migrate
     migrate_parser = subparsers.add_parser("migrate", help="Audit and normalize frontmatters in neutral store.")
@@ -130,6 +142,7 @@ def main(argv: List[str] = None) -> int:
                 scope=args.scope,
                 kind=args.kind,
                 evidence=args.evidence,
+                links=parse_tag_args(args.links),
             )
             print("Recorded memory successfully.")
             print(f"File: {res['file']}")
@@ -144,6 +157,27 @@ def main(argv: List[str] = None) -> int:
         except Exception as e:
             print(f"Error recording memory: {e}", file=sys.stderr)
             return 1
+
+    elif args.subcommand in ("link", "unlink"):
+        from .graph import links as graph_links
+        fn = graph_links.link if args.subcommand == "link" else graph_links.unlink
+        try:
+            rec = fn(args.src, args.dst, reason=args.reason, agent=args.agent)
+        except ValueError as e:
+            print(f"Error: {e}", file=sys.stderr)
+            return 1
+        verb = "Linked" if args.subcommand == "link" else "Unlinked"
+        print(f"{verb} {rec['src']} -> {rec['dst']} ({rec['reason']})")
+        return 0
+
+    elif args.subcommand == "links":
+        from .graph.links import list_links
+        rows = list_links(args.id)
+        if not rows:
+            print("No links.")
+        for r in rows:
+            print(f"{r['src']} -> {r['dst']}  [{r['agent']}, {r['ts'][:10]}] {r['reason']}")
+        return 0
 
     elif args.subcommand == "graph":
         from .graph.cli import run as run_graph

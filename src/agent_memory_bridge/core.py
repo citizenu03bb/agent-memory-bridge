@@ -609,6 +609,7 @@ def record_memory(
     scope: str = "shared",
     kind: str = "fact",
     evidence: Optional[str] = None,
+    links: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
     """
     Record a persistent memory note in the neutral store with structured frontmatter.
@@ -667,6 +668,10 @@ def record_memory(
         "kind": clean_kind,
         "evidence": clean_evidence,
     }
+    if links:
+        # Validated against the catalog before anything is written.
+        from .graph.links import related_line
+        content = content.rstrip() + "\n\n" + related_line(links) + "\n"
     file_body = serialize_frontmatter(meta, content)
 
     # Atomic creation: reserve filename with O_EXCL, write via tempfile + fsync + replace
