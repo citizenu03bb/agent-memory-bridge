@@ -22,6 +22,8 @@ The [temporal glossary pilot](GLOSSARY.md) measures the effect of defining event
 
 The [explicit abstention pilot](TEMPORAL_RULE.md) tests whether the temporal glossary benefits from a rule for underspecified questions. See [paired results](TEMPORAL_RULE_RESULTS.md).
 
+The [independent binary pilot](TEMPORAL_BINARY.md) tests a separate decision before temporal extraction. See [paired results and costs](TEMPORAL_BINARY_RESULTS.md).
+
 ## Reproduce
 
 ```sh
