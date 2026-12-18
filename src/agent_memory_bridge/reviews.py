@@ -13,7 +13,7 @@ from .graph.core import Graph
 from .obsolescence import detect_obsolescence
 
 _OPEN = ("pending", "deferred")
-_STATES = (*_OPEN, "rejected", "accepted", "stale")
+REVIEW_STATES = (*_OPEN, "rejected", "accepted", "stale")
 _RELATIONS = {"likely_supersedes": "supersedes", "possible_conflict": "contradicts"}
 
 
@@ -104,7 +104,7 @@ def enqueue_reviews(note_id: str, agent: str) -> list[dict]:
 
 def list_reviews(status: str | None = "pending") -> list[dict]:
     """In proposal order. None includes terminal decisions and stale proposals."""
-    if status is not None and status not in _STATES:
+    if status is not None and status not in REVIEW_STATES:
         raise ValueError("Unknown review status")
     with links._Locked():
         rows = _replay()
@@ -155,3 +155,31 @@ def decide_review(review_id: str, decision: str, reason: str, agent: str, *,
             raise ValueError("Specify supersedes with a replacement or contradicts")
         link = links._link_locked(src, dst, reason, agent, relation, review_id=review_id)
         return {**link, "status": "accepted"}
+
+
+def scan(note_id: str, agent: str) -> dict:
+    """Bound the write receipt. Use the filtered list to inspect a large batch."""
+    rows = enqueue_reviews(note_id, agent)
+    return {"created": len(rows), "items": rows[:10], "truncated": len(rows) > 10}
+
+
+def page(status: str = "pending", node: str | None = None, limit: int = 10, offset: int = 0) -> dict:
+    """Compact summaries only. Exact stored IDs also work for deleted notes."""
+    if not 1 <= limit <= 100 or offset < 0:
+        raise ValueError("Use limit 1..100 and a non-negative offset")
+    rows = list_reviews(None if status == "all" else status)
+    if node is not None:
+        key = links.canonical_ids().get(node, node)
+        rows = [r for r in rows if key in (r["src"], r["dst"])]
+    end = offset + limit
+    fields = ("id", "status", "src", "dst", "kind", "reasons")
+    return {"total": len(rows), "next_offset": end if end < len(rows) else None,
+            "items": [{k: row[k] for k in fields} for row in rows[offset:end]]}
+
+
+def get_review(review_id: str) -> dict:
+    """Include audit events without copying the notes into the response."""
+    for row in list_reviews(None):
+        if row["id"] == review_id:
+            return row
+    raise ValueError("Unknown review")

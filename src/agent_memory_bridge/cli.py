@@ -10,6 +10,7 @@ import tempfile
 from typing import Dict, List
 import yaml
 
+from . import reviews
 from .brief import brief
 from .core import (
     AmbiguousMemoryError,
@@ -83,6 +84,31 @@ def build_parser() -> argparse.ArgumentParser:
     review.add_argument("--comparable", action="store_true", help="Confirm comparable conditions.")
 
     # link / unlink / links
+    queue = subparsers.add_parser("review", help="Review possible obsolete memories (JSON).")
+    actions = queue.add_subparsers(dest="action", required=True)
+    scan = actions.add_parser("scan", help="Queue new suggestions for one qualified ID without linking.")
+    scan.add_argument("node")
+    scan.add_argument("--agent", default="cli")
+    listing = actions.add_parser("list", help="List compact summaries in proposal order.")
+    listing.add_argument("--status", choices=(*reviews.REVIEW_STATES, "all"), default="pending")
+    listing.add_argument("--node", help="Filter by qualified memory ID.")
+    listing.add_argument("--limit", type=int, default=10, help="1..100 (default 10)")
+    listing.add_argument("--offset", type=int, default=0)
+    show = actions.add_parser("show", help="Show history and source IDs. Use read to check both notes.")
+    show.add_argument("review_id")
+    for action, helptext in (("accept", "Create a critical link after checking both sources."),
+                             ("reject", "Dismiss this pair until the content changes."),
+                             ("defer", "Keep for later review under --status deferred.")):
+        decision = actions.add_parser(action, help=helptext)
+        decision.add_argument("review_id")
+        decision.add_argument("--reason", required=True)
+        decision.add_argument("--agent", default="cli")
+        if action == "accept":
+            decision.add_argument("--relation", choices=("supersedes", "contradicts"),
+                                  help="Defaults to suggested link. Required for needs_context.")
+            decision.add_argument("--replacement", help="Canonical ID of the newer authority for supersedes. "
+                                  "Required unless likely_supersedes (default src).")
+
     for name, helptext in (("link", "Link two memories (append-only links.jsonl; a reason is required)."),
                            ("unlink", "Remove a link made with `link` (a reason is required).")):
         lp = subparsers.add_parser(name, help=helptext)
@@ -165,6 +191,24 @@ def main(argv: List[str] = None) -> int:
             return 1
         except Exception as e:
             print(f"Unexpected error: {e}", file=sys.stderr)
+            return 1
+
+    elif args.subcommand == "review":
+        try:
+            if args.action == "scan":
+                result = reviews.scan(args.node, args.agent)
+            elif args.action == "list":
+                result = reviews.page(args.status, args.node, args.limit, args.offset)
+            elif args.action == "show":
+                result = reviews.get_review(args.review_id)
+            else:
+                result = reviews.decide_review(args.review_id, args.action, args.reason, args.agent,
+                                               relation=getattr(args, "relation", None),
+                                               replacement=getattr(args, "replacement", None))
+            print(json.dumps(result, ensure_ascii=False))
+            return 0
+        except (ValueError, OSError) as exc:
+            print(f"Error: {exc}", file=sys.stderr)
             return 1
 
     elif args.subcommand == "review-attempt":

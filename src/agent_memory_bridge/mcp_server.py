@@ -1,10 +1,11 @@
 """MCP Server exposing memory tools via the Model Context Protocol."""
 
 import json
-from typing import List, Optional
+from typing import List, Literal, Optional
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
+from . import reviews
 from .brief import brief
 from .core import (
     AmbiguousMemoryError,
@@ -132,6 +133,43 @@ def record_attempt(tried: str, context: str, outcome: str, evidence: str,
     return record_memory(tried, outcome, agent=agent, scope=scope, tags=tags, kind="attempt",
                          context=context, hypothesis=hypothesis, limits=limits,
                          evidence=evidence, swap_test=swap_test, project_dir=project_dir)
+
+
+def _review_json(operation, *args, **kwargs) -> str:
+    try:
+        return json.dumps(operation(*args, **kwargs), ensure_ascii=False, separators=(",", ":"))
+    except (ValueError, OSError) as exc:
+        raise ToolError(str(exc)) from exc
+
+
+@app.tool(name="enqueue_reviews", description="Scan one qualified memory ID and persist new suggestions. "
+          "No links are created. Returns up to 10 new items. Use list_reviews for the full queue.")
+def enqueue_reviews(node: str, agent: str) -> str:
+    return _review_json(reviews.scan, node, agent)
+
+
+@app.tool(name="list_reviews", description="Page through review summaries in proposal order. "
+          "Filter by qualified memory ID. Limit 1..100. Use next_offset until null.")
+def list_reviews(status: Literal["pending", "deferred", "rejected", "accepted", "stale", "all"] = "pending",
+                 node: Optional[str] = None, limit: int = 10, offset: int = 0) -> str:
+    return _review_json(reviews.page, status, node, limit, offset)
+
+
+@app.tool(name="get_review", description="Inspect a review ID and its decision history. "
+          "Use read_memory on src and dst before deciding.")
+def get_review(review_id: str) -> str:
+    return _review_json(reviews.get_review, review_id)
+
+
+@app.tool(name="decide_review", description="Record an explicit, justified decision after checking both sources. "
+          "Only accept creates a link. Defaults to supersedes (src replaces dst) for likely_supersedes "
+          "or contradicts for possible_conflict. For needs_context specify relation. For supersedes "
+          "supply the replacement canonical ID unless likely_supersedes.")
+def decide_review(review_id: str, decision: Literal["accept", "reject", "defer"], reason: str, agent: str,
+                  relation: Optional[Literal["supersedes", "contradicts"]] = None,
+                  replacement: Optional[str] = None) -> str:
+    return _review_json(reviews.decide_review, review_id, decision, reason, agent,
+                        relation=relation, replacement=replacement)
 
 
 @app.tool(name="review_attempt", description="Review a neutral attempt with distinct local evidence. "

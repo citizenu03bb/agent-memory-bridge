@@ -1,5 +1,6 @@
 """Persistent R1 review queue with isolated graph and journals."""
 from concurrent.futures import ThreadPoolExecutor
+import json
 
 import pytest
 
@@ -189,4 +190,104 @@ def test_changed_detector_cannot_silently_change_decision(pair, monkeypatch):
     monkeypatch.setattr(r, "detect_obsolescence", lambda *_: [])
     with pytest.raises(ValueError, match="suggestion changed"):
         decide(key)
+    assert not links.active_links()
+
+
+def cli(capsys, *args):
+    from agent_memory_bridge.cli import main
+    assert main(["review", *args]) == 0
+    captured = capsys.readouterr()
+    assert not captured.err
+    return json.loads(captured.out)
+
+
+def test_cli_lifecycle(pair, capsys):
+    receipt = cli(capsys, "scan", B, "--agent", "reader")
+    assert receipt["created"] == 1 and not receipt["truncated"]
+    key = receipt["items"][0]["id"]
+    assert cli(capsys, "scan", A)["created"] == 0
+    assert cli(capsys, "list", "--node", A)["items"][0]["id"] == key
+    assert cli(capsys, "list", "--node", C)["total"] == 0
+    cli(capsys, "defer", key, "--reason", "Vérifier")
+    assert cli(capsys, "list")["total"] == 0
+    assert cli(capsys, "list", "--status", "deferred")["total"] == 1
+    cli(capsys, "reject", key, "--reason", "Separate contexts")
+    row = cli(capsys, "show", key)
+    assert row["status"] == "rejected" and row["history"][1]["reason"] == "Vérifier"
+    assert row["agent"] == "reader" and row["history"][-1]["agent"] == "cli"
+    assert not links.active_links()
+
+
+def test_cli_pagination_and_bounded_receipt(pair, capsys):
+    for i in range(10):
+        note(f"neutral:extra{i}", f"Gateway port is {90+i}.", "01")
+    receipt = cli(capsys, "scan", B)
+    assert receipt["created"] == 11 and receipt["truncated"] and len(receipt["items"]) == 10
+    page = cli(capsys, "list")
+    assert page["total"] == 11 and page["next_offset"] == 10
+    assert all("history" not in item and "reasons" in item for item in page["items"])
+    last = cli(capsys, "list", "--offset", "10", "--limit", "1")
+    assert last["next_offset"] is None and len(last["items"]) == 1
+    assert len({x["id"] for x in page["items"] + last["items"]}) == 11
+
+
+def test_cli_errors_and_ambiguous_direction(pair, capsys):
+    from agent_memory_bridge.cli import main
+    note(B, "Gateway port might now use 443.", "02")
+    key = enqueue()
+    for args in (["list", "--limit", "101"], ["list", "--offset", "-1"], ["scan", C],
+                 ["show", "bad"], ["accept", key, "--reason", "check"],
+                 ["reject", key, "--reason", " "]):
+        assert main(["review", *args]) == 1
+        captured = capsys.readouterr()
+        assert captured.err.startswith("Error:") and not captured.out
+    with pytest.raises(SystemExit) as exc:
+        main(["review", "accept", key])
+    assert exc.value.code == 2
+    capsys.readouterr()
+    assert not links.active_links()
+    event = cli(capsys, "accept", key, "--reason", "Old value verified",
+                "--relation", "supersedes", "--replacement", A)
+    assert event["src"] == A and event["dst"] == B and event["review_id"] == key
+
+
+@pytest.mark.asyncio
+async def test_mcp_cli_interop(pair, capsys):
+    pytest.importorskip("mcp")
+    from agent_memory_bridge.mcp_server import app, ToolError
+
+    async def call(name, **kwargs):
+        return json.loads((await app.call_tool(name, kwargs)).content[0].text)
+
+    assert {"enqueue_reviews", "list_reviews", "get_review", "decide_review"} <= {
+        t.name for t in await app.list_tools()}
+    receipt = await call("enqueue_reviews", node=B, agent="pi")
+    key = receipt["items"][0]["id"]
+    assert await call("list_reviews", node=A) == cli(capsys, "list")
+    args = dict(review_id=key, agent="claude", reason="Needs verification")
+    await call("decide_review", **args, decision="defer")
+    assert not links.active_links()
+    assert await call("get_review", review_id=key) == cli(capsys, "show", key)
+    args["reason"] = "Verified port change"
+    event = await call("decide_review", **args, decision="accept")
+    assert event["relation"] == "supersedes" and links.memory_status(A)["current"] == B
+    assert cli(capsys, "list", "--status", "accepted")["items"][0]["id"] == key
+    with pytest.raises(ToolError, match="closed"):
+        await call("decide_review", **args, decision="reject")
+
+
+@pytest.mark.asyncio
+async def test_mcp_stale_and_errors(pair):
+    pytest.importorskip("mcp")
+    from agent_memory_bridge.mcp_server import app, ToolError
+
+    key = enqueue()
+    pair[0].unlink()
+    for name, args in [("list_reviews", {"limit": 0}), ("get_review", {"review_id": "bad"}),
+                       ("enqueue_reviews", {"node": A, "agent": "pi"}),
+                       ("decide_review", dict(review_id=key, decision="accept", agent="pi", reason="old"))]:
+        with pytest.raises(ToolError):
+            await app.call_tool(name, args)
+    result = await app.call_tool("list_reviews", {"status": "stale", "node": A})
+    assert json.loads(result.content[0].text)["items"][0]["id"] == key
     assert not links.active_links()
