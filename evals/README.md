@@ -48,6 +48,8 @@ The [public forum pilot](PUBLIC.md) checks standalone questions with two blind a
 
 [E4 · memory obsolescence](E4.md) replays bilingual histories before and after each arrival. See [detection and decision results](E4_RESULTS.md).
 
+[E4 bis](E4BIS.md) evaluates a non-blocking review queue on edited real histories with two independent local annotations and a third-model sensitivity check. See [provisional results](E4BIS_RESULTS.md).
+
 ## Reproduce
 
 ```sh

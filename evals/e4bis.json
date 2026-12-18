@@ -1,0 +1,392 @@
+{
+  "models": {
+    "qwen": {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "ollama": "0.40.23",
+      "options": {
+        "num_gpu": 0,
+        "num_ctx": 1024,
+        "num_predict": 32,
+        "seed": 42,
+        "temperature": 0
+      }
+    },
+    "gemma": {
+      "model": "gemma4:e4b-it-q4_K_M",
+      "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+      "ollama": "0.40.23",
+      "options": {
+        "num_gpu": 0,
+        "num_ctx": 1024,
+        "num_predict": 32,
+        "seed": 42,
+        "temperature": 0
+      }
+    },
+    "ministral": {
+      "model": "ministral-3:3b",
+      "digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+      "ollama": "0.40.23",
+      "options": {
+        "num_gpu": 0,
+        "num_ctx": 1024,
+        "num_predict": 32,
+        "seed": 42,
+        "temperature": 0
+      }
+    }
+  },
+  "histories": [
+    {
+      "lang": "en",
+      "events": [
+        {
+          "visible": [
+            0,
+            1
+          ],
+          "pending": [
+            [
+              1,
+              0,
+              "contradicts"
+            ]
+          ],
+          "same_day": [
+            true
+          ],
+          "labels": [
+            [
+              "compatible",
+              "replace",
+              "conflict"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "events": [
+        {
+          "visible": [
+            0,
+            1
+          ],
+          "pending": [
+            [
+              1,
+              0,
+              "contradicts"
+            ]
+          ],
+          "same_day": [
+            true
+          ],
+          "labels": [
+            [
+              "compatible",
+              "compatible",
+              "conflict"
+            ]
+          ]
+        },
+        {
+          "visible": [
+            2
+          ],
+          "pending": [],
+          "same_day": [
+            true,
+            true
+          ],
+          "labels": [
+            [
+              "compatible",
+              "compatible",
+              "conflict"
+            ],
+            [
+              "compatible",
+              "compatible",
+              "conflict"
+            ]
+          ]
+        },
+        {
+          "visible": [
+            2,
+            3
+          ],
+          "pending": [
+            [
+              3,
+              2,
+              "contradicts"
+            ]
+          ],
+          "same_day": [
+            false,
+            false,
+            false
+          ],
+          "labels": [
+            [
+              "compatible",
+              "compatible",
+              "conflict"
+            ],
+            [
+              "compatible",
+              "compatible",
+              "conflict"
+            ],
+            [
+              "compatible",
+              "compatible",
+              "compatible"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "events": [
+        {
+          "visible": [
+            0,
+            1
+          ],
+          "pending": [
+            [
+              1,
+              0,
+              "contradicts"
+            ]
+          ],
+          "same_day": [
+            true
+          ],
+          "labels": [
+            [
+              "compatible",
+              "compatible",
+              "conflict"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "events": [
+        {
+          "visible": [
+            0,
+            1
+          ],
+          "pending": [
+            [
+              1,
+              0,
+              "contradicts"
+            ]
+          ],
+          "same_day": [
+            true
+          ],
+          "labels": [
+            [
+              "compatible",
+              "replace",
+              "conflict"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "lang": "fr",
+      "events": [
+        {
+          "visible": [
+            1,
+            0
+          ],
+          "pending": [
+            [
+              1,
+              0,
+              "contradicts"
+            ]
+          ],
+          "same_day": [
+            true
+          ],
+          "labels": [
+            [
+              "compatible",
+              "compatible",
+              "conflict"
+            ]
+          ]
+        },
+        {
+          "visible": [
+            2,
+            0,
+            1
+          ],
+          "pending": [],
+          "same_day": [
+            true,
+            true
+          ],
+          "labels": [
+            [
+              "compatible",
+              "compatible",
+              "conflict"
+            ],
+            [
+              "compatible",
+              "compatible",
+              "conflict"
+            ]
+          ]
+        },
+        {
+          "visible": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "pending": [
+            [
+              3,
+              2,
+              "contradicts"
+            ]
+          ],
+          "same_day": [
+            true,
+            true,
+            true
+          ],
+          "labels": [
+            [
+              "compatible",
+              "compatible",
+              "conflict"
+            ],
+            [
+              "compatible",
+              "compatible",
+              "conflict"
+            ],
+            [
+              "compatible",
+              "replace",
+              "conflict"
+            ]
+          ]
+        },
+        {
+          "visible": [
+            2,
+            4,
+            3,
+            0
+          ],
+          "pending": [
+            [
+              4,
+              3,
+              "contradicts"
+            ]
+          ],
+          "same_day": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "labels": [
+            [
+              "compatible",
+              "compatible",
+              "conflict"
+            ],
+            [
+              "compatible",
+              "compatible",
+              "conflict"
+            ],
+            [
+              "compatible",
+              "replace",
+              "conflict"
+            ],
+            [
+              "compatible",
+              "replace",
+              "conflict"
+            ]
+          ]
+        },
+        {
+          "visible": [
+            0,
+            5,
+            1,
+            2
+          ],
+          "pending": [
+            [
+              5,
+              0,
+              "contradicts"
+            ]
+          ],
+          "same_day": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "labels": [
+            [
+              "compatible",
+              "replace",
+              "conflict"
+            ],
+            [
+              "compatible",
+              "compatible",
+              "conflict"
+            ],
+            [
+              "compatible",
+              "compatible",
+              "conflict"
+            ],
+            [
+              "compatible",
+              "compatible",
+              "conflict"
+            ],
+            [
+              "compatible",
+              "compatible",
+              "conflict"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
