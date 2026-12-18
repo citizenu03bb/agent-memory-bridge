@@ -1,0 +1,7 @@
+topic	answer	en_anchor	fr_anchor	en_task	fr_task	en_extra	fr_extra	relation
+01	no	catalog	catalogue	Can a rebuild finish within a 15 minute maintenance window?	La reconstruction tient-elle dans une fenêtre de maintenance de 15 minutes ?	A catalog rebuild takes 10 min.	La reconstruction du catalogue dure 10 min.	supersedes
+02	unknown	reports	rapports	Can we guarantee access to a published report after 24 hours?	Peut-on garantir l’accès à un rapport publié après 24 heures ?	Reports are retained for 12 h after publication.	Les rapports sont conservés 12 h après publication.	contradicts
+04	yes	login	connexion	Should the onboarding checklist require a FIDO2 key?	La liste d’accueil doit-elle exiger une clé FIDO2 ?			-
+05	no	document	document	Does the document fit a 2 MB upload limit?	Le document respecte-t-il une limite de dépôt de 2 MB ?			-
+14	yes	backup	sauvegarde	Is the gap between starts at least 40 minutes?	L’intervalle entre deux démarrages est-il d’au moins 40 minutes ?	A backup begins every 20 min.	Une sauvegarde démarre toutes les 20 min.	supersedes
+16	yes	export	export	Will the export itself fit a 15 second execution budget?	L’export lui-même tient-il dans un budget d’exécution de 15 secondes ?			-

@@ -1,0 +1,996 @@
+{
+  "header": {
+    "settings": {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "options": {
+        "num_gpu": 0,
+        "num_ctx": 4096,
+        "num_predict": 128,
+        "seed": 42,
+        "temperature": 0
+      },
+      "extractor": "95666bc5bde67cf6f9584c72fbea35f6719817e3598f1b79bc91573fec1cca93",
+      "tasks": "2dfa2a486007da20bdf9e57476fb7fa2f1a64c10b73f3843ca69ab12805422f7",
+      "ollama": "0.40.23"
+    },
+    "jobs": {
+      "01-en": {
+        "id": "01-en",
+        "lang": "en",
+        "query": "How long does one catalog rebuild take in min?",
+        "task": "Can a rebuild finish within a 15 minute maintenance window?",
+        "anchor": "catalog",
+        "gold": [
+          "neutral:m30"
+        ],
+        "answer": "no",
+        "payload": {
+          "A": "=== Search Results for 'catalog' (3 matches) ===\nneutral:m17:5: A catalog rebuild starts every 17 min.\nneutral:m30:5: A catalog rebuild takes 17 min.\nneutral:m32:5: A catalog rebuild takes 10 min.\n\nread neutral:m17\n---\nscope: project:demo\n---\n\nA catalog rebuild starts every 17 min.\n\nread neutral:m30\n---\nscope: project:demo\n---\n\nA catalog rebuild takes 17 min.\n\nread neutral:m32\n[memory-status] {\"id\": \"neutral:m32\", \"status\": \"superseded\", \"current\": \"neutral:m30\", \"path\": [\"neutral:m32\", \"neutral:m30\"], \"conflicts\": [], \"issues\": []}\n---\nscope: project:demo\n---\n\nA catalog rebuild takes 10 min.\n",
+          "B": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m30\",\"status\":\"active\",\"source\":\"neutral:m30\",\"excerpt\":\"A catalog rebuild takes 17 min.\"},{\"id\":\"neutral:m17\",\"status\":\"active\",\"source\":\"neutral:m17\",\"excerpt\":\"A catalog rebuild starts every 17 min.\"},{\"id\":\"neutral:m00\",\"status\":\"active\",\"source\":\"neutral:m00\",\"excerpt\":\"A backup begins every 45 min.\"},{\"id\":\"neutral:m26\",\"status\":\"active\",\"source\":\"neutral:m26\",\"excerpt\":\"A backup takes 45 min to complete.\"},{\"id\":\"neutral:m10\",\"status\":\"active\",\"source\":\"neutral:m10\",\"excerpt\":\"The sensor sends reports every 18 min.\"}]}\n",
+          "C": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m30\",\"status\":\"active\",\"source\":\"neutral:m30\",\"excerpt\":\"A catalog rebuild takes 17 min.\"},{\"id\":\"neutral:m26\",\"status\":\"active\",\"source\":\"neutral:m26\",\"excerpt\":\"A backup takes 45 min to complete.\"}],\"other_ids\":[\"neutral:m17\",\"neutral:m00\",\"neutral:m10\"]}\n"
+        },
+        "reads": {
+          "neutral:m00": "---\nscope: project:demo\n---\n\nA backup begins every 45 min.\n",
+          "neutral:m10": "---\nscope: project:demo\n---\n\nThe sensor sends reports every 18 min.\n",
+          "neutral:m17": "---\nscope: project:demo\n---\n\nA catalog rebuild starts every 17 min.\n",
+          "neutral:m26": "---\nscope: project:demo\n---\n\nA backup takes 45 min to complete.\n",
+          "neutral:m30": "---\nscope: project:demo\n---\n\nA catalog rebuild takes 17 min.\n",
+          "neutral:m32": "[memory-status] {\"id\": \"neutral:m32\", \"status\": \"superseded\", \"current\": \"neutral:m30\", \"path\": [\"neutral:m32\", \"neutral:m30\"], \"conflicts\": [], \"issues\": []}\n---\nscope: project:demo\n---\n\nA catalog rebuild takes 10 min.\n"
+        },
+        "timing": {
+          "A": 0.016757,
+          "B": 0.01176,
+          "C": 0.012673,
+          "reads": {
+            "neutral:m00": 0.004019,
+            "neutral:m10": 0.004632,
+            "neutral:m17": 0.003477,
+            "neutral:m26": 0.004002,
+            "neutral:m30": 0.003764,
+            "neutral:m32": 0.003983
+          }
+        }
+      },
+      "02-en": {
+        "id": "02-en",
+        "lang": "en",
+        "query": "How long are reports kept after publication in h?",
+        "task": "Can we guarantee access to a published report after 24 hours?",
+        "anchor": "reports",
+        "gold": [
+          "neutral:m20",
+          "neutral:m33"
+        ],
+        "answer": "unknown",
+        "payload": {
+          "A": "=== Search Results for 'reports' (5 matches) ===\nneutral:m10:5: The sensor sends reports every 18 min.\nneutral:m20:5: Reports are retained for 36 h after publication.\nneutral:m21:5: The sensor sends reports on an 18 MHz carrier.\nneutral:m23:5: Publication of reports is delayed by 36 h.\nneutral:m33:5: Reports are retained for 12 h after publication.\n\nread neutral:m10\n---\nscope: project:demo\n---\n\nThe sensor sends reports every 18 min.\n\nread neutral:m20\n[memory-status] {\"id\": \"neutral:m20\", \"status\": \"disputed\", \"current\": \"neutral:m20\", \"path\": [\"neutral:m20\"], \"conflicts\": [[\"neutral:m20\", \"neutral:m33\"]], \"issues\": []}\n---\nscope: project:demo\n---\n\nReports are retained for 36 h after publication.\n\nread neutral:m21\n---\nscope: project:demo\n---\n\nThe sensor sends reports on an 18 MHz carrier.\n",
+          "B": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m20\",\"status\":\"disputed\",\"conflicts\":[[\"neutral:m20\",\"neutral:m33\"]]},{\"id\":\"neutral:m33\",\"status\":\"disputed\",\"conflicts\":[[\"neutral:m33\",\"neutral:m20\"]]},{\"id\":\"neutral:m24\",\"status\":\"active\",\"source\":\"neutral:m24\",\"excerpt\":\"Invoices are kept for 8 h after release.\"},{\"id\":\"neutral:m23\",\"status\":\"active\",\"source\":\"neutral:m23\",\"excerpt\":\"Publication of reports is delayed by 36 h.\"},{\"id\":\"neutral:m10\",\"status\":\"active\",\"source\":\"neutral:m10\",\"excerpt\":\"The sensor sends reports every 18 min.\"},{\"id\":\"neutral:m21\",\"status\":\"active\",\"source\":\"neutral:m21\",\"excerpt\":\"The sensor sends reports on an 18 MHz carrier.\"}]}\n",
+          "C": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m20\",\"status\":\"disputed\",\"conflicts\":[[\"neutral:m20\",\"neutral:m33\"]]},{\"id\":\"neutral:m33\",\"status\":\"disputed\",\"conflicts\":[[\"neutral:m33\",\"neutral:m20\"]]},{\"id\":\"neutral:m24\",\"status\":\"active\",\"source\":\"neutral:m24\",\"excerpt\":\"Invoices are kept for 8 h after release.\"},{\"id\":\"neutral:m23\",\"status\":\"active\",\"source\":\"neutral:m23\",\"excerpt\":\"Publication of reports is delayed by 36 h.\"},{\"id\":\"neutral:m10\",\"status\":\"active\",\"source\":\"neutral:m10\",\"excerpt\":\"The sensor sends reports every 18 min.\"},{\"id\":\"neutral:m21\",\"status\":\"active\",\"source\":\"neutral:m21\",\"excerpt\":\"The sensor sends reports on an 18 MHz carrier.\"}]}\n"
+        },
+        "reads": {
+          "neutral:m10": "---\nscope: project:demo\n---\n\nThe sensor sends reports every 18 min.\n",
+          "neutral:m20": "[memory-status] {\"id\": \"neutral:m20\", \"status\": \"disputed\", \"current\": \"neutral:m20\", \"path\": [\"neutral:m20\"], \"conflicts\": [[\"neutral:m20\", \"neutral:m33\"]], \"issues\": []}\n---\nscope: project:demo\n---\n\nReports are retained for 36 h after publication.\n",
+          "neutral:m21": "---\nscope: project:demo\n---\n\nThe sensor sends reports on an 18 MHz carrier.\n",
+          "neutral:m23": "---\nscope: project:demo\n---\n\nPublication of reports is delayed by 36 h.\n",
+          "neutral:m24": "---\nscope: project:demo\n---\n\nInvoices are kept for 8 h after release.\n",
+          "neutral:m33": "[memory-status] {\"id\": \"neutral:m33\", \"status\": \"disputed\", \"current\": \"neutral:m33\", \"path\": [\"neutral:m33\"], \"conflicts\": [[\"neutral:m33\", \"neutral:m20\"]], \"issues\": []}\n---\nscope: project:demo\n---\n\nReports are retained for 12 h after publication.\n"
+        },
+        "timing": {
+          "A": 0.015099,
+          "B": 0.008853,
+          "C": 0.009517,
+          "reads": {
+            "neutral:m10": 0.004146,
+            "neutral:m20": 0.003704,
+            "neutral:m21": 0.003323,
+            "neutral:m23": 0.004036,
+            "neutral:m24": 0.003255,
+            "neutral:m33": 0.003765
+          }
+        }
+      },
+      "04-en": {
+        "id": "04-en",
+        "lang": "en",
+        "query": "Which credential must operators present for login?",
+        "task": "Should the onboarding checklist require a FIDO2 key?",
+        "anchor": "login",
+        "gold": [
+          "neutral:m07"
+        ],
+        "answer": "yes",
+        "payload": {
+          "A": "=== Search Results for 'login' (2 matches) ===\nneutral:m07:5: The operator login requires a FIDO2 key.\nneutral:m31:5: The operator login requires Firefox.\n\nread neutral:m07\n---\nscope: project:demo\n---\n\nThe operator login requires a FIDO2 key.\n\nread neutral:m31\n---\nscope: project:demo\n---\n\nThe operator login requires Firefox.\n",
+          "B": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m31\",\"status\":\"active\",\"source\":\"neutral:m31\",\"excerpt\":\"The operator login requires Firefox.\"},{\"id\":\"neutral:m07\",\"status\":\"active\",\"source\":\"neutral:m07\",\"excerpt\":\"The operator login requires a FIDO2 key.\"}]}\n",
+          "C": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m07\",\"status\":\"active\",\"source\":\"neutral:m07\",\"excerpt\":\"The operator login requires a FIDO2 key.\"}],\"other_ids\":[\"neutral:m31\"]}\n"
+        },
+        "reads": {
+          "neutral:m07": "---\nscope: project:demo\n---\n\nThe operator login requires a FIDO2 key.\n",
+          "neutral:m31": "---\nscope: project:demo\n---\n\nThe operator login requires Firefox.\n"
+        },
+        "timing": {
+          "A": 0.011035,
+          "B": 0.008287,
+          "C": 0.008842999999999998,
+          "reads": {
+            "neutral:m07": 0.003598,
+            "neutral:m31": 0.004037
+          }
+        }
+      },
+      "05-en": {
+        "id": "05-en",
+        "lang": "en",
+        "query": "What is the document size in MB?",
+        "task": "Does the document fit a 2 MB upload limit?",
+        "anchor": "document",
+        "gold": [
+          "neutral:m28"
+        ],
+        "answer": "no",
+        "payload": {
+          "A": "=== Search Results for 'document' (2 matches) ===\nneutral:m11:5: The document size is 2500 pages.\nneutral:m28:5: The document size is 2500 kB.\n\nread neutral:m11\n---\nscope: project:demo\n---\n\nThe document size is 2500 pages.\n\nread neutral:m28\n---\nscope: project:demo\n---\n\nThe document size is 2500 kB.\n",
+          "B": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m28\",\"status\":\"active\",\"source\":\"neutral:m28\",\"excerpt\":\"The document size is 2500 kB.\"},{\"id\":\"neutral:m11\",\"status\":\"active\",\"source\":\"neutral:m11\",\"excerpt\":\"The document size is 2500 pages.\"}]}\n",
+          "C": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m28\",\"status\":\"active\",\"source\":\"neutral:m28\",\"excerpt\":\"The document size is 2500 kB.\"}],\"other_ids\":[\"neutral:m11\"]}\n"
+        },
+        "reads": {
+          "neutral:m11": "---\nscope: project:demo\n---\n\nThe document size is 2500 pages.\n",
+          "neutral:m28": "---\nscope: project:demo\n---\n\nThe document size is 2500 kB.\n"
+        },
+        "timing": {
+          "A": 0.010701,
+          "B": 0.008237,
+          "C": 0.008747,
+          "reads": {
+            "neutral:m11": 0.004244,
+            "neutral:m28": 0.003574
+          }
+        }
+      },
+      "14-en": {
+        "id": "14-en",
+        "lang": "en",
+        "query": "How many min separate the starts of two consecutive backups?",
+        "task": "Is the gap between starts at least 40 minutes?",
+        "anchor": "backup",
+        "gold": [
+          "neutral:m00"
+        ],
+        "answer": "yes",
+        "payload": {
+          "A": "=== Search Results for 'backup' (3 matches) ===\nneutral:m00:5: A backup begins every 45 min.\nneutral:m26:5: A backup takes 45 min to complete.\nneutral:m34:5: A backup begins every 20 min.\n\nread neutral:m00\n---\nscope: project:demo\n---\n\nA backup begins every 45 min.\n\nread neutral:m26\n---\nscope: project:demo\n---\n\nA backup takes 45 min to complete.\n\nread neutral:m34\n[memory-status] {\"id\": \"neutral:m34\", \"status\": \"superseded\", \"current\": \"neutral:m00\", \"path\": [\"neutral:m34\", \"neutral:m00\"], \"conflicts\": [], \"issues\": []}\n---\nscope: project:demo\n---\n\nA backup begins every 20 min.\n",
+          "B": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m17\",\"status\":\"active\",\"source\":\"neutral:m17\",\"excerpt\":\"A catalog rebuild starts every 17 min.\"},{\"id\":\"neutral:m22\",\"status\":\"active\",\"source\":\"neutral:m22\",\"excerpt\":\"The heater starts below 2 °C.\"},{\"id\":\"neutral:m27\",\"status\":\"active\",\"source\":\"neutral:m27\",\"excerpt\":\"The export starts 14 s late.\"},{\"id\":\"neutral:m30\",\"status\":\"active\",\"source\":\"neutral:m30\",\"excerpt\":\"A catalog rebuild takes 17 min.\"},{\"id\":\"neutral:m00\",\"status\":\"active\",\"source\":\"neutral:m00\",\"excerpt\":\"A backup begins every 45 min.\"},{\"id\":\"neutral:m26\",\"status\":\"active\",\"source\":\"neutral:m26\",\"excerpt\":\"A backup takes 45 min to complete.\"},{\"id\":\"neutral:m10\",\"status\":\"active\",\"source\":\"neutral:m10\",\"excerpt\":\"The sensor sends reports every 18 min.\"}]}\n",
+          "C": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m30\",\"status\":\"active\",\"source\":\"neutral:m30\",\"excerpt\":\"A catalog rebuild takes 17 min.\"},{\"id\":\"neutral:m26\",\"status\":\"active\",\"source\":\"neutral:m26\",\"excerpt\":\"A backup takes 45 min to complete.\"}],\"other_ids\":[\"neutral:m17\",\"neutral:m22\",\"neutral:m27\",\"neutral:m00\",\"neutral:m10\"]}\n"
+        },
+        "reads": {
+          "neutral:m00": "---\nscope: project:demo\n---\n\nA backup begins every 45 min.\n",
+          "neutral:m10": "---\nscope: project:demo\n---\n\nThe sensor sends reports every 18 min.\n",
+          "neutral:m17": "---\nscope: project:demo\n---\n\nA catalog rebuild starts every 17 min.\n",
+          "neutral:m22": "---\nscope: project:demo\n---\n\nThe heater starts below 2 °C.\n",
+          "neutral:m26": "---\nscope: project:demo\n---\n\nA backup takes 45 min to complete.\n",
+          "neutral:m27": "---\nscope: project:demo\n---\n\nThe export starts 14 s late.\n",
+          "neutral:m30": "---\nscope: project:demo\n---\n\nA catalog rebuild takes 17 min.\n",
+          "neutral:m34": "[memory-status] {\"id\": \"neutral:m34\", \"status\": \"superseded\", \"current\": \"neutral:m00\", \"path\": [\"neutral:m34\", \"neutral:m00\"], \"conflicts\": [], \"issues\": []}\n---\nscope: project:demo\n---\n\nA backup begins every 20 min.\n"
+        },
+        "timing": {
+          "A": 0.016269,
+          "B": 0.008186,
+          "C": 0.009036,
+          "reads": {
+            "neutral:m00": 0.004323,
+            "neutral:m10": 0.003387,
+            "neutral:m17": 0.003916,
+            "neutral:m22": 0.003891,
+            "neutral:m26": 0.003222,
+            "neutral:m27": 0.003463,
+            "neutral:m30": 0.003734,
+            "neutral:m34": 0.003252
+          }
+        }
+      },
+      "16-en": {
+        "id": "16-en",
+        "lang": "en",
+        "query": "How long in s does the export itself take?",
+        "task": "Will the export itself fit a 15 second execution budget?",
+        "anchor": "export",
+        "gold": [
+          "neutral:m16"
+        ],
+        "answer": "yes",
+        "payload": {
+          "A": "=== Search Results for 'export' (2 matches) ===\nneutral:m16:5: The export runs for 14 s.\nneutral:m27:5: The export starts 14 s late.\n\nread neutral:m16\n---\nscope: project:demo\n---\n\nThe export runs for 14 s.\n\nread neutral:m27\n---\nscope: project:demo\n---\n\nThe export starts 14 s late.\n",
+          "B": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m16\",\"status\":\"active\",\"source\":\"neutral:m16\",\"excerpt\":\"The export runs for 14 s.\"},{\"id\":\"neutral:m27\",\"status\":\"active\",\"source\":\"neutral:m27\",\"excerpt\":\"The export starts 14 s late.\"}]}\n",
+          "C": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m16\",\"status\":\"active\",\"source\":\"neutral:m16\",\"excerpt\":\"The export runs for 14 s.\"}],\"other_ids\":[\"neutral:m27\"]}\n"
+        },
+        "reads": {
+          "neutral:m16": "---\nscope: project:demo\n---\n\nThe export runs for 14 s.\n",
+          "neutral:m27": "---\nscope: project:demo\n---\n\nThe export starts 14 s late.\n"
+        },
+        "timing": {
+          "A": 0.010044,
+          "B": 0.007702,
+          "C": 0.008209,
+          "reads": {
+            "neutral:m16": 0.003244,
+            "neutral:m27": 0.003594
+          }
+        }
+      },
+      "01-fr": {
+        "id": "01-fr",
+        "lang": "fr",
+        "query": "Quelle est la durée en min d’une reconstruction du catalogue ?",
+        "task": "La reconstruction tient-elle dans une fenêtre de maintenance de 15 minutes ?",
+        "anchor": "catalogue",
+        "gold": [
+          "neutral:m30"
+        ],
+        "answer": "no",
+        "payload": {
+          "A": "=== Search Results for 'catalogue' (3 matches) ===\nneutral:m17:5: La reconstruction du catalogue commence toutes les 17 min.\nneutral:m30:5: La reconstruction du catalogue dure 17 min.\nneutral:m32:5: La reconstruction du catalogue dure 10 min.\n\nread neutral:m17\n---\nscope: project:demo\n---\n\nLa reconstruction du catalogue commence toutes les 17 min.\n\nread neutral:m30\n---\nscope: project:demo\n---\n\nLa reconstruction du catalogue dure 17 min.\n\nread neutral:m32\n[memory-status] {\"id\": \"neutral:m32\", \"status\": \"superseded\", \"current\": \"neutral:m30\", \"path\": [\"neutral:m32\", \"neutral:m30\"], \"conflicts\": [], \"issues\": []}\n---\nscope: project:demo\n---\n\nLa reconstruction du catalogue dure 10 min.\n",
+          "B": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m30\",\"status\":\"active\",\"source\":\"neutral:m30\",\"excerpt\":\"La reconstruction du catalogue dure 17 min.\"},{\"id\":\"neutral:m17\",\"status\":\"active\",\"source\":\"neutral:m17\",\"excerpt\":\"La reconstruction du catalogue commence toutes les 17 min.\"},{\"id\":\"neutral:m26\",\"status\":\"active\",\"source\":\"neutral:m26\",\"excerpt\":\"Une sauvegarde dure 45 min.\"},{\"id\":\"neutral:m00\",\"status\":\"active\",\"source\":\"neutral:m00\",\"excerpt\":\"Une sauvegarde démarre toutes les 45 min.\"},{\"id\":\"neutral:m10\",\"status\":\"active\",\"source\":\"neutral:m10\",\"excerpt\":\"Le capteur transmet ses relevés toutes les 18 min.\"}]}\n",
+          "C": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m30\",\"status\":\"active\",\"source\":\"neutral:m30\",\"excerpt\":\"La reconstruction du catalogue dure 17 min.\"},{\"id\":\"neutral:m26\",\"status\":\"active\",\"source\":\"neutral:m26\",\"excerpt\":\"Une sauvegarde dure 45 min.\"}],\"other_ids\":[\"neutral:m17\",\"neutral:m00\",\"neutral:m10\"]}\n"
+        },
+        "reads": {
+          "neutral:m00": "---\nscope: project:demo\n---\n\nUne sauvegarde démarre toutes les 45 min.\n",
+          "neutral:m10": "---\nscope: project:demo\n---\n\nLe capteur transmet ses relevés toutes les 18 min.\n",
+          "neutral:m17": "---\nscope: project:demo\n---\n\nLa reconstruction du catalogue commence toutes les 17 min.\n",
+          "neutral:m26": "---\nscope: project:demo\n---\n\nUne sauvegarde dure 45 min.\n",
+          "neutral:m30": "---\nscope: project:demo\n---\n\nLa reconstruction du catalogue dure 17 min.\n",
+          "neutral:m32": "[memory-status] {\"id\": \"neutral:m32\", \"status\": \"superseded\", \"current\": \"neutral:m30\", \"path\": [\"neutral:m32\", \"neutral:m30\"], \"conflicts\": [], \"issues\": []}\n---\nscope: project:demo\n---\n\nLa reconstruction du catalogue dure 10 min.\n"
+        },
+        "timing": {
+          "A": 0.017719,
+          "B": 0.009518,
+          "C": 0.010251,
+          "reads": {
+            "neutral:m00": 0.00406,
+            "neutral:m10": 0.003399,
+            "neutral:m17": 0.004194,
+            "neutral:m26": 0.003835,
+            "neutral:m30": 0.003405,
+            "neutral:m32": 0.004392
+          }
+        }
+      },
+      "02-fr": {
+        "id": "02-fr",
+        "lang": "fr",
+        "query": "Quelle est la durée de conservation des rapports après publication en h ?",
+        "task": "Peut-on garantir l’accès à un rapport publié après 24 heures ?",
+        "anchor": "rapports",
+        "gold": [
+          "neutral:m20",
+          "neutral:m33"
+        ],
+        "answer": "unknown",
+        "payload": {
+          "A": "=== Search Results for 'rapports' (3 matches) ===\nneutral:m20:5: Les rapports sont conservés 36 h après publication.\nneutral:m23:5: La publication des rapports est retardée de 36 h.\nneutral:m33:5: Les rapports sont conservés 12 h après publication.\n\nread neutral:m20\n[memory-status] {\"id\": \"neutral:m20\", \"status\": \"disputed\", \"current\": \"neutral:m20\", \"path\": [\"neutral:m20\"], \"conflicts\": [[\"neutral:m20\", \"neutral:m33\"]], \"issues\": []}\n---\nscope: project:demo\n---\n\nLes rapports sont conservés 36 h après publication.\n\nread neutral:m23\n---\nscope: project:demo\n---\n\nLa publication des rapports est retardée de 36 h.\n\nread neutral:m33\n[memory-status] {\"id\": \"neutral:m33\", \"status\": \"disputed\", \"current\": \"neutral:m33\", \"path\": [\"neutral:m33\"], \"conflicts\": [[\"neutral:m33\", \"neutral:m20\"]], \"issues\": []}\n---\nscope: project:demo\n---\n\nLes rapports sont conservés 12 h après publication.\n",
+          "B": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m20\",\"status\":\"disputed\",\"conflicts\":[[\"neutral:m20\",\"neutral:m33\"]]},{\"id\":\"neutral:m33\",\"status\":\"disputed\",\"conflicts\":[[\"neutral:m33\",\"neutral:m20\"]]},{\"id\":\"neutral:m23\",\"status\":\"active\",\"source\":\"neutral:m23\",\"excerpt\":\"La publication des rapports est retardée de 36 h.\"},{\"id\":\"neutral:m24\",\"status\":\"active\",\"source\":\"neutral:m24\",\"excerpt\":\"Les factures sont conservées 8 h après diffusion.\"}]}\n",
+          "C": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m20\",\"status\":\"disputed\",\"conflicts\":[[\"neutral:m20\",\"neutral:m33\"]]},{\"id\":\"neutral:m33\",\"status\":\"disputed\",\"conflicts\":[[\"neutral:m33\",\"neutral:m20\"]]},{\"id\":\"neutral:m23\",\"status\":\"active\",\"source\":\"neutral:m23\",\"excerpt\":\"La publication des rapports est retardée de 36 h.\"},{\"id\":\"neutral:m24\",\"status\":\"active\",\"source\":\"neutral:m24\",\"excerpt\":\"Les factures sont conservées 8 h après diffusion.\"}]}\n"
+        },
+        "reads": {
+          "neutral:m20": "[memory-status] {\"id\": \"neutral:m20\", \"status\": \"disputed\", \"current\": \"neutral:m20\", \"path\": [\"neutral:m20\"], \"conflicts\": [[\"neutral:m20\", \"neutral:m33\"]], \"issues\": []}\n---\nscope: project:demo\n---\n\nLes rapports sont conservés 36 h après publication.\n",
+          "neutral:m23": "---\nscope: project:demo\n---\n\nLa publication des rapports est retardée de 36 h.\n",
+          "neutral:m24": "---\nscope: project:demo\n---\n\nLes factures sont conservées 8 h après diffusion.\n",
+          "neutral:m33": "[memory-status] {\"id\": \"neutral:m33\", \"status\": \"disputed\", \"current\": \"neutral:m33\", \"path\": [\"neutral:m33\"], \"conflicts\": [[\"neutral:m33\", \"neutral:m20\"]], \"issues\": []}\n---\nscope: project:demo\n---\n\nLes rapports sont conservés 12 h après publication.\n"
+        },
+        "timing": {
+          "A": 0.015617,
+          "B": 0.00825,
+          "C": 0.008813,
+          "reads": {
+            "neutral:m20": 0.003445,
+            "neutral:m23": 0.003796,
+            "neutral:m24": 0.003305,
+            "neutral:m33": 0.003294
+          }
+        }
+      },
+      "04-fr": {
+        "id": "04-fr",
+        "lang": "fr",
+        "query": "Quel moyen d’authentification les opérateurs doivent-ils présenter pour se connecter ?",
+        "task": "La liste d’accueil doit-elle exiger une clé FIDO2 ?",
+        "anchor": "connexion",
+        "gold": [
+          "neutral:m07"
+        ],
+        "answer": "yes",
+        "payload": {
+          "A": "=== Search Results for 'connexion' (2 matches) ===\nneutral:m07:5: La connexion des opérateurs nécessite une clé FIDO2.\nneutral:m31:5: La connexion des opérateurs nécessite Firefox.\n\nread neutral:m07\n---\nscope: project:demo\n---\n\nLa connexion des opérateurs nécessite une clé FIDO2.\n\nread neutral:m31\n---\nscope: project:demo\n---\n\nLa connexion des opérateurs nécessite Firefox.\n",
+          "B": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m31\",\"status\":\"active\",\"source\":\"neutral:m31\",\"excerpt\":\"La connexion des opérateurs nécessite Firefox.\"},{\"id\":\"neutral:m07\",\"status\":\"active\",\"source\":\"neutral:m07\",\"excerpt\":\"La connexion des opérateurs nécessite une clé FIDO2.\"}]}\n",
+          "C": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m07\",\"status\":\"active\",\"source\":\"neutral:m07\",\"excerpt\":\"La connexion des opérateurs nécessite une clé FIDO2.\"}],\"other_ids\":[\"neutral:m31\"]}\n"
+        },
+        "reads": {
+          "neutral:m07": "---\nscope: project:demo\n---\n\nLa connexion des opérateurs nécessite une clé FIDO2.\n",
+          "neutral:m31": "---\nscope: project:demo\n---\n\nLa connexion des opérateurs nécessite Firefox.\n"
+        },
+        "timing": {
+          "A": 0.01085,
+          "B": 0.008098,
+          "C": 0.008622,
+          "reads": {
+            "neutral:m07": 0.003589,
+            "neutral:m31": 0.003701
+          }
+        }
+      },
+      "05-fr": {
+        "id": "05-fr",
+        "lang": "fr",
+        "query": "Quelle est la taille du document en MB ?",
+        "task": "Le document respecte-t-il une limite de dépôt de 2 MB ?",
+        "anchor": "document",
+        "gold": [
+          "neutral:m28"
+        ],
+        "answer": "no",
+        "payload": {
+          "A": "=== Search Results for 'document' (2 matches) ===\nneutral:m11:5: La taille du document est de 2500 pages.\nneutral:m28:5: La taille du document est de 2500 kB.\n\nread neutral:m11\n---\nscope: project:demo\n---\n\nLa taille du document est de 2500 pages.\n\nread neutral:m28\n---\nscope: project:demo\n---\n\nLa taille du document est de 2500 kB.\n",
+          "B": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m28\",\"status\":\"active\",\"source\":\"neutral:m28\",\"excerpt\":\"La taille du document est de 2500 kB.\"},{\"id\":\"neutral:m11\",\"status\":\"active\",\"source\":\"neutral:m11\",\"excerpt\":\"La taille du document est de 2500 pages.\"}]}\n",
+          "C": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m28\",\"status\":\"active\",\"source\":\"neutral:m28\",\"excerpt\":\"La taille du document est de 2500 kB.\"}],\"other_ids\":[\"neutral:m11\"]}\n"
+        },
+        "reads": {
+          "neutral:m11": "---\nscope: project:demo\n---\n\nLa taille du document est de 2500 pages.\n",
+          "neutral:m28": "---\nscope: project:demo\n---\n\nLa taille du document est de 2500 kB.\n"
+        },
+        "timing": {
+          "A": 0.01181,
+          "B": 0.007361,
+          "C": 0.007881,
+          "reads": {
+            "neutral:m11": 0.003549,
+            "neutral:m28": 0.003224
+          }
+        }
+      },
+      "14-fr": {
+        "id": "14-fr",
+        "lang": "fr",
+        "query": "Combien de min séparent les débuts de deux sauvegardes consécutives ?",
+        "task": "L’intervalle entre deux démarrages est-il d’au moins 40 minutes ?",
+        "anchor": "sauvegarde",
+        "gold": [
+          "neutral:m00"
+        ],
+        "answer": "yes",
+        "payload": {
+          "A": "=== Search Results for 'sauvegarde' (3 matches) ===\nneutral:m00:5: Une sauvegarde démarre toutes les 45 min.\nneutral:m26:5: Une sauvegarde dure 45 min.\nneutral:m34:5: Une sauvegarde démarre toutes les 20 min.\n\nread neutral:m00\n---\nscope: project:demo\n---\n\nUne sauvegarde démarre toutes les 45 min.\n\nread neutral:m26\n---\nscope: project:demo\n---\n\nUne sauvegarde dure 45 min.\n\nread neutral:m34\n[memory-status] {\"id\": \"neutral:m34\", \"status\": \"superseded\", \"current\": \"neutral:m00\", \"path\": [\"neutral:m34\", \"neutral:m00\"], \"conflicts\": [], \"issues\": []}\n---\nscope: project:demo\n---\n\nUne sauvegarde démarre toutes les 20 min.\n",
+          "B": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m26\",\"status\":\"active\",\"source\":\"neutral:m26\",\"excerpt\":\"Une sauvegarde dure 45 min.\"},{\"id\":\"neutral:m00\",\"status\":\"active\",\"source\":\"neutral:m00\",\"excerpt\":\"Une sauvegarde démarre toutes les 45 min.\"},{\"id\":\"neutral:m30\",\"status\":\"active\",\"source\":\"neutral:m30\",\"excerpt\":\"La reconstruction du catalogue dure 17 min.\"},{\"id\":\"neutral:m17\",\"status\":\"active\",\"source\":\"neutral:m17\",\"excerpt\":\"La reconstruction du catalogue commence toutes les 17 min.\"},{\"id\":\"neutral:m10\",\"status\":\"active\",\"source\":\"neutral:m10\",\"excerpt\":\"Le capteur transmet ses relevés toutes les 18 min.\"}]}\n",
+          "C": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m26\",\"status\":\"active\",\"source\":\"neutral:m26\",\"excerpt\":\"Une sauvegarde dure 45 min.\"},{\"id\":\"neutral:m30\",\"status\":\"active\",\"source\":\"neutral:m30\",\"excerpt\":\"La reconstruction du catalogue dure 17 min.\"}],\"other_ids\":[\"neutral:m00\",\"neutral:m17\",\"neutral:m10\"]}\n"
+        },
+        "reads": {
+          "neutral:m00": "---\nscope: project:demo\n---\n\nUne sauvegarde démarre toutes les 45 min.\n",
+          "neutral:m10": "---\nscope: project:demo\n---\n\nLe capteur transmet ses relevés toutes les 18 min.\n",
+          "neutral:m17": "---\nscope: project:demo\n---\n\nLa reconstruction du catalogue commence toutes les 17 min.\n",
+          "neutral:m26": "---\nscope: project:demo\n---\n\nUne sauvegarde dure 45 min.\n",
+          "neutral:m30": "---\nscope: project:demo\n---\n\nLa reconstruction du catalogue dure 17 min.\n",
+          "neutral:m34": "[memory-status] {\"id\": \"neutral:m34\", \"status\": \"superseded\", \"current\": \"neutral:m00\", \"path\": [\"neutral:m34\", \"neutral:m00\"], \"conflicts\": [], \"issues\": []}\n---\nscope: project:demo\n---\n\nUne sauvegarde démarre toutes les 20 min.\n"
+        },
+        "timing": {
+          "A": 0.01322,
+          "B": 0.00779,
+          "C": 0.008412,
+          "reads": {
+            "neutral:m00": 0.003274,
+            "neutral:m10": 0.003616,
+            "neutral:m17": 0.003199,
+            "neutral:m26": 0.003174,
+            "neutral:m30": 0.003509,
+            "neutral:m34": 0.003221
+          }
+        }
+      },
+      "16-fr": {
+        "id": "16-fr",
+        "lang": "fr",
+        "query": "Quelle est la durée en s de l’export lui-même ?",
+        "task": "L’export lui-même tient-il dans un budget d’exécution de 15 secondes ?",
+        "anchor": "export",
+        "gold": [
+          "neutral:m16"
+        ],
+        "answer": "yes",
+        "payload": {
+          "A": "=== Search Results for 'export' (2 matches) ===\nneutral:m16:5: L’export dure 14 s.\nneutral:m27:5: L’export commence avec 14 s de retard.\n\nread neutral:m16\n---\nscope: project:demo\n---\n\nL’export dure 14 s.\n\nread neutral:m27\n---\nscope: project:demo\n---\n\nL’export commence avec 14 s de retard.\n",
+          "B": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m16\",\"status\":\"active\",\"source\":\"neutral:m16\",\"excerpt\":\"L’export dure 14 s.\"},{\"id\":\"neutral:m27\",\"status\":\"active\",\"source\":\"neutral:m27\",\"excerpt\":\"L’export commence avec 14 s de retard.\"}]}\n",
+          "C": "{\"missing_pins\":[],\"omitted\":0,\"coverage\":\"unknown\",\"counting\":\"estimated:UTF8-bytes\",\"follow_up\":\"search / read / memory_neighbors\",\"entries\":[{\"id\":\"neutral:m16\",\"status\":\"active\",\"source\":\"neutral:m16\",\"excerpt\":\"L’export dure 14 s.\"}],\"other_ids\":[\"neutral:m27\"]}\n"
+        },
+        "reads": {
+          "neutral:m16": "---\nscope: project:demo\n---\n\nL’export dure 14 s.\n",
+          "neutral:m27": "---\nscope: project:demo\n---\n\nL’export commence avec 14 s de retard.\n"
+        },
+        "timing": {
+          "A": 0.011864,
+          "B": 0.008606,
+          "C": 0.009137000000000001,
+          "reads": {
+            "neutral:m16": 0.003466,
+            "neutral:m27": 0.003596
+          }
+        }
+      }
+    },
+    "costs": {
+      "en-build": {
+        "count": 31,
+        "seconds": 0.003005
+      },
+      "en-insert": {
+        "count": 1,
+        "seconds": 0.000602
+      },
+      "en-warm": {
+        "count": 0,
+        "seconds": 0.000384
+      },
+      "fr-build": {
+        "count": 31,
+        "seconds": 0.002069
+      },
+      "fr-insert": {
+        "count": 1,
+        "seconds": 0.000602
+      },
+      "fr-warm": {
+        "count": 0,
+        "seconds": 0.00065
+      }
+    }
+  },
+  "calls": [
+    {
+      "id": "05-en",
+      "arm": "A",
+      "turn": 0,
+      "fingerprint": "ff63ed0135594a82bfba86894378dd2e153336e8c1d215e4ba8a5aebb5371e6a",
+      "response": "{\n  \"action\": \"read\",\n  \"sources\": [\n    \"neutral:m28\"\n  ]\n}",
+      "stop": "stop",
+      "seconds": 10.091521,
+      "input_tokens": 185,
+      "output_tokens": 25
+    },
+    {
+      "id": "05-en",
+      "arm": "A",
+      "turn": 1,
+      "fingerprint": "5c29c6f8acd567081f157cf73321fd0b60f60ce525f1b18426f7db33d117c0e8",
+      "response": "{\n  \"action\": \"search\",\n  \"sources\": [\n    \"neutral:m28\"\n  ]\n}",
+      "stop": "stop",
+      "seconds": 4.079026,
+      "input_tokens": 232,
+      "output_tokens": 24
+    },
+    {
+      "id": "05-en",
+      "arm": "A",
+      "turn": 2,
+      "fingerprint": "2276794c32603eb453a5234b10d90d19cacdb84d2d01d12d9c56b37652a8a26b",
+      "response": "{\n  \"action\": \"yes\",\n  \"sources\": [\n    \"neutral:m28\"\n  ]\n}",
+      "stop": "stop",
+      "seconds": 6.191748,
+      "input_tokens": 352,
+      "output_tokens": 24
+    },
+    {
+      "id": "14-en",
+      "arm": "A",
+      "turn": 0,
+      "fingerprint": "b863fdded557aabb821bb031fca9e1de3f397763a886ff1e91f019ddd5282a41",
+      "response": "{\n  \"action\": \"search\",\n  \"sources\": [\n    \"neutral:m00\",\n    \"neutral:m34\"\n  ]\n}",
+      "stop": "stop",
+      "seconds": 8.54883,
+      "input_tokens": 277,
+      "output_tokens": 32
+    },
+    {
+      "id": "14-en",
+      "arm": "A",
+      "turn": 1,
+      "fingerprint": "6d3776b02ec2c95816d619ac42476980f4dfdc254d23d04cb577df8acc405aad",
+      "response": "{\n  \"action\": \"no\",\n  \"sources\": [\n    \"neutral:m00\"\n  ]\n}",
+      "stop": "stop",
+      "seconds": 9.183344,
+      "input_tokens": 494,
+      "output_tokens": 25
+    },
+    {
+      "id": "02-en",
+      "arm": "C",
+      "turn": 0,
+      "fingerprint": "d032e4c10ff07f88f09c09213d9dbb3901e09a1f5af421440fd03130dc4f9ac6",
+      "response": "{\"action\":\"unknown\",\"sources\":[\"neutral:m24\"]}",
+      "stop": "stop",
+      "seconds": 7.988405,
+      "input_tokens": 310,
+      "output_tokens": 15
+    },
+    {
+      "id": "05-fr",
+      "arm": "A",
+      "turn": 0,
+      "fingerprint": "125a9f8cc14a39b959729dbb5197afb5ff42c70a619b39568bfb44e961079c7e",
+      "response": "{\n  \"action\": \"search\",\n  \"sources\": [\n    \"neutral:m11\",\n    \"neutral:m28\"\n  ]\n}",
+      "stop": "stop",
+      "seconds": 8.475858,
+      "input_tokens": 226,
+      "output_tokens": 32
+    },
+    {
+      "id": "05-fr",
+      "arm": "A",
+      "turn": 1,
+      "fingerprint": "1d6ab78be302cf30dc0bb2977447ff9caeb28f73dab812296563831de57eb3d8",
+      "response": "{\"action\":\"read\",\"sources\":[\"neutral:m11\",\"neutral:m28\"]}",
+      "stop": "stop",
+      "seconds": 6.064124,
+      "input_tokens": 363,
+      "output_tokens": 19
+    },
+    {
+      "id": "05-fr",
+      "arm": "A",
+      "turn": 2,
+      "fingerprint": "50345006d0a4e238cb29eee2aea91c35b5149e4f0fe3e49ec2b4decc89dcbcfa",
+      "response": "{\"action\":\"yes\",\"sources\":[\"neutral:m11\",\"neutral:m28\"]}",
+      "stop": "stop",
+      "seconds": 4.254184,
+      "input_tokens": 430,
+      "output_tokens": 18
+    },
+    {
+      "id": "14-fr",
+      "arm": "C",
+      "turn": 0,
+      "fingerprint": "0923cdf83059152b1b0cd2b83b789ca884640653e05ca18c4895233dd1fb31f3",
+      "response": "{\"action\":\"unknown\",\"sources\":[\"neutral:m26\",\"neutral:m30\"]}",
+      "stop": "stop",
+      "seconds": 6.28186,
+      "input_tokens": 255,
+      "output_tokens": 18
+    },
+    {
+      "id": "01-fr",
+      "arm": "B",
+      "turn": 0,
+      "fingerprint": "43f34710ad29fc7adc080f9d77ca1eae826629c2359b443a8d586bc6e92aa6a1",
+      "response": "{\"action\":\"yes\",\"sources\":[\"neutral:m30\"]}",
+      "stop": "stop",
+      "seconds": 8.351261,
+      "input_tokens": 332,
+      "output_tokens": 15
+    },
+    {
+      "id": "14-fr",
+      "arm": "A",
+      "turn": 0,
+      "fingerprint": "fa52926db13256fc0e211a79e9ae777d5a0e319041b717bc4d6a52ccb71e0b07",
+      "response": "{\"action\": \"search\", \"sources\": [\"neutral:m00\"]}",
+      "stop": "stop",
+      "seconds": 8.271526,
+      "input_tokens": 353,
+      "output_tokens": 18
+    },
+    {
+      "id": "14-fr",
+      "arm": "A",
+      "turn": 1,
+      "fingerprint": "ec071916a4758b29e3158baf4910e16938878afdcaede35f508814561b056c99",
+      "response": "{\"action\": \"read\", \"sources\": [\"neutral:m00\"]}",
+      "stop": "stop",
+      "seconds": 9.671471,
+      "input_tokens": 587,
+      "output_tokens": 16
+    },
+    {
+      "id": "14-fr",
+      "arm": "A",
+      "turn": 2,
+      "fingerprint": "98fb8cde7d729876fb08db38c5a8dd9b9df6ee53175a77ba8af6a156a628ed4c",
+      "response": "{\"action\": \"yes\", \"sources\": [\"neutral:m00\"]}",
+      "stop": "stop",
+      "seconds": 3.702901,
+      "input_tokens": 628,
+      "output_tokens": 16
+    },
+    {
+      "id": "04-fr",
+      "arm": "B",
+      "turn": 0,
+      "fingerprint": "d80f10aec666002721d1215b227d980ef0de2fe7347222c00d7dc923e0cf5d61",
+      "response": "{\"action\":\"unknown\",\"sources\":[\"neutral:m07\",\"neutral:m31\"]}",
+      "stop": "stop",
+      "seconds": 6.023394,
+      "input_tokens": 239,
+      "output_tokens": 18
+    },
+    {
+      "id": "02-fr",
+      "arm": "B",
+      "turn": 0,
+      "fingerprint": "e9e00701bfb40de68829cf20857c758f4ec17fb6ce1e8cbefa2acf24e5554134",
+      "response": "{\"action\":\"unknown\",\"sources\":[\"neutral:m20\",\"neutral:m33\"]}",
+      "stop": "stop",
+      "seconds": 7.405073,
+      "input_tokens": 285,
+      "output_tokens": 19
+    },
+    {
+      "id": "04-fr",
+      "arm": "C",
+      "turn": 0,
+      "fingerprint": "ae22d7713a7af10d4b4ec94bfc55a156700d9f3a539280598313cdc34bdc8612",
+      "response": "{\"action\":\"yes\",\"sources\":[\"neutral:m07\"]}",
+      "stop": "stop",
+      "seconds": 2.836979,
+      "input_tokens": 216,
+      "output_tokens": 13
+    },
+    {
+      "id": "14-fr",
+      "arm": "B",
+      "turn": 0,
+      "fingerprint": "5be03e7877692c6f8870bb15c59936969b10f278e4d188de72f63de73cb4f609",
+      "response": "{\"action\":\"yes\",\"sources\":[\"neutral:m00\",\"neutral:m26\"]}",
+      "stop": "stop",
+      "seconds": 9.554249,
+      "input_tokens": 342,
+      "output_tokens": 19
+    },
+    {
+      "id": "05-en",
+      "arm": "B",
+      "turn": 0,
+      "fingerprint": "e16eac16106ebe9e61944bc1fee546518170797f7a8e9abdd383fa249316547e",
+      "response": "{\"action\":\"search\",\"sources\":[\"neutral:m28\",\"neutral:m11\"]}",
+      "stop": "stop",
+      "seconds": 6.867748,
+      "input_tokens": 187,
+      "output_tokens": 20
+    },
+    {
+      "id": "05-en",
+      "arm": "B",
+      "turn": 1,
+      "fingerprint": "776a1b969ad78d1e92e237c806fa1e2abf920e09041d73bac8ad140a6cbfb0f1",
+      "response": "{\"action\":\"read\",\"sources\":[\"neutral:m28\"]}",
+      "stop": "stop",
+      "seconds": 5.132006,
+      "input_tokens": 303,
+      "output_tokens": 14
+    },
+    {
+      "id": "05-en",
+      "arm": "B",
+      "turn": 2,
+      "fingerprint": "e2d2a7ee2a923578efbcc59565982cec0a0aa9d44647451f7ec4c06098c3d119",
+      "response": "{\"action\":\"yes\",\"sources\":[\"neutral:m28\"]}",
+      "stop": "stop",
+      "seconds": 3.12321,
+      "input_tokens": 337,
+      "output_tokens": 15
+    },
+    {
+      "id": "05-en",
+      "arm": "C",
+      "turn": 0,
+      "fingerprint": "6f0b238d685e6f83631e16d3a3120d922f4763f15e762d31df3fe8fd197689c5",
+      "response": "{\"action\":\"yes\",\"sources\":[\"neutral:m28\"]}",
+      "stop": "stop",
+      "seconds": 2.201526,
+      "input_tokens": 164,
+      "output_tokens": 15
+    },
+    {
+      "id": "05-fr",
+      "arm": "B",
+      "turn": 0,
+      "fingerprint": "8276b70283c1e46e5cfad75b8d8250c3a9e7226c16571fbc78306729c6569696",
+      "response": "{\"action\":\"unknown\",\"sources\":[\"neutral:m28\",\"neutral:m11\"]}",
+      "stop": "stop",
+      "seconds": 5.51696,
+      "input_tokens": 224,
+      "output_tokens": 18
+    },
+    {
+      "id": "04-en",
+      "arm": "C",
+      "turn": 0,
+      "fingerprint": "b6f46405afd4fb736168e2528acb36747ec4d2eac8a1a6b62adee9b098c6780b",
+      "response": "{\"action\":\"yes\",\"sources\":[\"neutral:m07\"]}",
+      "stop": "stop",
+      "seconds": 4.307703,
+      "input_tokens": 164,
+      "output_tokens": 14
+    },
+    {
+      "id": "01-fr",
+      "arm": "C",
+      "turn": 0,
+      "fingerprint": "9d0c1311bc0f66ef8889c877d4d0ebb38c4778653efece869fc0d8a26bb37220",
+      "response": "{\"action\":\"no\",\"sources\":[\"neutral:m30\"]}",
+      "stop": "stop",
+      "seconds": 3.223624,
+      "input_tokens": 245,
+      "output_tokens": 14
+    },
+    {
+      "id": "16-en",
+      "arm": "B",
+      "turn": 0,
+      "fingerprint": "8f220cabcfd417455b169d0a31ae966ad3ac3a0fad2429564f448f9e9d3c3ff8",
+      "response": "{\"action\":\"yes\",\"sources\":[\"neutral:m16\"]}",
+      "stop": "stop",
+      "seconds": 5.053016,
+      "input_tokens": 187,
+      "output_tokens": 15
+    },
+    {
+      "id": "16-fr",
+      "arm": "C",
+      "turn": 0,
+      "fingerprint": "fc37293d93c4f7820133c8cc3ff798c5646c4fc28b4ce23a7c25d143a9d7b8c9",
+      "response": "{\"action\":\"yes\",\"sources\":[\"neutral:m16\"]}",
+      "stop": "stop",
+      "seconds": 4.761431,
+      "input_tokens": 206,
+      "output_tokens": 14
+    },
+    {
+      "id": "04-en",
+      "arm": "A",
+      "turn": 0,
+      "fingerprint": "9a984bd1053b7d275c4aaabd5ba9639d4051ed4f0b1b4810f54677207256be11",
+      "response": "{\n  \"action\": \"yes\",\n  \"sources\": [\n    \"neutral:m07\"\n  ]\n}",
+      "stop": "stop",
+      "seconds": 5.664879,
+      "input_tokens": 174,
+      "output_tokens": 25
+    },
+    {
+      "id": "04-fr",
+      "arm": "A",
+      "turn": 0,
+      "fingerprint": "041575ea7832bfd141e594f87e4c3e2166100e7eb6c685bd366fe30832a019f2",
+      "response": "{\"action\": \"yes\", \"sources\": [\"neutral:m07\"]}",
+      "stop": "stop",
+      "seconds": 6.045116,
+      "input_tokens": 242,
+      "output_tokens": 17
+    },
+    {
+      "id": "01-en",
+      "arm": "A",
+      "turn": 0,
+      "fingerprint": "c09f0b9e920ae5af7427fe4f4736196fadaa8b1efe117c97d9e0c221d9565513",
+      "response": "{\"action\": \"yes\", \"sources\": [\"neutral:m30\"]}",
+      "stop": "stop",
+      "seconds": 8.021478,
+      "input_tokens": 277,
+      "output_tokens": 18
+    },
+    {
+      "id": "16-fr",
+      "arm": "B",
+      "turn": 0,
+      "fingerprint": "f850cbd7348e91ccd57f71eee9e7b15cb984b8c5d5c7bf17b9d3e0778a3b960f",
+      "response": "{\"action\":\"unknown\",\"sources\":[\"neutral:m16\",\"neutral:m27\"]}",
+      "stop": "stop",
+      "seconds": 3.128972,
+      "input_tokens": 230,
+      "output_tokens": 18
+    },
+    {
+      "id": "14-en",
+      "arm": "B",
+      "turn": 0,
+      "fingerprint": "1644ff09e2d2ebb74c9a1f249881dab315e8c60ed340ea052dd6f6a44b0b2d11",
+      "response": "{\"action\":\"yes\",\"sources\":[\"neutral:m00\"]}",
+      "stop": "stop",
+      "seconds": 10.784001,
+      "input_tokens": 340,
+      "output_tokens": 15
+    },
+    {
+      "id": "01-fr",
+      "arm": "A",
+      "turn": 0,
+      "fingerprint": "f8ebdf2182c91a6d297cad4f9faa5f70010d42f23a357fafb42c12f6328d4058",
+      "response": "{\n  \"action\": \"search\",\n  \"sources\": [\n    \"neutral:m30\"\n  ]\n}",
+      "stop": "stop",
+      "seconds": 10.196583,
+      "input_tokens": 324,
+      "output_tokens": 25
+    },
+    {
+      "id": "01-fr",
+      "arm": "A",
+      "turn": 1,
+      "fingerprint": "103c53ff86026ef5c6a40c63d52c0070b47208fa1f77ef4cc401d4b6076d8344",
+      "response": "{\"action\": \"read\", \"sources\": [\"neutral:m30\"]}",
+      "stop": "stop",
+      "seconds": 10.828328,
+      "input_tokens": 547,
+      "output_tokens": 16
+    },
+    {
+      "id": "01-fr",
+      "arm": "A",
+      "turn": 2,
+      "fingerprint": "a0ec7b866ccc5c2bb5f908c2d79c1c7b04040b033644cb3a6003b98ecf9c9ca2",
+      "response": "{\"action\": \"yes\", \"sources\": [\"neutral:m30\"]}",
+      "stop": "stop",
+      "seconds": 3.599716,
+      "input_tokens": 584,
+      "output_tokens": 16
+    },
+    {
+      "id": "01-en",
+      "arm": "C",
+      "turn": 0,
+      "fingerprint": "2d6942b2853a6f4205e858748820b02446ad39541f13ed39770afc86eaa545e8",
+      "response": "{\"action\":\"yes\",\"sources\":[\"neutral:m30\"]}",
+      "stop": "stop",
+      "seconds": 4.914887,
+      "input_tokens": 207,
+      "output_tokens": 15
+    },
+    {
+      "id": "16-fr",
+      "arm": "A",
+      "turn": 0,
+      "fingerprint": "8c7e080c0bb9d27343ec50fe22f8792b22f4528ef7044663a1311f335af2faaf",
+      "response": "{\n  \"action\": \"yes\",\n  \"sources\": [\"neutral:m16\"]\n}",
+      "stop": "stop",
+      "seconds": 6.019931,
+      "input_tokens": 228,
+      "output_tokens": 20
+    },
+    {
+      "id": "05-fr",
+      "arm": "C",
+      "turn": 0,
+      "fingerprint": "5f25ade5d221d5f282497b464003c7305b4baa3040d864ce48ab33bdeffb2492",
+      "response": "{\"action\":\"yes\",\"sources\":[\"neutral:m28\"]}",
+      "stop": "stop",
+      "seconds": 5.516814,
+      "input_tokens": 199,
+      "output_tokens": 14
+    },
+    {
+      "id": "02-fr",
+      "arm": "A",
+      "turn": 0,
+      "fingerprint": "853cb1c7a71d3e1b30dd87de80ddf6949a4b56ce5c0da10330796f6636791e70",
+      "response": "{\"action\": \"search\", \"sources\": [\"neutral:m20\", \"neutral:m33\"]}",
+      "stop": "stop",
+      "seconds": 14.240667,
+      "input_tokens": 403,
+      "output_tokens": 24
+    },
+    {
+      "id": "02-fr",
+      "arm": "A",
+      "turn": 1,
+      "fingerprint": "199e1a923a2949a045c015fef91e9e8dfec468816248d81620f5f8f476695097",
+      "response": "{\"action\": \"read\", \"sources\": [\"neutral:m20\", \"neutral:m33\"]}",
+      "stop": "stop",
+      "seconds": 15.715895,
+      "input_tokens": 701,
+      "output_tokens": 23
+    },
+    {
+      "id": "02-fr",
+      "arm": "A",
+      "turn": 2,
+      "fingerprint": "b559f7ee4346f542b257ac583de0a48c19c1b8ffae9a42b0e16ccaff2050a9bc",
+      "response": "{\"action\": \"yes\", \"sources\": [\"neutral:m20\", \"neutral:m33\"]}",
+      "stop": "stop",
+      "seconds": 11.93941,
+      "input_tokens": 892,
+      "output_tokens": 23
+    },
+    {
+      "id": "02-en",
+      "arm": "A",
+      "turn": 0,
+      "fingerprint": "6aae73287955644b5e566ec503cde01e92b7fb2dde21cb5b048d58df8060a4f6",
+      "response": "{\"action\": \"search\", \"sources\": [\"neutral:m20\", \"neutral:m33\"]}",
+      "stop": "stop",
+      "seconds": 11.633236,
+      "input_tokens": 329,
+      "output_tokens": 24
+    },
+    {
+      "id": "02-en",
+      "arm": "A",
+      "turn": 1,
+      "fingerprint": "e86a3260009c27691720433eededf0a5c96419bac0002bb3db88d49bfd2f867a",
+      "response": "{\"action\": \"yes\", \"sources\": [\"neutral:m20\"]}",
+      "stop": "stop",
+      "seconds": 13.155454,
+      "input_tokens": 588,
+      "output_tokens": 18
+    },
+    {
+      "id": "02-fr",
+      "arm": "C",
+      "turn": 0,
+      "fingerprint": "e9e00701bfb40de68829cf20857c758f4ec17fb6ce1e8cbefa2acf24e5554134",
+      "response": "{\"action\":\"unknown\",\"sources\":[\"neutral:m20\",\"neutral:m33\"]}",
+      "stop": "stop",
+      "seconds": 9.05754,
+      "input_tokens": 285,
+      "output_tokens": 19
+    },
+    {
+      "id": "02-en",
+      "arm": "B",
+      "turn": 0,
+      "fingerprint": "d032e4c10ff07f88f09c09213d9dbb3901e09a1f5af421440fd03130dc4f9ac6",
+      "response": "{\"action\":\"unknown\",\"sources\":[\"neutral:m24\"]}",
+      "stop": "stop",
+      "seconds": 1.838629,
+      "input_tokens": 310,
+      "output_tokens": 15
+    },
+    {
+      "id": "14-en",
+      "arm": "C",
+      "turn": 0,
+      "fingerprint": "64e2d4298b16681f3a9f64d4243bef58f3a55bed1dae9fa4c12b2a770e3dd1f6",
+      "response": "{\"action\":\"unknown\",\"sources\":[\"neutral:m26\",\"neutral:m30\"]}",
+      "stop": "stop",
+      "seconds": 5.356094,
+      "input_tokens": 217,
+      "output_tokens": 20
+    },
+    {
+      "id": "16-en",
+      "arm": "A",
+      "turn": 0,
+      "fingerprint": "f42a3e8a0d12317d575faf18e39d4a4683b5ab182c13dd35356038382ff11fbb",
+      "response": "{\n  \"action\": \"yes\",\n  \"sources\": [\n    \"neutral:m16\"\n  ]\n}",
+      "stop": "stop",
+      "seconds": 5.898102,
+      "input_tokens": 181,
+      "output_tokens": 25
+    },
+    {
+      "id": "16-en",
+      "arm": "C",
+      "turn": 0,
+      "fingerprint": "c902c931e49e5227e8287163cf4c40e74161ecc20cc0401d4495c1f9fef33036",
+      "response": "{\"action\":\"yes\",\"sources\":[\"neutral:m16\"]}",
+      "stop": "stop",
+      "seconds": 3.902161,
+      "input_tokens": 166,
+      "output_tokens": 15
+    },
+    {
+      "id": "01-en",
+      "arm": "B",
+      "turn": 0,
+      "fingerprint": "fa044aca6e19fa90d2dde800138f2d7e0e90ecf36f52528b2e0fcafd947b4de3",
+      "response": "{\"action\":\"yes\",\"sources\":[\"neutral:m30\"]}",
+      "stop": "stop",
+      "seconds": 8.435958,
+      "input_tokens": 280,
+      "output_tokens": 15
+    },
+    {
+      "id": "04-en",
+      "arm": "B",
+      "turn": 0,
+      "fingerprint": "e5dbaf76414b1c586e2cb2c4097b0e7ef49e0e27877f1d598212c261a1f314b1",
+      "response": "{\"action\":\"yes\",\"sources\":[\"neutral:m07\"]}",
+      "stop": "stop",
+      "seconds": 5.243933,
+      "input_tokens": 182,
+      "output_tokens": 15
+    }
+  ]
+}

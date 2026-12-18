@@ -54,6 +54,8 @@ The [public forum pilot](PUBLIC.md) checks standalone questions with two blind a
 
 [E4 ter](E4TER.md) isolates timestamp precision, completion evidence and scope guards. See [factorial results](E4TER_RESULTS.md).
 
+[E5](E5.md) measures main-agent tokens through the final supported decision, with local index costs separate. See [paired results](E5_RESULTS.md).
+
 ## Reproduce
 
 ```sh
