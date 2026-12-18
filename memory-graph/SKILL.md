@@ -40,7 +40,7 @@ Native stores (Claude Code, Codex) are never written by the bridge. Links go two
 
 Rules: link only what you verified belongs together, always with a concrete reason; never link just because the check or the spark suggested it. Both ids must exist (`agent-memory-bridge list`). Agents with native memory may also write `[[slug]]` or `[[<full id>]]` in their own notes.
 
-Every `record_memory` already runs the check and returns its findings (non-blocking, ~2 s at most): act on an orphan or a near-duplicate it reports.
+After indexing, the graph check reports orphans and near-duplicates. Its default timeout is 2 seconds. A separate local scan can queue changes for review. Inspect `agent-memory-bridge review list --node <id>` and `review show <review-id>` (MCP `list_reviews`, `get_review`). Read both sources. A pending suggestion has no effect on graph status. Only an explicit acceptance creates a critical link. Attempts have a separate evidence review via `review-attempt`.
 
 ## Models (optional)
 

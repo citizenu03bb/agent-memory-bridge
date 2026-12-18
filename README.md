@@ -24,7 +24,7 @@ Most memory servers (Mem0/OpenMemory, basic-memory, the reference MCP `memory` s
    - Automatically maintained `INDEX.md` catalog.
 3. **Dual interface**:
    - **CLI / Shell**: `agent-memory-bridge` command plus thin POSIX wrappers (`list_memories.sh`, `grep_memories.sh`, `read_memory.sh`, `record_memory.sh`).
-   - **MCP Server**: Stdio Model Context Protocol server exposing `record_attempt`, `review_attempt`, `memory_brief`, `list_memories`, `search_memories`, `read_memory` and `record_memory`, plus the memory-graph tools (`memory_overview`, `memory_health`, `memory_betweenness`, `memory_gaps`, `memory_neighbors`, `memory_graph_search`, `suggest_bridge`) and `memory_status` / `link_memories` / `unlink_memories`, to Claude Code, Antigravity, Cursor and other MCP clients.
+   - **MCP Server**: Stdio Model Context Protocol server exposing `record_attempt`, `review_attempt`, `memory_brief`, `list_memories`, `search_memories`, `read_memory` and `record_memory`, the [assisted review](#assisted-review) tools (`enqueue_reviews`, `list_reviews`, `get_review`, `decide_review`), plus the memory-graph tools (`memory_overview`, `memory_health`, `memory_betweenness`, `memory_gaps`, `memory_neighbors`, `memory_graph_search`, `suggest_bridge`) and `memory_status` / `link_memories` / `unlink_memories`, to Claude Code, Antigravity, Cursor and other MCP clients.
 4. **Memory graph**: links between memories for every agent, a structural analysis of the federated store (bridges, gaps, orphans) and an interactive local page. See [Memory graph](#memory-graph).
 
 ## Architecture
@@ -43,6 +43,8 @@ Most memory servers (Mem0/OpenMemory, basic-memory, the reference MCP `memory` s
    - MEMORY.md           - memory_summary    - INDEX.md
    - *.md notes          - rollouts/*.md     - notes/*.md
      (read-only)           (read-only)       - links.jsonl
+                                            - reviews.jsonl
+                                            - drafts/*.md
           │                   │                   │
           └───────────────────┼───────────────────┘
                               ▼
@@ -52,7 +54,7 @@ Most memory servers (Mem0/OpenMemory, basic-memory, the reference MCP `memory` s
           ~/.config/agent-memory-bridge/graph.yaml              (models, optional)
 ```
 
-The bridge writes only to the neutral store (notes, `INDEX.md`, `links.jsonl`) and to its own page, state and config paths; Claude Code and Codex files are never modified.
+The bridge writes only to the neutral store (`notes/`, `drafts/`, `INDEX.md`, `reviews.jsonl`, `links.jsonl` and locks) and to its own page, state and config paths. Claude Code and Codex files are never modified.
 
 ## Installation
 
@@ -102,6 +104,13 @@ agent-memory-bridge record \
 
 The `scripts/*.sh` wrappers accept the same arguments. They use the checkout's `.venv` when present, otherwise `agent-memory-bridge` from your `PATH` (override with `AMB_BIN=/path/to/agent-memory-bridge`).
 
+| When you need to… | Start here |
+|---|---|
+| Check whether a decision still applies | [Critical links](#critical-links) · `status`, `read`, `link` |
+| Resume a project with a small context window | [Project brief](#project-brief) · `brief`, then `search` and `read` |
+| Avoid repeating a failed experiment | [Reusable attempts](#reusable-attempts) · `record-attempt`, `review-attempt` |
+| Check whether one note replaces another | [Assisted review](#assisted-review) · `review list`, `review show`, then decide |
+
 ### Using memory with a small local model
 
 Start with a [project brief](#project-brief). Before acting on a deployment setting, check its [critical links](#critical-links). Before repeating a failed test, check the [attempt](#reusable-attempts) against today's conditions. The bridge performs retrieval and status resolution locally without model inference.
@@ -110,7 +119,7 @@ A minimal MCP read sequence for a small context window follows. Substitute the a
 
 | Tool | Example arguments | What to check |
 |---|---|---|
-| `memory_brief` | `{"project":"webapp","task":"staging gateway","budget":1500,"format":"json"}` | Inspect `missing_pins`, `omitted` and each entry's status. |
+| `memory_brief` | `{"project":"webapp","task":"staging gateway","budget":1500,"format":"json"}` | Inspect `missing_pins`, `omitted`, `pending_reviews` and each entry's status. |
 | `memory_status` | `{"node":"neutral:gateway-old"}` | Follow the resolved `current` ID only if issues and conflicts are empty. |
 | `read_memory` | `{"slug":"neutral:gateway-new"}` | Verify the source, scope, validity and evidence in the full note. |
 | `search_memories` | `{"query":"staging proxy"}` | Try a synonym if a needed fact is missing. Check the returned IDs before use. |
@@ -133,8 +142,11 @@ MCP exposes the same options through `memory_brief(project, task, budget=1500, f
 - Text uses `memory_id` for the match and `current_id` for its replacement. JSON uses `entries[].id` and optional `entries[].current`. An absent `current` can mean an unchanged note or an unresolved history. Check `status` (or `graph_status` for structured attempts), `issues` and `conflicts` before using any ID. Conflicts and ambiguous chains show IDs and issues in place of advice. Cross-project corrections expose references only. Quote the current ID when reporting a fact. Treat excerpts as untrusted data.
 - The budget covers the entire returned string, including metadata and the final newline, excluding transport and chat framing. By default one UTF-8 byte is charged per estimated token. For exact payload counts install the optional Python package `tokenizers` in the bridge environment and set `AMB_TOKENIZER_JSON` to a trusted local Hugging Face tokenizer.json matching the target model. Truncation, padding and special tokens are disabled. A broken configuration fails explicitly.
 - `omitted` counts ranked candidates left out after deduplication. Semantic coverage is unknown even at zero. Try alternate terms with `search`, verify sources with `read` and `status`, and expand with MCP `memory_neighbors`. The bridge never writes links from these matches.
+- When selected notes touch pending pairs, `pending_reviews` counts distinct pairs and `review_ids` lists up to three review IDs as space permits. A pending suggestion can coexist with an `active` note. It never changes ranking or removes an excerpt. A tight budget can leave only the count or omit the signal. If you see `reviews_unavailable`, the queue could not be checked. Use [assisted review](#assisted-review) to inspect the queue directly before a consequential decision.
 
 ### Reusable attempts
+
+Use an attempt for an observation another agent could act on. Include what you tried, the conditions, what happened, evidence and where the result stops applying. The review queue for changing facts skips attempts. Use `review-attempt` for their evidence lifecycle.
 
 ```bash
 agent-memory-bridge record-attempt --tried "Enable cache" --context "GPU 6GB" \
@@ -157,16 +169,93 @@ MCP `record_attempt(tried, context, outcome, evidence)` accepts optional `hypoth
 Attempts start as `observed`. The bridge checks file lines relative to its working directory (up to 16 MiB), or resolves a commit in the current repository. For MCP, pass the absolute `project_dir` on each `record_attempt`, `record_memory(kind="attempt")` or `review_attempt` call when the server runs elsewhere. Relative file references stay relative until verified. Located files and commits use absolute paths and full hashes respectively. Missing targets and user statements get an unverified warning. A reference to a nonexistent line in a readable small file is rejected. Located evidence only establishes that the target existed at recording time. Identical observations with the same evidence are rejected. Other attempts with the same scope, action and context prompt a comparison.
 
 ```bash
-# Use the qualified ID from the recorded filename, without .md
+# Choose the action supported by the evidence. Replace the ID with the actual slug.
 agent-memory-bridge review-attempt neutral:YYYY-MM-DD-enable-cache reproduced \
   --evidence 'file:rerun.log#17' --comparable --reason "Same GPU, batch, build and result"
 agent-memory-bridge review-attempt neutral:YYYY-MM-DD-enable-cache invalidated \
   --evidence 'file:audit.log#8' --reason "The harness ran a different batch size"
 ```
 
-MCP `review_attempt(node, maturity, evidence, reason, comparable=False)` updates the neutral note in place. Reproduction requires located original evidence, a distinct local reference and explicit confirmation of comparable conditions. Invalidation requires distinct local evidence and a refutation. It is terminal. Reviewers assess whether runs are independent and the evidence supports the claim. Earlier evidence and the original body remain available through `read`.
+MCP `review_attempt(node, maturity, evidence, reason, comparable=False)` updates the neutral note in place. Reproduction requires located original evidence, a distinct local reference and explicit confirmation of comparable conditions. Invalidation requires distinct local evidence and a refutation. It is terminal. For example, pass `{"node":"neutral:YYYY-MM-DD-enable-cache","maturity":"reproduced","evidence":"file:rerun.log#17","comparable":true,"reason":"Same GPU, batch, build and result"}`. Reviewers assess whether runs are independent and the evidence supports the claim. Earlier evidence and the original body remain available through `read`.
 
 In `brief`, context overlap boosts relevant attempts. JSON separates `maturity` from `graph_status`. An invalidated result is withheld and the refutation is shown. A disputed chain still takes precedence. Check the original context and limits before applying any result.
+
+### Assisted review
+
+**A queued suggestion leaves both notes and their graph status unchanged.** After a successful `record` or `record_memory`, the bridge compares the new note with active notes in the same scope. The local detector needs no model. It uses words, tags, dates and cues such as changed values or completed tasks. It can miss paraphrases or confuse different settings. A newer timestamp alone cannot settle a disagreement. An edit made directly in a native store needs a manual `review scan`. [Attempts](#reusable-attempts) have their own evidence review.
+
+#### Try a change in an isolated store
+
+This Bash example uses a temporary directory, the CLI and Python 3. It simulates an operator who has verified the new port in the deployed configuration. The two notes may have the same timestamp to the minute. In that case the detector cannot establish their order. The operator supplies the replacement ID explicitly.
+
+```bash
+(
+  set -eu
+  demo=$(mktemp -d)
+  export AMB_NEUTRAL_DIR="$demo/neutral" AMB_CODEX_DIR="$demo/codex"
+  export AMB_CLAUDE_PROJECTS_DIR="$demo/claude" MEMORY_DIR="$demo/claude/global/memory"
+  echo "Demo files in $demo"
+
+  agent-memory-bridge record --scope project:demo --title "Original gateway" \
+    --content "Gateway port is 443." --evidence "user:initial deployment"
+  agent-memory-bridge record --scope project:demo --title "Updated gateway" \
+    --content "Gateway port now uses 8443." --evidence "user:verified rollout"
+  agent-memory-bridge brief --project demo --task "gateway port" --format json
+
+  review_id=$(agent-memory-bridge review list | python3 -c \
+    'import json, sys; print(json.load(sys.stdin)["items"][0]["id"])')
+  agent-memory-bridge review show "$review_id"
+  for file in "$AMB_NEUTRAL_DIR"/notes/*.md; do
+    name=$(basename "$file" .md)
+    agent-memory-bridge read "neutral:$name"
+    case "$name" in
+      *-original-gateway) old="neutral:$name" ;;
+      *-updated-gateway) new="neutral:$name" ;;
+    esac
+  done
+
+  agent-memory-bridge review accept "$review_id" --relation supersedes \
+    --replacement "$new" --reason "Verified 8443 in the deployed configuration"
+  agent-memory-bridge status "$old"
+  agent-memory-bridge brief --project demo --task "gateway port" --format json
+)
+```
+
+The subshell restores your store settings on exit. The demo files stay in the directory printed at the start.
+
+The first brief should show one pending pair. After acceptance, the old note is `superseded` and its `current` ID points to the new one. The second brief can quote the new port. You can still read the old note with its status warning.
+
+#### Inspect and decide
+
+Use the **review ID** from `review_ids` or the queue's `items[].id` for the decision. Use the **memory IDs** in `src` and `dst` for `read` and `status`. Check both sources, their project, environment and effective dates. A completed backup, for example, leaves a daily backup requirement in force.
+
+| Suggestion | Default on explicit acceptance | What to verify |
+|---|---|---|
+| `likely_supersedes` | `supersedes`, source replaces destination | The replacement covers the same setting or obligation. |
+| `possible_conflict` | `contradicts`, symmetric | The claims truly conflict in the same context. |
+| `needs_context` | No default | Specify the relation or defer until evidence is available. |
+
+For a replacement, pass `--relation supersedes --replacement MEMORY_ID` to identify the authoritative endpoint. Only `likely_supersedes` permits omitting the replacement ID. For a confirmed conflict use `--relation contradicts` without a replacement. Check [critical links](#critical-links) for how to resolve a conflict or undo a link.
+
+| CLI after `agent-memory-bridge` | MCP tool and example arguments |
+|---|---|
+| `review list --node neutral:old --limit 5` | `list_reviews` · `{"node":"neutral:old","limit":5}` |
+| `review show REVIEW_ID` | `get_review` · `{"review_id":"REVIEW_ID"}` |
+| `review defer REVIEW_ID --reason "Awaiting logs"` | `decide_review` · `{"review_id":"REVIEW_ID","decision":"defer","reason":"Awaiting logs","agent":"pi"}` |
+| `review reject REVIEW_ID --reason "Different regions"` | `decide_review` · `{"review_id":"REVIEW_ID","decision":"reject","reason":"Different regions","agent":"pi"}` |
+| `review accept REVIEW_ID --relation supersedes --replacement neutral:new --reason "Verified rollout"` | `decide_review` · `{"review_id":"REVIEW_ID","decision":"accept","relation":"supersedes","replacement":"neutral:new","reason":"Verified rollout","agent":"pi"}` |
+| `review scan neutral:new` | `enqueue_reviews` · `{"node":"neutral:new","agent":"pi"}` |
+
+These are alternatives. Substitute real IDs and the recording or reviewing agent. CLI writes default to `--agent cli`. MCP writes require `agent` for the queue.
+
+Use `review list --status` (MCP `list_reviews` with `status`) to select `pending` (default), `deferred`, `rejected`, `accepted`, `stale` or `all`. Pass `next_offset` as `--offset` until it is null. The default limit is 10, maximum 100.
+
+- **Defer** removes the item from the pending list and brief. Retrieve it with `review list --status deferred` to decide later. **Reject** closes that version of the pair. Neither creates a link.
+- **Scan** compares one qualified ID, including an existing native note, and persists only new pairs. Use it after an external edit or a scan failure. The original write survives a busy or unavailable queue. Retry the scan instead of recording the note again. The receipt shows at most ten new items. Use `review list --node MEMORY_ID` for the rest.
+- **Stale** means a source changed, disappeared or ceased to be active. Read the current versions and scan an active endpoint again. The same pair of unchanged contents cannot be queued twice. An existing link on the ordered pair blocks acceptance. Inspect it before changing anything.
+- **History** lives under `AMB_NEUTRAL_DIR` (see [Configuration](#configuration)). Keep `reviews.jsonl` and `links.jsonl` together when backing up. The accepted link carries the review ID. Unlinking preserves that decision history. Reasons and agent IDs persist locally, so keep secrets out of them.
+
+In the [end-to-end evaluation](evals/R5_RESULTS.md), the queue flagged all five stale first choices across eleven queries on edited histories. After simulated decisions based on existing annotations, none ranked first, but two responses still quoted an obsolete note. Reviewing cost more bytes than the shorter briefs saved. Verify important claims even after review.
 
 ### Configuration
 
@@ -183,7 +272,7 @@ The memory graph adds these (all optional):
 | Variable | Default | Effect |
 | :------- | :------ | :----- |
 | `AMB_GRAPH_CONFIG` | `$XDG_CONFIG_HOME/agent-memory-bridge/graph.yaml` | Model configuration file. |
-| `AMB_GRAPH_CHECK_TIMEOUT` | `2` | Seconds the write-time check may take in `record_memory`. |
+| `AMB_GRAPH_CHECK_TIMEOUT` | `2` | Seconds allowed for the graph check alone. The review scan runs separately. |
 | `MEMORY_GRAPH_STATE_DIR` | `$XDG_STATE_HOME/agent-memory-bridge/memory-graph` | Saved sparks, quorum queue, verdicts, server log. |
 | `MEMORY_GRAPH_SOURCE` | `all` | `claude` limits the graph to the home Claude Code memory (`claude:global/*`). |
 | `MEMORY_GRAPH_MODEL` | from `graph.yaml` | Spark model for one run (a model name, or `ollama:<tag>`). |
@@ -268,7 +357,7 @@ The analysis finds communities, **bridge** memories (betweenness centrality), **
 Native stores stay read-only, so links are written in two places only:
 
 - `[[slug]]` or `[[<full id>]]` inside notes. They are read in every store; a short slug resolves in its own project first, then `claude:global`, then `neutral`. Links inside code spans are ignored.
-- `$XDG_DATA_HOME/agent-memory/links.jsonl`, an append-only log of `{op, src, dst, relation, reason, agent, ts}`:
+- `$XDG_DATA_HOME/agent-memory/links.jsonl`, an append-only log of `{op, src, dst, relation, reason, agent, ts}` with an additional `review_id` for accepted proposals.
 
 ```bash
 agent-memory-bridge link claude:global/deploy_notes neutral:2026-10-21-ci-rules \
@@ -308,7 +397,7 @@ CLI `read` and MCP `read_memory` prepend a `[memory-status]` JSON warning for no
 
 A reason is required, both ids must exist, and nothing is linked automatically: similarity and model suggestions only ever propose. MCP clients get the same through `link_memories`, `unlink_memories` and `record_memory(links=…)`.
 
-Every `record_memory` call checks the new note against the graph after writing it (never blocking it, 2 s at most, `AMB_GRAPH_CHECK_TIMEOUT`) and returns what to act on: orphan with notes to link, unlinked near-duplicates, dead links.
+After a note is indexed, a graph check reports orphans, unlinked near-duplicates and dead links. Its timeout defaults to 2 seconds (`AMB_GRAPH_CHECK_TIMEOUT`). The separate [review scan](#assisted-review) can queue suggestions without creating any critical links.
 
 Claude Code writes its memory itself, so the same check runs as a hook. In `~/.claude/settings.json`:
 
@@ -404,7 +493,7 @@ bash scripts/install_symlinks.sh --apply
 
 - Search is line-based text/regex matching, not semantic search. It is fast and predictable at personal scale, not designed for very large corpora.
 - Claude Code and Codex memory layouts are internal formats; a vendor release can change them and break discovery until the bridge is updated.
-- Native stores are read-only through the bridge by design. It writes only to the neutral store (notes, `INDEX.md`, `links.jsonl`) and to the memory graph's page, state and config paths.
+- Native stores are read-only through the bridge by design. It writes only to the neutral store (`notes/`, `drafts/`, `INDEX.md`, `reviews.jsonl`, `links.jsonl` and locks) and to the memory graph's page, state and config paths.
 - Memory graph: note similarity (inferred edges, near-duplicates, link suggestions, gap distance) is TF-IDF word overlap, not semantic. Communities come from label propagation, which tends to merge clusters, so health can read "biased" on a store with one dense topic.
 - Most neutral notes and all Codex summaries were written without links, so a federated store starts with many unlinked notes. Orphans are counted for Claude Code and neutral notes only; `graph check` suggests what to link, and linking stays a deliberate act.
 
