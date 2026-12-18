@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import json
+from math import fsum
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
@@ -109,7 +110,8 @@ def usage(calls, ids, n):
     questions = [r for r in selected if r["id"].endswith("-question")]
     return [len(selected) * n, len(selected) + (n - 1) * len(questions),
             *[round(v, 2) for metric in ("tokens", "seconds")
-              for total, q in [(sum(cost(r, metric) for r in selected), sum(cost(r, metric) for r in questions))]
+              for aggregate in [fsum if metric == "seconds" else sum]
+              for total, q in [(aggregate(cost(r, metric) for r in selected), aggregate(cost(r, metric) for r in questions))]
               for v in (n * total, total + (n - 1) * q)]]
 
 

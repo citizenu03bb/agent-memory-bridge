@@ -1,6 +1,7 @@
 """Model-free paired evaluation of explicit temporal abstention."""
 import argparse
 import json
+from math import fsum
 from pathlib import Path
 
 from . import properties_report as ref
@@ -50,7 +51,7 @@ def report(data):
             for i, arm in enumerate(("gloss", "rule")):
                 rows = [pair[i] for pair in selected]
                 costs.append([lang, cohort, arm, len(rows), sum(r["stop"] == "length" for r in rows),
-                              *[round(sum(r[k] for r in rows), 2)
+                              *[round((fsum if k == "seconds" else sum)(r[k] for r in rows), 2)
                                 for k in ("input_tokens", "output_tokens", "seconds")]])
             for ambiguous, label in ((False, "specific"), (True, "ambiguous")):
                 group = [(a, b) for a, b in selected if (a["prop"] == "unknown") == ambiguous]

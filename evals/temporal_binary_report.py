@@ -1,6 +1,7 @@
 """Offline gate scoring and conditional replay of both prior extractors."""
 import argparse
 import json
+from math import fsum
 from pathlib import Path
 
 from . import properties_report as ref
@@ -78,9 +79,10 @@ def costs(rows, arm):
     kept = [r[arm] for r in rows if r["decision"] is True]
     result = [len(gates), len(kept)]
     for key in ("input_tokens", "output_tokens", "seconds"):
-        direct = sum(r[key] for r in baseline)
-        overhead = sum(r[key] for r in gates)
-        total = overhead + sum(r[key] for r in kept)
+        aggregate = fsum if key == "seconds" else sum
+        direct = aggregate(r[key] for r in baseline)
+        overhead = aggregate(r[key] for r in gates)
+        total = overhead + aggregate(r[key] for r in kept)
         result.extend(round(x, 2) for x in (direct, overhead, total, total - direct))
     return result
 
