@@ -45,21 +45,28 @@ def canonical(note_id: str, ids: Optional[Dict[str, str]] = None) -> str:
     return ids[note_id]
 
 
-def _read_log() -> List[dict]:
+def _read_log(*, strict=False) -> List[dict]:
     p = links_path()
     if not p.exists():
         return []
     out = []
-    for line in p.read_text(encoding="utf-8").splitlines():
+    content = p.read_text(encoding="utf-8")
+    if strict and content and not content.endswith("\n"):
+        raise ValueError("Incomplete links journal")
+    for line in content.split("\n"):
         line = line.strip()
         if not line:
             continue
         try:
             rec = json.loads(line)
         except ValueError:
+            if strict:
+                raise ValueError("Invalid links journal")
             continue
         if isinstance(rec, dict) and all(isinstance(rec.get(k), str) and rec[k] for k in ("src", "dst")):
             out.append(rec)
+        elif strict:
+            raise ValueError("Invalid links journal")
     return out
 
 
@@ -93,14 +100,16 @@ class _Locked:
         os.close(self.fd)
 
 
-def _append(rec: dict) -> None:
+def _append(rec: dict, *, path=None) -> None:
     """Append one record as a single write (callers hold _Locked)."""
-    p = links_path()
+    p = path or links_path()
     p.parent.mkdir(parents=True, exist_ok=True)
     line = json.dumps(rec, ensure_ascii=False) + "\n"
-    fd = os.open(str(p), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
+    fd = os.open(str(p), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600 if path else 0o644)
     try:
-        os.write(fd, line.encode("utf-8"))
+        data = line.encode("utf-8")
+        if os.write(fd, data) != len(data):
+            raise OSError("Incomplete journal write")
         os.fsync(fd)
     finally:
         os.close(fd)
@@ -126,14 +135,21 @@ def link(src: str, dst: str, reason: str, agent: str = "cli", relation: str = "r
     s, d = canonical(src, ids), canonical(dst, ids)
     if s == d:
         raise ValueError("Cannot link a memory to itself.")
+    with _Locked():
+        return _link_locked(s, d, reason, agent, relation)
+
+
+def _link_locked(s, d, reason, agent, relation, *, review_id=None):
+    """Call under _Locked with validated canonical endpoints and metadata."""
     rec = {"op": "link", "relation": relation, "src": s, "dst": d, "reason": reason, "agent": agent,
            "ts": datetime.now().astimezone().isoformat(timespec="seconds")}
-    with _Locked():                      # check and append atomically
-        existing = active_links()
-        if (s, d) in existing or (relation == "contradicts" and
-                                  existing.get((d, s), {}).get("relation") == relation):
-            raise ValueError(f"Already linked: {s} -> {d}.")
-        _append(rec)
+    if review_id is not None:
+        rec["review_id"] = review_id
+    existing = active_links()
+    if (s, d) in existing or (relation == "contradicts" and
+                              existing.get((d, s), {}).get("relation") == relation):
+        raise ValueError(f"Already linked: {s} -> {d}.")
+    _append(rec)
     return rec
 
 

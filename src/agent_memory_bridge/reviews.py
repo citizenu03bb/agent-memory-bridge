@@ -1,0 +1,157 @@
+"""Explicit, persistent review of R1 suggestions. No source notes are written.
+
+reviews.jsonl stores proposals, deferrals and rejections. An accepted decision
+is the link event itself, even after an explicit unlink. Both logs share the
+same writer lock. The queue contains no copies of note bodies.
+"""
+import hashlib
+import json
+from datetime import datetime
+
+from .graph import links
+from .graph.core import Graph
+from .obsolescence import detect_obsolescence
+
+_OPEN = ("pending", "deferred")
+_STATES = (*_OPEN, "rejected", "accepted", "stale")
+_RELATIONS = {"likely_supersedes": "supersedes", "possible_conflict": "contradicts"}
+
+
+def reviews_path():
+    return links.links_path().with_name("reviews.jsonl")
+
+
+def _identity(graph, src, dst):
+    # Both scan directions address the same pair of content revisions.
+    parts = [(key, hashlib.sha256(graph.nodes[key]["text"].encode()).hexdigest())
+             for key in sorted((src, dst))]
+    return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
+
+
+def _event(status, agent, **fields):
+    return dict(status=status, agent=agent, ts=datetime.now().astimezone().isoformat(), **fields)
+
+
+def _replay():
+    rows = {}
+    path = reviews_path()
+    if not path.exists():
+        return rows
+    with path.open(encoding="utf-8") as stream:
+        for i, line in enumerate(stream, 1):
+            try:
+                event = json.loads(line)
+                key = event["id"]
+                if not line.endswith("\n") or not all(isinstance(event[k], str) and event[k]
+                                                      for k in ("id", "status", "ts", "agent")):
+                    raise ValueError
+                if event["status"] == "pending" and key not in rows:
+                    if (event["kind"] not in (*_RELATIONS, "needs_context")
+                            or not all(isinstance(event[k], str) and event[k] for k in ("src", "dst"))
+                            or event["src"] == event["dst"]
+                            or event["focus"] not in (event["src"], event["dst"])
+                            or not isinstance(event["reasons"], list)):
+                        raise ValueError
+                    rows[key] = {**event, "history": [event]}
+                elif (event["status"] in ("deferred", "rejected") and key in rows
+                      and rows[key]["status"] in _OPEN and event["reason"]):
+                    rows[key]["status"] = event["status"]
+                    rows[key]["history"].append(event)
+                else:
+                    raise ValueError
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ValueError(f"Invalid review journal at line {i}") from exc
+    for link in links._read_log(strict=True):
+        key = link.get("review_id")
+        if link.get("op") == "link" and key in rows:
+            if (rows[key]["status"] not in _OPEN
+                    or {link["src"], link["dst"]} != {rows[key]["src"], rows[key]["dst"]}
+                    or link.get("relation") not in _RELATIONS.values()):
+                raise ValueError("Inconsistent review decision in links journal")
+            rows[key]["status"] = "accepted"
+            rows[key]["history"].append({**link, "status": "accepted"})
+    return rows
+
+
+def _current(graph, row):
+    src, dst = row["src"], row["dst"]
+    return (all(k in graph.nodes and graph.critical.resolve(k)["status"] == "active" for k in (src, dst))
+            and row["id"] == _identity(graph, src, dst))
+
+
+def enqueue_reviews(note_id: str, agent: str) -> list[dict]:
+    """Append only unseen versions. Repeating a scan never reopens a decision."""
+    agent = agent.strip().lower()
+    if not agent:
+        raise ValueError("Agent name cannot be empty.")
+    with links._Locked():
+        graph = Graph(source="all", strict=True)
+        focus = links.canonical(note_id)
+        if focus not in graph.nodes:
+            raise ValueError("Note outside review catalog")
+        rows = _replay()
+        created = []
+        for p in detect_obsolescence(graph, focus):
+            key = _identity(graph, p.src, p.dst)
+            if key in rows:
+                continue
+            event = _event("pending", agent, id=key, src=p.src, dst=p.dst,
+                           kind=p.kind, reasons=list(p.reasons), focus=focus)
+            links._append(event, path=reviews_path())
+            created.append(event)
+        return created
+
+
+def list_reviews(status: str | None = "pending") -> list[dict]:
+    """In proposal order. None includes terminal decisions and stale proposals."""
+    if status is not None and status not in _STATES:
+        raise ValueError("Unknown review status")
+    with links._Locked():
+        rows = _replay()
+        if any(row["status"] in _OPEN for row in rows.values()):
+            graph = Graph(source="all", strict=True)
+            for row in rows.values():
+                if row["status"] in _OPEN and not _current(graph, row):
+                    row["status"] = "stale"
+        return [r for r in rows.values() if status is None or r["status"] == status]
+
+
+def decide_review(review_id: str, decision: str, reason: str, agent: str, *,
+                  relation: str | None = None, replacement: str | None = None) -> dict:
+    """Accept, reject or defer. Explicitly identify a replacement for ambiguous pairs."""
+    if decision not in ("accept", "reject", "defer"):
+        raise ValueError("Expected accept, reject or defer")
+    reason, agent = links._clean(reason, agent)
+    with links._Locked():
+        row = _replay().get(review_id)
+        if not row or row["status"] not in _OPEN:
+            raise ValueError("Unknown or closed review")
+        graph = Graph(source="all", strict=True)
+        if not _current(graph, row):
+            raise ValueError("Stale review: recheck the notes and graph")
+        if decision != "accept":
+            if relation is not None or replacement is not None:
+                raise ValueError("Only acceptance can specify a link")
+            event = _event("rejected" if decision == "reject" else "deferred",
+                           agent, id=review_id, reason=reason)
+            links._append(event, path=reviews_path())
+            return event
+
+        src, dst = row["src"], row["dst"]
+        # Never trust a saved suggestion alone to authorize a graph mutation.
+        if not any((p.src, p.dst, p.kind) == (src, dst, row["kind"])
+                   for p in detect_obsolescence(graph, row["focus"])):
+            raise ValueError("Stale review: suggestion changed")
+        if relation is None:
+            relation = _RELATIONS.get(row["kind"])
+        if relation == "supersedes":
+            if replacement is None and row["kind"] == "likely_supersedes":
+                replacement = src
+            if replacement not in (src, dst):
+                raise ValueError("Identify the replacement by canonical ID")
+            if replacement == dst:
+                src, dst = dst, src
+        elif relation != "contradicts" or replacement is not None:
+            raise ValueError("Specify supersedes with a replacement or contradicts")
+        link = links._link_locked(src, dst, reason, agent, relation, review_id=review_id)
+        return {**link, "status": "accepted"}
