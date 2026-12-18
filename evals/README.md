@@ -38,6 +38,8 @@ The [public forum pilot](PUBLIC.md) checks standalone questions with two blind a
 
 [Optional incremental passage indexing](PREINDEX.md) replays the split extractor and adds a bilingual multi-fact stress test. See [quality, lifecycle and cost results](PREINDEX_RESULTS.md).
 
+[Sentence extraction](SENTENCES.md) compares whole passages and individual sentences with the same Qwen 4B prompts. See [field and decision results](SENTENCES_RESULTS.md).
+
 ## Reproduce
 
 ```sh

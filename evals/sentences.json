@@ -1,0 +1,1106 @@
+{
+  "jobs": [
+    {
+      "id": "05-en-negative-1",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Orion is 360 px high.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "03-fr-negative-1",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Boreal conserve les journaux 8 h.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "06-fr-positive-passage",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Draco dure 9 min. Lyra démarre toutes les 45 min.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "02-en-negative-1",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Atlas is 720 px high.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "03-en-positive-0",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Atlas keeps logs for 24 h.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "03-fr-positive-0",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Atlas conserve les journaux 24 h.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "06-fr-positive-0",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Draco dure 9 min.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "06-fr-negative-0",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Draco démarre toutes les 9 min.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "05-en-positive-passage",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Vega is 360 px high. Orion is 360 px wide.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "03-en-negative-1",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Boreal keeps logs for 8 h.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "02-en-positive-1",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Atlas is 720 px wide.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "05-en-negative-passage",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Vega is 360 px wide. Orion is 360 px high.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "04-fr-negative-1",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Atlas consomme 250 Wh d’énergie.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "05-fr-negative-1",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Orion mesure 360 px de haut.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "04-fr-negative-0",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Boreal fournit une puissance de 15 W.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "06-en-positive-1",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Lyra starts every 45 min.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "01-en-negative-1",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Boreal runs for 30 min.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "03-fr-positive-1",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Boreal publie les journaux avec 8 h de retard.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "06-en-negative-passage",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Draco starts every 9 min. Lyra runs for 45 min.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "01-fr-positive-0",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Atlas dure 12 min.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "04-fr-positive-1",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Atlas fournit une puissance de 250 W.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "02-en-negative-0",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Boreal is 480 px wide.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "06-fr-negative-1",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Lyra dure 45 min.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "03-fr-negative-0",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Atlas publie les journaux avec 24 h de retard.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "05-fr-positive-0",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Vega mesure 360 px de haut.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "04-en-positive-0",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Boreal uses 15 Wh of energy.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "01-en-positive-0",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Atlas runs for 12 min.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "05-fr-negative-0",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Vega mesure 360 px de large.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "04-en-positive-1",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Atlas delivers 250 W of power.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "06-en-negative-1",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Lyra runs for 45 min.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "03-en-negative-0",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Atlas publishes logs 24 h late.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "04-fr-positive-0",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Boreal consomme 15 Wh d’énergie.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "05-fr-shared-question",
+      "prompt": "Extrais l’entité, la propriété et l’unité demandées. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Quelle est la hauteur de Vega en px ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "04-en-negative-0",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Boreal delivers 15 W of power.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "06-en-positive-0",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Draco runs for 9 min.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "02-fr-positive-0",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Boreal mesure 480 px de haut.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "05-en-positive-1",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Orion is 360 px wide.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "05-fr-positive-1",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Orion mesure 360 px de large.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "05-en-shared-question",
+      "prompt": "Extract the requested entity, property and unit. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: What is the height of Vega in px?",
+      "contract": "en-question"
+    },
+    {
+      "id": "06-fr-shared-question",
+      "prompt": "Extrais l’entité, la propriété et l’unité demandées. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nQuestion: Quel intervalle en min sépare deux démarrages de Lyra ?",
+      "contract": "fr-question"
+    },
+    {
+      "id": "02-fr-positive-1",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Atlas mesure 720 px de large.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "06-en-shared-question",
+      "prompt": "Extract the requested entity, property and unit. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nQuestion: How many min separate two successive starts of Lyra?",
+      "contract": "en-question"
+    },
+    {
+      "id": "06-fr-negative-passage",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Draco démarre toutes les 9 min. Lyra dure 45 min.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "01-en-negative-0",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Atlas starts every 12 min.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "04-en-negative-1",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Atlas uses 250 Wh of energy.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "05-en-negative-0",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Vega is 360 px wide.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "01-fr-positive-1",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Boreal démarre toutes les 30 min.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "05-en-positive-0",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Vega is 360 px high.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "06-en-negative-0",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Draco starts every 9 min.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "05-fr-negative-passage",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Vega mesure 360 px de large. Orion mesure 360 px de haut.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "01-fr-negative-0",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Atlas démarre toutes les 12 min.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "06-fr-positive-1",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Lyra démarre toutes les 45 min.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "02-en-positive-0",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Boreal is 480 px high.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "02-fr-negative-0",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Boreal mesure 480 px de large.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "02-fr-negative-1",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Atlas mesure 720 px de haut.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "03-en-positive-1",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Boreal publishes logs 8 h late.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "06-en-positive-passage",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Draco runs for 9 min. Lyra starts every 45 min.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "01-en-positive-1",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit and the exact sentence containing the entity and value as quote. Do not convert. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: Boreal starts every 30 min.",
+      "contract": "en-passage"
+    },
+    {
+      "id": "01-fr-negative-1",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Boreal dure 30 min.",
+      "contract": "fr-passage"
+    },
+    {
+      "id": "05-fr-positive-passage",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine et la phrase exacte contenant l’entité et la valeur dans quote. Ne convertis pas. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Vega mesure 360 px de haut. Orion mesure 360 px de large.",
+      "contract": "fr-passage"
+    }
+  ],
+  "settings": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.23",
+    "options": {
+      "num_gpu": 0,
+      "num_ctx": 1024,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "data": "b012082c0405f064f4fcdd715a162e9332d5d4f6a49d073f293b9e95ed83cb00",
+    "schemas": {
+      "en-question": {
+        "type": "object",
+        "properties": {
+          "requested_property": {
+            "type": "string",
+            "enum": [
+              "browser",
+              "credential",
+              "delay",
+              "distance",
+              "duration",
+              "energy",
+              "frequency",
+              "height",
+              "interval",
+              "mass",
+              "power",
+              "price",
+              "retention",
+              "size",
+              "temperature",
+              "throughput",
+              "unknown",
+              "width"
+            ]
+          },
+          "requested_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          },
+          "entity": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "requested_property",
+          "requested_unit",
+          "entity"
+        ],
+        "additionalProperties": false
+      },
+      "en-passage": {
+        "type": "object",
+        "properties": {
+          "facts": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "properties": {
+                "observed_property": {
+                  "type": "string",
+                  "enum": [
+                    "browser",
+                    "credential",
+                    "delay",
+                    "distance",
+                    "duration",
+                    "energy",
+                    "frequency",
+                    "height",
+                    "interval",
+                    "mass",
+                    "power",
+                    "price",
+                    "retention",
+                    "size",
+                    "temperature",
+                    "throughput",
+                    "unknown",
+                    "width"
+                  ]
+                },
+                "observed_unit": {
+                  "type": "string",
+                  "enum": [
+                    "%",
+                    "EUR",
+                    "MB",
+                    "MB/s",
+                    "MHz",
+                    "W",
+                    "Wh",
+                    "h",
+                    "kB",
+                    "kB/s",
+                    "kW",
+                    "kWh",
+                    "kg",
+                    "km",
+                    "m",
+                    "min",
+                    "none",
+                    "pages",
+                    "pages/s",
+                    "px",
+                    "s",
+                    "unknown",
+                    "°C"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "entity": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "observed_property",
+                "observed_unit",
+                "quote",
+                "entity",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "facts"
+        ],
+        "additionalProperties": false
+      },
+      "fr-question": {
+        "type": "object",
+        "properties": {
+          "requested_property": {
+            "type": "string",
+            "enum": [
+              "authentification",
+              "conservation",
+              "distance",
+              "durée",
+              "débit",
+              "fréquence",
+              "hauteur",
+              "inconnu",
+              "intervalle",
+              "largeur",
+              "masse",
+              "navigateur",
+              "prix",
+              "puissance",
+              "retard",
+              "taille",
+              "température",
+              "énergie"
+            ]
+          },
+          "requested_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "EUR",
+              "MB",
+              "MB/s",
+              "MHz",
+              "W",
+              "Wh",
+              "h",
+              "kB",
+              "kB/s",
+              "kW",
+              "kWh",
+              "kg",
+              "km",
+              "m",
+              "min",
+              "none",
+              "pages",
+              "pages/s",
+              "px",
+              "s",
+              "unknown",
+              "°C"
+            ]
+          },
+          "entity": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "requested_property",
+          "requested_unit",
+          "entity"
+        ],
+        "additionalProperties": false
+      },
+      "fr-passage": {
+        "type": "object",
+        "properties": {
+          "facts": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "properties": {
+                "observed_property": {
+                  "type": "string",
+                  "enum": [
+                    "authentification",
+                    "conservation",
+                    "distance",
+                    "durée",
+                    "débit",
+                    "fréquence",
+                    "hauteur",
+                    "inconnu",
+                    "intervalle",
+                    "largeur",
+                    "masse",
+                    "navigateur",
+                    "prix",
+                    "puissance",
+                    "retard",
+                    "taille",
+                    "température",
+                    "énergie"
+                  ]
+                },
+                "observed_unit": {
+                  "type": "string",
+                  "enum": [
+                    "%",
+                    "EUR",
+                    "MB",
+                    "MB/s",
+                    "MHz",
+                    "W",
+                    "Wh",
+                    "h",
+                    "kB",
+                    "kB/s",
+                    "kW",
+                    "kWh",
+                    "kg",
+                    "km",
+                    "m",
+                    "min",
+                    "none",
+                    "pages",
+                    "pages/s",
+                    "px",
+                    "s",
+                    "unknown",
+                    "°C"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "entity": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "observed_property",
+                "observed_unit",
+                "quote",
+                "entity",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "facts"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "extension": "c5da1e456274ac318d3389c4aa077b869eb8493767f7e20445e70a0877328f71",
+    "prior": "0c08f78b38ccef03a7c9ad85c223814d4b9d9565abfec24eea54a7c51c8b3a41"
+  },
+  "fingerprint": "2906c851a041412bb3b54f69165a51c064fedf7685d556b3e7eaeaa2ebeebf1b",
+  "rows": [
+    {
+      "id": "05-en-negative-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"height\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Orion is 360 px high.\",\n      \"entity\": \"Orion\",\n      \"value\": \"360\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 72,
+      "seconds": 17.205
+    },
+    {
+      "id": "03-fr-negative-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"conservation\",\n      \"observed_unit\": \"h\",\n      \"quote\": \"Boreal conserve les journaux 8 h.\",\n      \"entity\": \"Boreal\",\n      \"value\": \"8\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 174,
+      "output_tokens": 69,
+      "seconds": 16.293
+    },
+    {
+      "id": "06-fr-positive-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"durée\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Draco dure 9 min.\",\n      \"entity\": \"Draco\",\n      \"value\": \"9\"\n    },\n    {\n      \"observed_property\": \"fréquence\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Lyra démarre toutes les 45 min.\",\n      \"entity\": \"Lyra\",\n      \"value\": \"45\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 182,
+      "output_tokens": 129,
+      "seconds": 20.535
+    },
+    {
+      "id": "02-en-negative-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"height\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Atlas is 720 px high.\",\n      \"entity\": \"Atlas\",\n      \"value\": \"720\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 66,
+      "seconds": 9.614
+    },
+    {
+      "id": "03-en-positive-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"retention\",\n      \"observed_unit\": \"none\",\n      \"quote\": \"Atlas keeps logs for 24 h.\",\n      \"entity\": \"24\",\n      \"value\": \"24\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 71,
+      "seconds": 10.983
+    },
+    {
+      "id": "03-fr-positive-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"conservation\",\n      \"observed_unit\": \"unknown\",\n      \"quote\": \"Atlas conserve les journaux 24 h.\",\n      \"entity\": \"Atlas\",\n      \"value\": \"24 h\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 174,
+      "output_tokens": 70,
+      "seconds": 11.329
+    },
+    {
+      "id": "06-fr-positive-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"durée\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Draco dure 9 min.\",\n      \"entity\": \"Draco\",\n      \"value\": \"9\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 170,
+      "output_tokens": 68,
+      "seconds": 11.359
+    },
+    {
+      "id": "06-fr-negative-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"fréquence\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Draco démarre toutes les 9 min.\",\n      \"entity\": \"Draco\",\n      \"value\": \"9\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 173,
+      "output_tokens": 70,
+      "seconds": 11.56
+    },
+    {
+      "id": "05-en-positive-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"height\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Vega is 360 px high.\",\n      \"entity\": \"Vega\",\n      \"value\": \"360\"\n    },\n    {\n      \"observed_property\": \"width\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Orion is 360 px wide.\",\n      \"entity\": \"Orion\",\n      \"value\": \"360\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 117,
+      "output_tokens": 119,
+      "seconds": 19.15
+    },
+    {
+      "id": "03-en-negative-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"retention\",\n      \"observed_unit\": \"h\",\n      \"quote\": \"Boreal keeps logs for 8 h.\",\n      \"entity\": \"8\",\n      \"value\": \"8\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 69,
+      "seconds": 12.198
+    },
+    {
+      "id": "02-en-positive-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"width\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Atlas is 720 px wide.\",\n      \"entity\": \"Atlas\",\n      \"value\": \"720\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 70,
+      "seconds": 12.746
+    },
+    {
+      "id": "05-en-negative-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"width\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Vega is 360 px wide.\",\n      \"entity\": \"Vega\",\n      \"value\": \"360\"\n    },\n    {\n      \"observed_property\": \"height\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Orion is 360 px high.\",\n      \"entity\": \"Orion\",\n      \"value\": \"360\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 117,
+      "output_tokens": 129,
+      "seconds": 21.754
+    },
+    {
+      "id": "04-fr-negative-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"énergie\",\n      \"observed_unit\": \"Wh\",\n      \"quote\": \"Atlas consomme 250 Wh d’énergie.\",\n      \"entity\": \"Atlas\",\n      \"value\": \"250\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 176,
+      "output_tokens": 71,
+      "seconds": 12.601
+    },
+    {
+      "id": "05-fr-negative-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"hauteur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Orion mesure 360 px de haut.\",\n      \"entity\": \"Orion\",\n      \"value\": \"360\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 173,
+      "output_tokens": 71,
+      "seconds": 11.278
+    },
+    {
+      "id": "04-fr-negative-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"puissance\",\n      \"observed_unit\": \"W\",\n      \"quote\": \"Boreal fournit une puissance de 15 W.\",\n      \"entity\": \"Boreal\",\n      \"value\": \"15\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 176,
+      "output_tokens": 74,
+      "seconds": 8.664
+    },
+    {
+      "id": "06-en-positive-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"interval\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Lyra starts every 45 min.\",\n      \"entity\": \"45\",\n      \"value\": \"45\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 66,
+      "seconds": 7.241
+    },
+    {
+      "id": "01-en-negative-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Boreal runs for 30 min.\",\n      \"entity\": \"30\",\n      \"value\": \"30\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 66,
+      "seconds": 7.33
+    },
+    {
+      "id": "03-fr-positive-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"retard\",\n      \"observed_unit\": \"h\",\n      \"quote\": \"Boreal publie les journaux avec 8 h de retard.\",\n      \"entity\": \"Boreal\",\n      \"value\": \"8 h\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 178,
+      "output_tokens": 75,
+      "seconds": 10.029
+    },
+    {
+      "id": "06-en-negative-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"interval\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Draco starts every 9 min.\",\n      \"entity\": \"9\",\n      \"value\": \"9\"\n    },\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Lyra runs for 45 min.\",\n      \"entity\": \"45\",\n      \"value\": \"45\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 115,
+      "output_tokens": 112,
+      "seconds": 15.565
+    },
+    {
+      "id": "01-fr-positive-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"durée\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Atlas dure 12 min.\",\n      \"entity\": \"Atlas\",\n      \"value\": \"12\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 171,
+      "output_tokens": 66,
+      "seconds": 8.013
+    },
+    {
+      "id": "04-fr-positive-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"puissance\",\n      \"observed_unit\": \"W\",\n      \"quote\": \"Atlas fournit une puissance de 250 W.\",\n      \"entity\": \"Atlas\",\n      \"value\": \"250\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 176,
+      "output_tokens": 72,
+      "seconds": 8.785
+    },
+    {
+      "id": "02-en-negative-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"width\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Boreal is 480 px wide.\",\n      \"entity\": \"Boreal\",\n      \"value\": \"480\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 109,
+      "output_tokens": 68,
+      "seconds": 7.484
+    },
+    {
+      "id": "06-fr-negative-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"durée\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Lyra dure 45 min.\",\n      \"entity\": \"Lyra\",\n      \"value\": \"45\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 172,
+      "output_tokens": 70,
+      "seconds": 8.074
+    },
+    {
+      "id": "03-fr-negative-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"retard\",\n      \"observed_unit\": \"none\",\n      \"quote\": \"Atlas publie les journaux avec 24 h de retard.\",\n      \"entity\": \"Atlas\",\n      \"value\": \"24 h\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 178,
+      "output_tokens": 75,
+      "seconds": 8.666
+    },
+    {
+      "id": "05-fr-positive-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"hauteur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Vega mesure 360 px de haut.\",\n      \"entity\": \"Vega\",\n      \"value\": \"360\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 173,
+      "output_tokens": 71,
+      "seconds": 7.964
+    },
+    {
+      "id": "04-en-positive-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"energy\",\n      \"observed_unit\": \"Wh\",\n      \"quote\": \"Boreal uses 15 Wh of energy.\",\n      \"entity\": \"15\",\n      \"value\": \"15\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 109,
+      "output_tokens": 69,
+      "seconds": 7.616
+    },
+    {
+      "id": "01-en-positive-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Atlas runs for 12 min.\",\n      \"entity\": \"12\",\n      \"value\": \"12\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 107,
+      "output_tokens": 68,
+      "seconds": 7.571
+    },
+    {
+      "id": "05-fr-negative-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"largeur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Vega mesure 360 px de large.\",\n      \"entity\": \"Vega\",\n      \"value\": \"360\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 173,
+      "output_tokens": 71,
+      "seconds": 7.837
+    },
+    {
+      "id": "04-en-positive-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"power\",\n      \"observed_unit\": \"W\",\n      \"quote\": \"Atlas delivers 250 W of power.\",\n      \"entity\": \"power\",\n      \"value\": \"250\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 109,
+      "output_tokens": 66,
+      "seconds": 7.29
+    },
+    {
+      "id": "06-en-negative-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Lyra runs for 45 min.\",\n      \"entity\": \"45\",\n      \"value\": \"45\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 66,
+      "seconds": 7.317
+    },
+    {
+      "id": "03-en-negative-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"delay\",\n      \"observed_unit\": \"h\",\n      \"quote\": \"Atlas publishes logs 24 h late.\",\n      \"entity\": \"24\",\n      \"value\": \"24\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 63,
+      "seconds": 6.953
+    },
+    {
+      "id": "04-fr-positive-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"énergie\",\n      \"observed_unit\": \"Wh\",\n      \"quote\": \"Boreal consomme 15 Wh d’énergie.\",\n      \"entity\": \"Boreal\",\n      \"value\": \"15\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 176,
+      "output_tokens": 74,
+      "seconds": 8.404
+    },
+    {
+      "id": "05-fr-shared-question",
+      "response": "{\n  \"requested_property\": \"hauteur\",\n  \"requested_unit\": \"px\",\n  \"entity\": \"Vega\"\n}",
+      "stop": "stop",
+      "input_tokens": 134,
+      "output_tokens": 34,
+      "seconds": 6.961
+    },
+    {
+      "id": "04-en-negative-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"power\",\n      \"observed_unit\": \"W\",\n      \"quote\": \"Boreal delivers 15 W of power.\",\n      \"entity\": \"power\",\n      \"value\": \"15\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 109,
+      "output_tokens": 65,
+      "seconds": 7.175
+    },
+    {
+      "id": "06-en-positive-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Draco runs for 9 min.\",\n      \"entity\": \"9\",\n      \"value\": \"9\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 106,
+      "output_tokens": 65,
+      "seconds": 7.15
+    },
+    {
+      "id": "02-fr-positive-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"hauteur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Boreal mesure 480 px de haut.\",\n      \"entity\": \"Boreal\",\n      \"value\": \"480\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 174,
+      "output_tokens": 73,
+      "seconds": 8.172
+    },
+    {
+      "id": "05-en-positive-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"width\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Orion is 360 px wide.\",\n      \"entity\": \"Orion\",\n      \"value\": \"360\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 70,
+      "seconds": 7.699
+    },
+    {
+      "id": "05-fr-positive-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"largeur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Orion mesure 360 px de large.\",\n      \"entity\": \"Orion\",\n      \"value\": \"360\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 173,
+      "output_tokens": 71,
+      "seconds": 7.992
+    },
+    {
+      "id": "05-en-shared-question",
+      "response": "{\n  \"requested_property\": \"height\",\n  \"requested_unit\": \"px\",\n  \"entity\": \"Vega\"\n}",
+      "stop": "stop",
+      "input_tokens": 81,
+      "output_tokens": 27,
+      "seconds": 4.819
+    },
+    {
+      "id": "06-fr-shared-question",
+      "response": "{\n  \"requested_property\": \"intervalle\",\n  \"requested_unit\": \"min\",\n  \"entity\": \"Lyra\"\n}",
+      "stop": "stop",
+      "input_tokens": 139,
+      "output_tokens": 35,
+      "seconds": 4.278
+    },
+    {
+      "id": "02-fr-positive-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"largeur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Atlas mesure 720 px de large.\",\n      \"entity\": \"Atlas\",\n      \"value\": \"720\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 173,
+      "output_tokens": 69,
+      "seconds": 8.048
+    },
+    {
+      "id": "06-en-shared-question",
+      "response": "{\n  \"requested_property\": \"interval\",\n  \"requested_unit\": \"min\",\n  \"entity\": \"Lyra\"\n}",
+      "stop": "stop",
+      "input_tokens": 83,
+      "output_tokens": 27,
+      "seconds": 3.172
+    },
+    {
+      "id": "06-fr-negative-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"fréquence\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Draco démarre toutes les 9 min.\",\n      \"entity\": \"Draco\",\n      \"value\": \"9\"\n    },\n    {\n      \"observed_property\": \"durée\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Lyra dure 45 min.\",\n      \"entity\": \"Lyra\",\n      \"value\": \"45\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 182,
+      "output_tokens": 125,
+      "seconds": 13.944
+    },
+    {
+      "id": "01-en-negative-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"interval\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Atlas starts every 12 min.\",\n      \"entity\": \"12\",\n      \"value\": \"12\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 107,
+      "output_tokens": 65,
+      "seconds": 8.194
+    },
+    {
+      "id": "04-en-negative-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"energy\",\n      \"observed_unit\": \"Wh\",\n      \"quote\": \"Atlas uses 250 Wh of energy.\",\n      \"entity\": \"250\",\n      \"value\": \"250\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 109,
+      "output_tokens": 73,
+      "seconds": 8.997
+    },
+    {
+      "id": "05-en-negative-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"width\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Vega is 360 px wide.\",\n      \"entity\": \"Vega\",\n      \"value\": \"360\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 72,
+      "seconds": 7.908
+    },
+    {
+      "id": "01-fr-positive-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"fréquence\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Boreal démarre toutes les 30 min.\",\n      \"entity\": \"Boreal\",\n      \"value\": \"30\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 175,
+      "output_tokens": 72,
+      "seconds": 8.063
+    },
+    {
+      "id": "05-en-positive-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"height\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Vega is 360 px high.\",\n      \"entity\": \"Vega\",\n      \"value\": \"360\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 68,
+      "seconds": 7.309
+    },
+    {
+      "id": "06-en-negative-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"interval\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Draco starts every 9 min.\",\n      \"entity\": \"9\",\n      \"value\": \"9\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 106,
+      "output_tokens": 67,
+      "seconds": 7.422
+    },
+    {
+      "id": "05-fr-negative-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"largeur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Vega mesure 360 px de large.\",\n      \"entity\": \"Vega\",\n      \"value\": \"360\"\n    },\n    {\n      \"observed_property\": \"hauteur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Orion mesure 360 px de haut.\",\n      \"entity\": \"Orion\",\n      \"value\": \"360\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 183,
+      "output_tokens": 133,
+      "seconds": 14.606
+    },
+    {
+      "id": "01-fr-negative-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"fréquence\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Atlas démarre toutes les 12 min.\",\n      \"entity\": \"Atlas\",\n      \"value\": \"12\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 174,
+      "output_tokens": 70,
+      "seconds": 7.838
+    },
+    {
+      "id": "06-fr-positive-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"fréquence\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Lyra démarre toutes les 45 min.\",\n      \"entity\": \"Lyra\",\n      \"value\": \"45\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 175,
+      "output_tokens": 72,
+      "seconds": 8.069
+    },
+    {
+      "id": "02-en-positive-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"height\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Boreal is 480 px high.\",\n      \"entity\": \"Boreal\",\n      \"value\": \"480\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 109,
+      "output_tokens": 70,
+      "seconds": 7.755
+    },
+    {
+      "id": "02-fr-negative-0",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"largeur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Boreal mesure 480 px de large.\",\n      \"entity\": \"Boreal\",\n      \"value\": \"480\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 174,
+      "output_tokens": 71,
+      "seconds": 7.917
+    },
+    {
+      "id": "02-fr-negative-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"hauteur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Atlas mesure 720 px de haut.\",\n      \"entity\": \"Atlas\",\n      \"value\": \"720\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 173,
+      "output_tokens": 69,
+      "seconds": 7.757
+    },
+    {
+      "id": "03-en-positive-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"delay\",\n      \"observed_unit\": \"h\",\n      \"quote\": \"Boreal publishes logs 8 h late.\",\n      \"entity\": \"8\",\n      \"value\": \"8\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 66,
+      "seconds": 7.251
+    },
+    {
+      "id": "06-en-positive-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Draco runs for 9 min.\",\n      \"entity\": \"9\",\n      \"value\": \"9\"\n    },\n    {\n      \"observed_property\": \"interval\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Lyra starts every 45 min.\",\n      \"entity\": \"45\",\n      \"value\": \"45\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 115,
+      "output_tokens": 112,
+      "seconds": 12.644
+    },
+    {
+      "id": "01-en-positive-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"interval\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Boreal starts every 30 min.\",\n      \"entity\": \"30\",\n      \"value\": \"30\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 108,
+      "output_tokens": 66,
+      "seconds": 7.442
+    },
+    {
+      "id": "01-fr-negative-1",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"durée\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Boreal dure 30 min.\",\n      \"entity\": \"Boreal\",\n      \"value\": \"30\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 172,
+      "output_tokens": 70,
+      "seconds": 8.236
+    },
+    {
+      "id": "05-fr-positive-passage",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"hauteur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Vega mesure 360 px de haut.\",\n      \"entity\": \"Vega\",\n      \"value\": \"360\"\n    },\n    {\n      \"observed_property\": \"largeur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Orion mesure 36\",\n      \"entity\": \"Orion\",\n      \"value\": \"360\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 183,
+      "output_tokens": 129,
+      "seconds": 15.216
+    }
+  ]
+}

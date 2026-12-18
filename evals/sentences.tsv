@@ -1,0 +1,3 @@
+id	asked	other	unit	value	en_question	en_positive	en_negative	fr_question	fr_positive	fr_negative
+05	height	width	px	360	What is the height of Vega in px?	Vega is 360 px high. Orion is 360 px wide.	Vega is 360 px wide. Orion is 360 px high.	Quelle est la hauteur de Vega en px ?	Vega mesure 360 px de haut. Orion mesure 360 px de large.	Vega mesure 360 px de large. Orion mesure 360 px de haut.
+06	interval	duration	min	45	How many min separate two successive starts of Lyra?	Draco runs for 9 min. Lyra starts every 45 min.	Draco starts every 9 min. Lyra runs for 45 min.	Quel intervalle en min sépare deux démarrages de Lyra ?	Draco dure 9 min. Lyra démarre toutes les 45 min.	Draco démarre toutes les 9 min. Lyra dure 45 min.
