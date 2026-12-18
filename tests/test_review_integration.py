@@ -56,7 +56,8 @@ def test_only_current_pending_reviews(old, decision):
     elif decision == "delete":
         old.unlink()
     else:
-        reviews.decide_review(row["id"], decision, "read both", "tester")
+        reviews.decide_review(row["id"], decision, "read both", "tester",
+                              evidence=None if decision == "defer" else "file:gateway.conf#1")
     data = view()
     assert "pending_reviews" not in data and "review_ids" not in data
     assert bool(links.active_links()) == (decision == "accept")
@@ -143,7 +144,7 @@ def test_deferred_review_stays_visible(old):
     compact = {k: v for k, v in data.items() if k != "deferred_reviews"}
     budget = len(json.dumps(compact, ensure_ascii=False, separators=(",", ":")).encode()) + 1
     assert view(budget=budget) == compact   # dropped before any entry
-    reviews.decide_review(row["id"], "reject", "different hosts", "tester")
+    reviews.decide_review(row["id"], "reject", "different hosts", "tester", evidence="user:hosts differ")
     assert "deferred_reviews" not in view() and not links.active_links()
 
 

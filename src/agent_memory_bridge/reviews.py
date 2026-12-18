@@ -121,12 +121,38 @@ def list_reviews(status: str | None = "pending") -> list[dict]:
         return [r for r in rows.values() if status is None or r["status"] == status]
 
 
+def decision_evidence(evidence: str | None, required: bool) -> str | None:
+    """What the decider checked. Same formats as record, plus an observed command."""
+    if evidence is None or not str(evidence).strip():
+        if required:
+            raise ValueError("Accepting or rejecting a review needs evidence of what you checked: "
+                             "'file:<path>#<line>', 'commit:<hash>', 'cmd:<command> -> <observed result>' "
+                             "or 'user:<instruction>'. Without one, defer.")
+        return None
+    evidence = " ".join(str(evidence).split())
+    if len(evidence) > links.MAX_REASON:
+        raise ValueError(f"Evidence is too long ({len(evidence)} > {links.MAX_REASON} characters).")
+    if evidence.startswith("cmd:"):
+        command, _, observed = evidence[4:].partition("->")
+        if not command.strip() or not observed.strip():
+            raise ValueError("'cmd:' evidence needs the command and what it showed: 'cmd:<command> -> <result>'.")
+        return f"cmd:{command.strip()} -> {observed.strip()}"
+    from .core import validate_evidence
+    try:
+        return validate_evidence(evidence)
+    except ValueError:
+        raise ValueError("Unrecognized evidence. Use 'file:<path>#<line>', 'commit:<hash>', "
+                         "'cmd:<command> -> <result>' or 'user:<instruction>'.") from None
+
+
 def decide_review(review_id: str, decision: str, reason: str, agent: str, *,
+                  evidence: str | None = None,
                   relation: str | None = None, replacement: str | None = None) -> dict:
     """Accept, reject or defer. Explicitly identify a replacement for ambiguous pairs."""
     if decision not in ("accept", "reject", "defer"):
         raise ValueError("Expected accept, reject or defer")
     reason, agent = links._clean(reason, agent)
+    evidence = decision_evidence(evidence, required=decision != "defer")
     with links._Locked():
         row = _replay().get(review_id)
         if not row or row["status"] not in _OPEN:
@@ -138,7 +164,7 @@ def decide_review(review_id: str, decision: str, reason: str, agent: str, *,
             if relation is not None or replacement is not None:
                 raise ValueError("Only acceptance can specify a link")
             event = _event("rejected" if decision == "reject" else "deferred",
-                           agent, id=review_id, reason=reason)
+                           agent, id=review_id, reason=reason, **({"evidence": evidence} if evidence else {}))
             links._append(event, path=reviews_path())
             return event
 
@@ -158,7 +184,7 @@ def decide_review(review_id: str, decision: str, reason: str, agent: str, *,
                 src, dst = dst, src
         elif relation != "contradicts" or replacement is not None:
             raise ValueError("Specify supersedes with a replacement or contradicts")
-        link = links._link_locked(src, dst, reason, agent, relation, review_id=review_id)
+        link = links._link_locked(src, dst, reason, agent, relation, review_id=review_id, evidence=evidence)
         return {**link, "status": "accepted"}
 
 

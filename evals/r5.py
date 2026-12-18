@@ -92,7 +92,8 @@ def decide(row, gold, ids, counts):
             else:
                 counts["override"] += row["kind"] != r1.CONFLICT
             break
-    event = reviews.decide_review(key, decision, "Fixture reference", "reviewer", **args)
+    event = reviews.decide_review(key, decision, "Fixture reference", "reviewer",
+                                  evidence="user:fixture reference annotation", **args)
     counts[decision] += 1
     counts["review_bytes"] += payload + size(event)
 

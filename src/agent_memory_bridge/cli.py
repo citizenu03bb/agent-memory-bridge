@@ -103,6 +103,8 @@ def build_parser() -> argparse.ArgumentParser:
         decision.add_argument("review_id")
         decision.add_argument("--reason", required=True)
         decision.add_argument("--agent", default="cli")
+        decision.add_argument("--evidence", help="What you checked: file:<path>#<line>, commit:<hash>, "
+                              "'cmd:<command> -> <result>' or user:<instruction>. Required unless defer.")
         if action == "accept":
             decision.add_argument("--relation", choices=("supersedes", "contradicts"),
                                   help="Defaults to suggested link. Required for needs_context.")
@@ -203,6 +205,7 @@ def main(argv: List[str] = None) -> int:
                 result = reviews.get_review(args.review_id)
             else:
                 result = reviews.decide_review(args.review_id, args.action, args.reason, args.agent,
+                                               evidence=args.evidence,
                                                relation=getattr(args, "relation", None),
                                                replacement=getattr(args, "replacement", None))
             print(json.dumps(result, ensure_ascii=False))

@@ -174,12 +174,14 @@ def link(src: str, dst: str, reason: str, agent: str = "cli", relation: str = "r
         return _link_locked(s, d, reason, agent, relation)
 
 
-def _link_locked(s, d, reason, agent, relation, *, review_id=None):
+def _link_locked(s, d, reason, agent, relation, *, review_id=None, evidence=None):
     """Call under _Locked with validated canonical endpoints and metadata."""
     rec = {"op": "link", "relation": relation, "src": s, "dst": d, "reason": reason, "agent": agent,
            "ts": datetime.now().astimezone().isoformat(timespec="seconds")}
     if review_id is not None:
         rec["review_id"] = review_id
+    if evidence is not None:
+        rec["evidence"] = evidence
     existing = active_links()
     if (s, d) in existing or (relation == "contradicts" and
                               existing.get((d, s), {}).get("relation") == relation):

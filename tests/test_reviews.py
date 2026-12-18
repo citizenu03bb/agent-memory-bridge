@@ -28,6 +28,8 @@ def enqueue():
 
 
 def decide(key, decision="accept", **kwargs):
+    if decision != "defer":
+        kwargs.setdefault("evidence", "cmd:grep port gateway.conf -> 8443")
     return r.decide_review(key, decision, "  Checked   sources ", " Pat ", **kwargs)
 
 
@@ -236,10 +238,14 @@ def test_cli_lifecycle(pair, capsys):
     cli(capsys, "defer", key, "--reason", "Vérifier")
     assert cli(capsys, "list")["total"] == 0
     assert cli(capsys, "list", "--status", "deferred")["total"] == 1
-    cli(capsys, "reject", key, "--reason", "Separate contexts")
+    from agent_memory_bridge.cli import main
+    assert main(["review", "reject", key, "--reason", "Separate contexts"]) == 1
+    assert "needs evidence" in capsys.readouterr().err
+    cli(capsys, "reject", key, "--reason", "Separate contexts", "--evidence", "file:regions.md#3")
     row = cli(capsys, "show", key)
     assert row["status"] == "rejected" and row["history"][1]["reason"] == "Vérifier"
     assert row["agent"] == "reader" and row["history"][-1]["agent"] == "cli"
+    assert row["history"][-1]["evidence"] == "file:regions.md#3"
     assert not links.active_links()
 
 
@@ -272,7 +278,7 @@ def test_cli_errors_and_ambiguous_direction(pair, capsys):
     capsys.readouterr()
     assert not links.active_links()
     event = cli(capsys, "accept", key, "--reason", "Old value verified",
-                "--relation", "supersedes", "--replacement", A)
+                "--relation", "supersedes", "--replacement", A, "--evidence", "user:443 was rolled back")
     assert event["src"] == A and event["dst"] == B and event["review_id"] == key
 
 
@@ -294,8 +300,12 @@ async def test_mcp_cli_interop(pair, capsys):
     assert not links.active_links()
     assert await call("get_review", review_id=key) == cli(capsys, "show", key)
     args["reason"] = "Verified port change"
+    with pytest.raises(ToolError, match="needs evidence"):
+        await call("decide_review", **args, decision="accept")
+    args["evidence"] = "cmd:grep port gateway.conf -> 8443"
     event = await call("decide_review", **args, decision="accept")
     assert event["relation"] == "supersedes" and links.memory_status(A)["current"] == B
+    assert event["evidence"] == "cmd:grep port gateway.conf -> 8443"
     assert cli(capsys, "list", "--status", "accepted")["items"][0]["id"] == key
     with pytest.raises(ToolError, match="closed"):
         await call("decide_review", **args, decision="reject")
@@ -316,3 +326,16 @@ async def test_mcp_stale_and_errors(pair):
     result = await app.call_tool("list_reviews", {"status": "stale", "node": A})
     assert json.loads(result.content[0].text)["items"][0]["id"] == key
     assert not links.active_links()
+
+
+@pytest.mark.parametrize("evidence,error", [
+    (None, "needs evidence"), ("   ", "needs evidence"), ("looked at it", "Unrecognized"),
+    ("cmd:gh repo view", "what it showed"), ("cmd: -> PRIVATE", "what it showed"),
+    ("file:conf.yaml", "Unrecognized")])
+def test_accept_and_reject_require_checkable_evidence(pair, evidence, error):
+    key = enqueue()
+    for decision in ("accept", "reject"):
+        with pytest.raises(ValueError, match=error):
+            r.decide_review(key, decision, "checked", "pi", evidence=evidence)
+    assert r.list_reviews()[0]["id"] == key and not links.active_links()
+    assert r.decide_review(key, "defer", "awaiting logs", "pi")["status"] == "deferred"

@@ -163,15 +163,18 @@ def get_review(review_id: str) -> str:
 
 
 @app.tool(name="decide_review", description="Any agent may decide with evidence: read both sources, check the claim against "
-          "its source of truth (config, git, service) and cite that check in reason; otherwise defer. "
+          "its source of truth (config, git, service) and pass that check as evidence (file:<path>#<line>, "
+          "commit:<hash>, 'cmd:<command> -> <result>' or user:<instruction>); required to accept or reject, "
+          "otherwise defer. "
           "Accept supersedes only if the old note holds no fact that is still true: briefs then quote the successor. "
           "Only accept creates a link. Defaults to supersedes (src replaces dst) for likely_supersedes "
           "or contradicts for possible_conflict. For needs_context specify relation. For supersedes "
           "supply the replacement canonical ID unless likely_supersedes.")
 def decide_review(review_id: str, decision: Literal["accept", "reject", "defer"], reason: str, agent: str,
+                  evidence: Optional[str] = None,
                   relation: Optional[Literal["supersedes", "contradicts"]] = None,
                   replacement: Optional[str] = None) -> str:
-    return _review_json(reviews.decide_review, review_id, decision, reason, agent,
+    return _review_json(reviews.decide_review, review_id, decision, reason, agent, evidence=evidence,
                         relation=relation, replacement=replacement)
 
 
