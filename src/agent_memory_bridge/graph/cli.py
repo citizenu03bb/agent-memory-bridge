@@ -37,6 +37,16 @@ def add_parser(subparsers):
 
     m = gs.add_parser("migrate", help="Rewrite short note ids in the graph's state to qualified ids.")
     m.add_argument("--apply", action="store_true", help="Write the changes (default: dry run).")
+
+    sn = gs.add_parser("snapshot", help="Record a compressed, deduplicated version of every graph source (JSON).")
+    sn.add_argument("--agent", default="cli")
+    sn.add_argument("--reason", default="", help="Why this version is worth keeping.")
+    gs.add_parser("versions", help="List recorded snapshot versions (JSON).")
+    v = gs.add_parser("verify", help="Restore a version in a temporary tree and check the rebuilt graph (JSON).")
+    v.add_argument("version", nargs="?", help="Version name or unique prefix (default: latest).")
+    r = gs.add_parser("restore", help="Write a version to an empty directory, verify it, print its env (JSON).")
+    r.add_argument("version")
+    r.add_argument("--to", required=True, help="New empty directory outside the live stores.")
     return gp
 
 
@@ -110,6 +120,18 @@ def _serve(args):
 
 def run(args):
     cmd = args.graph_cmd
+    if cmd in ("snapshot", "versions", "verify", "restore"):
+        from .. import snapshots
+        try:
+            result = {"snapshot": lambda: snapshots.snapshot(args.agent, args.reason),
+                      "versions": snapshots.versions,
+                      "verify": lambda: snapshots.verify(args.version),
+                      "restore": lambda: snapshots.restore(args.version, args.to)}[cmd]()
+        except (ValueError, OSError) as exc:
+            print(f"Error: {exc}", file=sys.stderr)
+            return 1
+        print(json.dumps(result, ensure_ascii=False, indent=1))
+        return 0 if not isinstance(result, dict) or result.get("ok", True) else 1
     if cmd == "build":
         from . import build
         st = build.build(out=args.out, no_spark=args.no_spark)

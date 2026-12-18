@@ -92,6 +92,7 @@ Any agent may scan the queue and decide reviews (`review accept|reject|defer`), 
 5. **A wrong note in a native store** (Claude Code, Codex) is never written by the bridge. Correct it through the owning agent's own memory mechanism, or tell the user, then reject the review and cite the correction.
 6. **`stale`** means a note changed or stopped being active. Re-read it and `review scan` the active endpoint.
 7. **Verify** the result with `status <memory-id>`.
+8. **After a batch of decisions**, record a version: `agent-memory-bridge graph snapshot --agent <your name> --reason "…"`, then `graph verify`. `graph restore VERSION --to <new dir>` rebuilds an earlier state without touching the live stores.
 
 **Consolidation pass.** Run `agent-memory-bridge review scan neutral:<slug>` for each note in `~/.local/share/agent-memory/notes/`, then work through `review list --limit 100`. The detector is deterministic and uses no model. It misses paraphrases and French/English pairs. Treat a proposal as a prompt, not a verdict. Also look yourself for missed pairs, such as the same service or the same title prefix on different dates. If a scan floods the queue with unrelated pairs, reject them with one shared reason and report the detector problem.
 
