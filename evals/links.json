@@ -1,0 +1,1604 @@
+{
+  "jobs": [
+    {
+      "id": "02-en-ordinal-negative-ids",
+      "contract": "en-ids-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property and original unit. Do not convert. In subject_id give the sentence ID naming the measured subject. In measurement_id give the distinct sentence ID containing the measurement. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: [1] The file is called Daxen.\n[2] The file is called Lomir.\n[3] The first is 480 px wide.\n[4] The second is 720 px high."
+    },
+    {
+      "id": "02-fr-ordinal-positive-copy",
+      "contract": "fr-copy-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine. Ne convertis pas. Dans quote copie le passage exact de la phrase nommant le sujet jusqu’à celle de la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Le fichier s’appelle Daxen. Le fichier s’appelle Lomir. Le premier mesure 480 px de haut. Le second mesure 720 px de large."
+    },
+    {
+      "id": "01-en-ordinal-negative-ids",
+      "contract": "en-ids-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property and original unit. Do not convert. In subject_id give the sentence ID naming the measured subject. In measurement_id give the distinct sentence ID containing the measurement. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: [1] The job is called Zunel.\n[2] The job is called Pavik.\n[3] The first starts every 12 min.\n[4] The second runs for 30 min."
+    },
+    {
+      "id": "02-en-ordinal-negative-copy",
+      "contract": "en-copy-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit. Do not convert. In quote copy the exact passage from the sentence naming the subject through the measurement sentence. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The file is called Daxen. The file is called Lomir. The first is 480 px wide. The second is 720 px high."
+    },
+    {
+      "id": "03-fr-reference-negative-ids",
+      "contract": "fr-ids-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété et son unité d’origine. Ne convertis pas. Dans subject_id indique l’ID de la phrase qui nomme le sujet mesuré. Dans measurement_id indique l’ID distinct de la phrase contenant la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: [1] Le service s’appelle Nerul.\n[2] Il publie les journaux avec 24 h de retard.\n[3] Le service s’appelle Vorin.\n[4] Il conserve les journaux 8 h."
+    },
+    {
+      "id": "03-en-ordinal-positive-copy",
+      "contract": "en-copy-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit. Do not convert. In quote copy the exact passage from the sentence naming the subject through the measurement sentence. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The service is called Nerul. The service is called Vorin. The second publishes logs 8 h late. The first keeps logs for 24 h."
+    },
+    {
+      "id": "02-en-ambiguous-unknown-copy",
+      "contract": "en-copy-3",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit. Do not convert. In quote copy the exact passage from the sentence naming the subject through the measurement sentence. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The file is called Daxen. The file is called Lomir. One of the two is 720 px wide."
+    },
+    {
+      "id": "04-fr-ambiguous-unknown-copy",
+      "contract": "fr-copy-3",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine. Ne convertis pas. Dans quote copie le passage exact de la phrase nommant le sujet jusqu’à celle de la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: L’appareil s’appelle Tavin. L’appareil s’appelle Kezal. L’un des deux fournit une puissance de 250 W."
+    },
+    {
+      "id": "03-fr-ordinal-negative-copy",
+      "contract": "fr-copy-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine. Ne convertis pas. Dans quote copie le passage exact de la phrase nommant le sujet jusqu’à celle de la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Le service s’appelle Nerul. Le service s’appelle Vorin. Le second conserve les journaux 8 h. Le premier publie les journaux avec 24 h de retard."
+    },
+    {
+      "id": "01-fr-ordinal-positive-copy",
+      "contract": "fr-copy-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine. Ne convertis pas. Dans quote copie le passage exact de la phrase nommant le sujet jusqu’à celle de la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Le traitement s’appelle Zunel. Le traitement s’appelle Pavik. Le premier dure 12 min. Le second démarre toutes les 30 min."
+    },
+    {
+      "id": "03-fr-reference-positive-ids",
+      "contract": "fr-ids-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété et son unité d’origine. Ne convertis pas. Dans subject_id indique l’ID de la phrase qui nomme le sujet mesuré. Dans measurement_id indique l’ID distinct de la phrase contenant la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: [1] Le service s’appelle Nerul.\n[2] Il conserve les journaux 24 h.\n[3] Le service s’appelle Vorin.\n[4] Il publie les journaux avec 8 h de retard."
+    },
+    {
+      "id": "02-en-ordinal-positive-ids",
+      "contract": "en-ids-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property and original unit. Do not convert. In subject_id give the sentence ID naming the measured subject. In measurement_id give the distinct sentence ID containing the measurement. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: [1] The file is called Daxen.\n[2] The file is called Lomir.\n[3] The first is 480 px high.\n[4] The second is 720 px wide."
+    },
+    {
+      "id": "03-fr-ordinal-positive-ids",
+      "contract": "fr-ids-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété et son unité d’origine. Ne convertis pas. Dans subject_id indique l’ID de la phrase qui nomme le sujet mesuré. Dans measurement_id indique l’ID distinct de la phrase contenant la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: [1] Le service s’appelle Nerul.\n[2] Le service s’appelle Vorin.\n[3] Le second publie les journaux avec 8 h de retard.\n[4] Le premier conserve les journaux 24 h."
+    },
+    {
+      "id": "02-fr-ordinal-negative-ids",
+      "contract": "fr-ids-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété et son unité d’origine. Ne convertis pas. Dans subject_id indique l’ID de la phrase qui nomme le sujet mesuré. Dans measurement_id indique l’ID distinct de la phrase contenant la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: [1] Le fichier s’appelle Daxen.\n[2] Le fichier s’appelle Lomir.\n[3] Le premier mesure 480 px de large.\n[4] Le second mesure 720 px de haut."
+    },
+    {
+      "id": "02-en-reference-positive-ids",
+      "contract": "en-ids-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property and original unit. Do not convert. In subject_id give the sentence ID naming the measured subject. In measurement_id give the distinct sentence ID containing the measurement. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: [1] The file is called Daxen.\n[2] It is 480 px high.\n[3] The file is called Lomir.\n[4] It is 720 px wide."
+    },
+    {
+      "id": "02-en-reference-negative-ids",
+      "contract": "en-ids-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property and original unit. Do not convert. In subject_id give the sentence ID naming the measured subject. In measurement_id give the distinct sentence ID containing the measurement. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: [1] The file is called Daxen.\n[2] It is 480 px wide.\n[3] The file is called Lomir.\n[4] It is 720 px high."
+    },
+    {
+      "id": "03-en-ambiguous-unknown-ids",
+      "contract": "en-ids-3",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property and original unit. Do not convert. In subject_id give the sentence ID naming the measured subject. In measurement_id give the distinct sentence ID containing the measurement. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: [1] The service is called Nerul.\n[2] The service is called Vorin.\n[3] One of the two keeps logs for 24 h."
+    },
+    {
+      "id": "03-fr-ordinal-positive-copy",
+      "contract": "fr-copy-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine. Ne convertis pas. Dans quote copie le passage exact de la phrase nommant le sujet jusqu’à celle de la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Le service s’appelle Nerul. Le service s’appelle Vorin. Le second publie les journaux avec 8 h de retard. Le premier conserve les journaux 24 h."
+    },
+    {
+      "id": "02-fr-reference-negative-ids",
+      "contract": "fr-ids-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété et son unité d’origine. Ne convertis pas. Dans subject_id indique l’ID de la phrase qui nomme le sujet mesuré. Dans measurement_id indique l’ID distinct de la phrase contenant la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: [1] Le fichier s’appelle Daxen.\n[2] Il mesure 480 px de large.\n[3] Le fichier s’appelle Lomir.\n[4] Il mesure 720 px de haut."
+    },
+    {
+      "id": "02-en-ambiguous-unknown-ids",
+      "contract": "en-ids-3",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property and original unit. Do not convert. In subject_id give the sentence ID naming the measured subject. In measurement_id give the distinct sentence ID containing the measurement. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: [1] The file is called Daxen.\n[2] The file is called Lomir.\n[3] One of the two is 720 px wide."
+    },
+    {
+      "id": "01-fr-ambiguous-unknown-copy",
+      "contract": "fr-copy-3",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine. Ne convertis pas. Dans quote copie le passage exact de la phrase nommant le sujet jusqu’à celle de la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Le traitement s’appelle Zunel. Le traitement s’appelle Pavik. L’un des deux dure 12 min."
+    },
+    {
+      "id": "04-en-ordinal-positive-ids",
+      "contract": "en-ids-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property and original unit. Do not convert. In subject_id give the sentence ID naming the measured subject. In measurement_id give the distinct sentence ID containing the measurement. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: [1] The device is called Tavin.\n[2] The device is called Kezal.\n[3] The second delivers 250 W of power.\n[4] The first uses 15 Wh of energy."
+    },
+    {
+      "id": "03-en-ordinal-negative-ids",
+      "contract": "en-ids-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property and original unit. Do not convert. In subject_id give the sentence ID naming the measured subject. In measurement_id give the distinct sentence ID containing the measurement. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: [1] The service is called Nerul.\n[2] The service is called Vorin.\n[3] The second keeps logs for 8 h.\n[4] The first publishes logs 24 h late."
+    },
+    {
+      "id": "04-en-reference-positive-ids",
+      "contract": "en-ids-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property and original unit. Do not convert. In subject_id give the sentence ID naming the measured subject. In measurement_id give the distinct sentence ID containing the measurement. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: [1] The device is called Tavin.\n[2] It uses 15 Wh of energy.\n[3] The device is called Kezal.\n[4] It delivers 250 W of power."
+    },
+    {
+      "id": "01-en-ambiguous-unknown-copy",
+      "contract": "en-copy-3",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit. Do not convert. In quote copy the exact passage from the sentence naming the subject through the measurement sentence. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The job is called Zunel. The job is called Pavik. One of the two runs for 12 min."
+    },
+    {
+      "id": "02-fr-ordinal-negative-copy",
+      "contract": "fr-copy-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine. Ne convertis pas. Dans quote copie le passage exact de la phrase nommant le sujet jusqu’à celle de la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Le fichier s’appelle Daxen. Le fichier s’appelle Lomir. Le premier mesure 480 px de large. Le second mesure 720 px de haut."
+    },
+    {
+      "id": "02-fr-reference-positive-ids",
+      "contract": "fr-ids-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété et son unité d’origine. Ne convertis pas. Dans subject_id indique l’ID de la phrase qui nomme le sujet mesuré. Dans measurement_id indique l’ID distinct de la phrase contenant la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: [1] Le fichier s’appelle Daxen.\n[2] Il mesure 480 px de haut.\n[3] Le fichier s’appelle Lomir.\n[4] Il mesure 720 px de large."
+    },
+    {
+      "id": "04-en-ordinal-negative-ids",
+      "contract": "en-ids-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property and original unit. Do not convert. In subject_id give the sentence ID naming the measured subject. In measurement_id give the distinct sentence ID containing the measurement. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: [1] The device is called Tavin.\n[2] The device is called Kezal.\n[3] The second uses 250 Wh of energy.\n[4] The first delivers 15 W of power."
+    },
+    {
+      "id": "01-en-ambiguous-unknown-ids",
+      "contract": "en-ids-3",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property and original unit. Do not convert. In subject_id give the sentence ID naming the measured subject. In measurement_id give the distinct sentence ID containing the measurement. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: [1] The job is called Zunel.\n[2] The job is called Pavik.\n[3] One of the two runs for 12 min."
+    },
+    {
+      "id": "04-fr-ordinal-positive-copy",
+      "contract": "fr-copy-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine. Ne convertis pas. Dans quote copie le passage exact de la phrase nommant le sujet jusqu’à celle de la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: L’appareil s’appelle Tavin. L’appareil s’appelle Kezal. Le second fournit une puissance de 250 W. Le premier consomme 15 Wh d’énergie."
+    },
+    {
+      "id": "04-en-ordinal-negative-copy",
+      "contract": "en-copy-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit. Do not convert. In quote copy the exact passage from the sentence naming the subject through the measurement sentence. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The device is called Tavin. The device is called Kezal. The second uses 250 Wh of energy. The first delivers 15 W of power."
+    },
+    {
+      "id": "04-en-ordinal-positive-copy",
+      "contract": "en-copy-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit. Do not convert. In quote copy the exact passage from the sentence naming the subject through the measurement sentence. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The device is called Tavin. The device is called Kezal. The second delivers 250 W of power. The first uses 15 Wh of energy."
+    },
+    {
+      "id": "01-fr-ordinal-positive-ids",
+      "contract": "fr-ids-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété et son unité d’origine. Ne convertis pas. Dans subject_id indique l’ID de la phrase qui nomme le sujet mesuré. Dans measurement_id indique l’ID distinct de la phrase contenant la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: [1] Le traitement s’appelle Zunel.\n[2] Le traitement s’appelle Pavik.\n[3] Le premier dure 12 min.\n[4] Le second démarre toutes les 30 min."
+    },
+    {
+      "id": "01-en-reference-positive-ids",
+      "contract": "en-ids-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property and original unit. Do not convert. In subject_id give the sentence ID naming the measured subject. In measurement_id give the distinct sentence ID containing the measurement. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: [1] The job is called Zunel.\n[2] It runs for 12 min.\n[3] The job is called Pavik.\n[4] It starts every 30 min."
+    },
+    {
+      "id": "04-fr-ambiguous-unknown-ids",
+      "contract": "fr-ids-3",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété et son unité d’origine. Ne convertis pas. Dans subject_id indique l’ID de la phrase qui nomme le sujet mesuré. Dans measurement_id indique l’ID distinct de la phrase contenant la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: [1] L’appareil s’appelle Tavin.\n[2] L’appareil s’appelle Kezal.\n[3] L’un des deux fournit une puissance de 250 W."
+    },
+    {
+      "id": "02-fr-ambiguous-unknown-ids",
+      "contract": "fr-ids-3",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété et son unité d’origine. Ne convertis pas. Dans subject_id indique l’ID de la phrase qui nomme le sujet mesuré. Dans measurement_id indique l’ID distinct de la phrase contenant la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: [1] Le fichier s’appelle Daxen.\n[2] Le fichier s’appelle Lomir.\n[3] L’un des deux mesure 720 px de large."
+    },
+    {
+      "id": "03-fr-ambiguous-unknown-ids",
+      "contract": "fr-ids-3",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété et son unité d’origine. Ne convertis pas. Dans subject_id indique l’ID de la phrase qui nomme le sujet mesuré. Dans measurement_id indique l’ID distinct de la phrase contenant la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: [1] Le service s’appelle Nerul.\n[2] Le service s’appelle Vorin.\n[3] L’un des deux conserve les journaux 24 h."
+    },
+    {
+      "id": "02-fr-ordinal-positive-ids",
+      "contract": "fr-ids-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété et son unité d’origine. Ne convertis pas. Dans subject_id indique l’ID de la phrase qui nomme le sujet mesuré. Dans measurement_id indique l’ID distinct de la phrase contenant la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: [1] Le fichier s’appelle Daxen.\n[2] Le fichier s’appelle Lomir.\n[3] Le premier mesure 480 px de haut.\n[4] Le second mesure 720 px de large."
+    },
+    {
+      "id": "04-en-ambiguous-unknown-ids",
+      "contract": "en-ids-3",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property and original unit. Do not convert. In subject_id give the sentence ID naming the measured subject. In measurement_id give the distinct sentence ID containing the measurement. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: [1] The device is called Tavin.\n[2] The device is called Kezal.\n[3] One of the two delivers 250 W of power."
+    },
+    {
+      "id": "01-fr-ambiguous-unknown-ids",
+      "contract": "fr-ids-3",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété et son unité d’origine. Ne convertis pas. Dans subject_id indique l’ID de la phrase qui nomme le sujet mesuré. Dans measurement_id indique l’ID distinct de la phrase contenant la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: [1] Le traitement s’appelle Zunel.\n[2] Le traitement s’appelle Pavik.\n[3] L’un des deux dure 12 min."
+    },
+    {
+      "id": "03-en-ambiguous-unknown-copy",
+      "contract": "en-copy-3",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit. Do not convert. In quote copy the exact passage from the sentence naming the subject through the measurement sentence. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The service is called Nerul. The service is called Vorin. One of the two keeps logs for 24 h."
+    },
+    {
+      "id": "04-en-reference-negative-ids",
+      "contract": "en-ids-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property and original unit. Do not convert. In subject_id give the sentence ID naming the measured subject. In measurement_id give the distinct sentence ID containing the measurement. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: [1] The device is called Tavin.\n[2] It delivers 15 W of power.\n[3] The device is called Kezal.\n[4] It uses 250 Wh of energy."
+    },
+    {
+      "id": "03-en-ordinal-negative-copy",
+      "contract": "en-copy-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit. Do not convert. In quote copy the exact passage from the sentence naming the subject through the measurement sentence. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The service is called Nerul. The service is called Vorin. The second keeps logs for 8 h. The first publishes logs 24 h late."
+    },
+    {
+      "id": "03-en-reference-positive-ids",
+      "contract": "en-ids-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property and original unit. Do not convert. In subject_id give the sentence ID naming the measured subject. In measurement_id give the distinct sentence ID containing the measurement. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: [1] The service is called Nerul.\n[2] It keeps logs for 24 h.\n[3] The service is called Vorin.\n[4] It publishes logs 8 h late."
+    },
+    {
+      "id": "04-fr-ordinal-positive-ids",
+      "contract": "fr-ids-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété et son unité d’origine. Ne convertis pas. Dans subject_id indique l’ID de la phrase qui nomme le sujet mesuré. Dans measurement_id indique l’ID distinct de la phrase contenant la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: [1] L’appareil s’appelle Tavin.\n[2] L’appareil s’appelle Kezal.\n[3] Le second fournit une puissance de 250 W.\n[4] Le premier consomme 15 Wh d’énergie."
+    },
+    {
+      "id": "01-fr-reference-negative-ids",
+      "contract": "fr-ids-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété et son unité d’origine. Ne convertis pas. Dans subject_id indique l’ID de la phrase qui nomme le sujet mesuré. Dans measurement_id indique l’ID distinct de la phrase contenant la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: [1] Le traitement s’appelle Zunel.\n[2] Il démarre toutes les 12 min.\n[3] Le traitement s’appelle Pavik.\n[4] Il dure 30 min."
+    },
+    {
+      "id": "04-en-ambiguous-unknown-copy",
+      "contract": "en-copy-3",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit. Do not convert. In quote copy the exact passage from the sentence naming the subject through the measurement sentence. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The device is called Tavin. The device is called Kezal. One of the two delivers 250 W of power."
+    },
+    {
+      "id": "04-fr-ordinal-negative-copy",
+      "contract": "fr-copy-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine. Ne convertis pas. Dans quote copie le passage exact de la phrase nommant le sujet jusqu’à celle de la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: L’appareil s’appelle Tavin. L’appareil s’appelle Kezal. Le second consomme 250 Wh d’énergie. Le premier fournit une puissance de 15 W."
+    },
+    {
+      "id": "01-en-ordinal-positive-ids",
+      "contract": "en-ids-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property and original unit. Do not convert. In subject_id give the sentence ID naming the measured subject. In measurement_id give the distinct sentence ID containing the measurement. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: [1] The job is called Zunel.\n[2] The job is called Pavik.\n[3] The first runs for 12 min.\n[4] The second starts every 30 min."
+    },
+    {
+      "id": "02-fr-ambiguous-unknown-copy",
+      "contract": "fr-copy-3",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine. Ne convertis pas. Dans quote copie le passage exact de la phrase nommant le sujet jusqu’à celle de la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Le fichier s’appelle Daxen. Le fichier s’appelle Lomir. L’un des deux mesure 720 px de large."
+    },
+    {
+      "id": "03-en-reference-negative-ids",
+      "contract": "en-ids-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property and original unit. Do not convert. In subject_id give the sentence ID naming the measured subject. In measurement_id give the distinct sentence ID containing the measurement. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: [1] The service is called Nerul.\n[2] It publishes logs 24 h late.\n[3] The service is called Vorin.\n[4] It keeps logs for 8 h."
+    },
+    {
+      "id": "01-en-reference-negative-ids",
+      "contract": "en-ids-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property and original unit. Do not convert. In subject_id give the sentence ID naming the measured subject. In measurement_id give the distinct sentence ID containing the measurement. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: [1] The job is called Zunel.\n[2] It starts every 12 min.\n[3] The job is called Pavik.\n[4] It runs for 30 min."
+    },
+    {
+      "id": "03-en-ordinal-positive-ids",
+      "contract": "en-ids-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property and original unit. Do not convert. In subject_id give the sentence ID naming the measured subject. In measurement_id give the distinct sentence ID containing the measurement. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: [1] The service is called Nerul.\n[2] The service is called Vorin.\n[3] The second publishes logs 8 h late.\n[4] The first keeps logs for 24 h."
+    },
+    {
+      "id": "04-fr-reference-positive-ids",
+      "contract": "fr-ids-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété et son unité d’origine. Ne convertis pas. Dans subject_id indique l’ID de la phrase qui nomme le sujet mesuré. Dans measurement_id indique l’ID distinct de la phrase contenant la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: [1] L’appareil s’appelle Tavin.\n[2] Il consomme 15 Wh d’énergie.\n[3] L’appareil s’appelle Kezal.\n[4] Il fournit une puissance de 250 W."
+    },
+    {
+      "id": "03-fr-ambiguous-unknown-copy",
+      "contract": "fr-copy-3",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine. Ne convertis pas. Dans quote copie le passage exact de la phrase nommant le sujet jusqu’à celle de la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Le service s’appelle Nerul. Le service s’appelle Vorin. L’un des deux conserve les journaux 24 h."
+    },
+    {
+      "id": "01-en-ordinal-negative-copy",
+      "contract": "en-copy-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit. Do not convert. In quote copy the exact passage from the sentence naming the subject through the measurement sentence. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The job is called Zunel. The job is called Pavik. The first starts every 12 min. The second runs for 30 min."
+    },
+    {
+      "id": "04-fr-reference-negative-ids",
+      "contract": "fr-ids-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété et son unité d’origine. Ne convertis pas. Dans subject_id indique l’ID de la phrase qui nomme le sujet mesuré. Dans measurement_id indique l’ID distinct de la phrase contenant la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: [1] L’appareil s’appelle Tavin.\n[2] Il fournit une puissance de 15 W.\n[3] L’appareil s’appelle Kezal.\n[4] Il consomme 250 Wh d’énergie."
+    },
+    {
+      "id": "01-fr-reference-positive-ids",
+      "contract": "fr-ids-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété et son unité d’origine. Ne convertis pas. Dans subject_id indique l’ID de la phrase qui nomme le sujet mesuré. Dans measurement_id indique l’ID distinct de la phrase contenant la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: [1] Le traitement s’appelle Zunel.\n[2] Il dure 12 min.\n[3] Le traitement s’appelle Pavik.\n[4] Il démarre toutes les 30 min."
+    },
+    {
+      "id": "04-fr-ordinal-negative-ids",
+      "contract": "fr-ids-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété et son unité d’origine. Ne convertis pas. Dans subject_id indique l’ID de la phrase qui nomme le sujet mesuré. Dans measurement_id indique l’ID distinct de la phrase contenant la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: [1] L’appareil s’appelle Tavin.\n[2] L’appareil s’appelle Kezal.\n[3] Le second consomme 250 Wh d’énergie.\n[4] Le premier fournit une puissance de 15 W."
+    },
+    {
+      "id": "01-fr-ordinal-negative-ids",
+      "contract": "fr-ids-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété et son unité d’origine. Ne convertis pas. Dans subject_id indique l’ID de la phrase qui nomme le sujet mesuré. Dans measurement_id indique l’ID distinct de la phrase contenant la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: [1] Le traitement s’appelle Zunel.\n[2] Le traitement s’appelle Pavik.\n[3] Le premier démarre toutes les 12 min.\n[4] Le second dure 30 min."
+    },
+    {
+      "id": "02-en-ordinal-positive-copy",
+      "contract": "en-copy-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit. Do not convert. In quote copy the exact passage from the sentence naming the subject through the measurement sentence. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The file is called Daxen. The file is called Lomir. The first is 480 px high. The second is 720 px wide."
+    },
+    {
+      "id": "03-fr-ordinal-negative-ids",
+      "contract": "fr-ids-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété et son unité d’origine. Ne convertis pas. Dans subject_id indique l’ID de la phrase qui nomme le sujet mesuré. Dans measurement_id indique l’ID distinct de la phrase contenant la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: [1] Le service s’appelle Nerul.\n[2] Le service s’appelle Vorin.\n[3] Le second conserve les journaux 8 h.\n[4] Le premier publie les journaux avec 24 h de retard."
+    },
+    {
+      "id": "01-en-ordinal-positive-copy",
+      "contract": "en-copy-4",
+      "prompt": "List each measured fact separately. Copy its entity, number as a string, property, original unit. Do not convert. In quote copy the exact passage from the sentence naming the subject through the measurement sentence. In entity copy only the exact proper name of the measured subject, preserving case, without articles, verbs, pronouns or punctuation. Omit the fact if the name is ambiguous. For a categorical fact use none as its unit. Use unknown if unclear.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width.\nPassage: The job is called Zunel. The job is called Pavik. The first runs for 12 min. The second starts every 30 min."
+    },
+    {
+      "id": "01-fr-ordinal-negative-copy",
+      "contract": "fr-copy-4",
+      "prompt": "Liste séparément chaque fait mesuré. Copie son entité, son nombre en chaîne, sa propriété, son unité d’origine. Ne convertis pas. Dans quote copie le passage exact de la phrase nommant le sujet jusqu’à celle de la mesure. Dans entity copie uniquement le nom propre exact du sujet mesuré, en respectant la casse, sans article, verbe, pronom ni ponctuation. Omets le fait si le nom est ambigu. Pour un fait qualitatif, indique none comme unité. Si la propriété est indéterminée, utilise inconnu, et pour une unité indéterminée, unknown.\nPropriétés : authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie.\nPassage: Le traitement s’appelle Zunel. Le traitement s’appelle Pavik. Le premier démarre toutes les 12 min. Le second dure 30 min."
+    }
+  ],
+  "settings": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.23",
+    "options": {
+      "num_gpu": 0,
+      "num_ctx": 1024,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "data": "b012082c0405f064f4fcdd715a162e9332d5d4f6a49d073f293b9e95ed83cb00",
+    "schemas": {
+      "en-copy-3": {
+        "type": "object",
+        "properties": {
+          "facts": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "properties": {
+                "observed_property": {
+                  "type": "string",
+                  "enum": [
+                    "browser",
+                    "credential",
+                    "delay",
+                    "distance",
+                    "duration",
+                    "energy",
+                    "frequency",
+                    "height",
+                    "interval",
+                    "mass",
+                    "power",
+                    "price",
+                    "retention",
+                    "size",
+                    "temperature",
+                    "throughput",
+                    "unknown",
+                    "width"
+                  ]
+                },
+                "observed_unit": {
+                  "type": "string",
+                  "enum": [
+                    "%",
+                    "EUR",
+                    "MB",
+                    "MB/s",
+                    "MHz",
+                    "W",
+                    "Wh",
+                    "h",
+                    "kB",
+                    "kB/s",
+                    "kW",
+                    "kWh",
+                    "kg",
+                    "km",
+                    "m",
+                    "min",
+                    "none",
+                    "pages",
+                    "pages/s",
+                    "px",
+                    "s",
+                    "unknown",
+                    "°C"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "entity": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "observed_property",
+                "observed_unit",
+                "quote",
+                "entity",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "facts"
+        ],
+        "additionalProperties": false
+      },
+      "en-copy-4": {
+        "type": "object",
+        "properties": {
+          "facts": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "properties": {
+                "observed_property": {
+                  "type": "string",
+                  "enum": [
+                    "browser",
+                    "credential",
+                    "delay",
+                    "distance",
+                    "duration",
+                    "energy",
+                    "frequency",
+                    "height",
+                    "interval",
+                    "mass",
+                    "power",
+                    "price",
+                    "retention",
+                    "size",
+                    "temperature",
+                    "throughput",
+                    "unknown",
+                    "width"
+                  ]
+                },
+                "observed_unit": {
+                  "type": "string",
+                  "enum": [
+                    "%",
+                    "EUR",
+                    "MB",
+                    "MB/s",
+                    "MHz",
+                    "W",
+                    "Wh",
+                    "h",
+                    "kB",
+                    "kB/s",
+                    "kW",
+                    "kWh",
+                    "kg",
+                    "km",
+                    "m",
+                    "min",
+                    "none",
+                    "pages",
+                    "pages/s",
+                    "px",
+                    "s",
+                    "unknown",
+                    "°C"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "entity": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "observed_property",
+                "observed_unit",
+                "quote",
+                "entity",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "facts"
+        ],
+        "additionalProperties": false
+      },
+      "en-ids-3": {
+        "type": "object",
+        "properties": {
+          "facts": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "properties": {
+                "observed_property": {
+                  "type": "string",
+                  "enum": [
+                    "browser",
+                    "credential",
+                    "delay",
+                    "distance",
+                    "duration",
+                    "energy",
+                    "frequency",
+                    "height",
+                    "interval",
+                    "mass",
+                    "power",
+                    "price",
+                    "retention",
+                    "size",
+                    "temperature",
+                    "throughput",
+                    "unknown",
+                    "width"
+                  ]
+                },
+                "observed_unit": {
+                  "type": "string",
+                  "enum": [
+                    "%",
+                    "EUR",
+                    "MB",
+                    "MB/s",
+                    "MHz",
+                    "W",
+                    "Wh",
+                    "h",
+                    "kB",
+                    "kB/s",
+                    "kW",
+                    "kWh",
+                    "kg",
+                    "km",
+                    "m",
+                    "min",
+                    "none",
+                    "pages",
+                    "pages/s",
+                    "px",
+                    "s",
+                    "unknown",
+                    "°C"
+                  ]
+                },
+                "entity": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "subject_id": {
+                  "type": "integer",
+                  "enum": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "measurement_id": {
+                  "type": "integer",
+                  "enum": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              },
+              "required": [
+                "observed_property",
+                "observed_unit",
+                "entity",
+                "value",
+                "subject_id",
+                "measurement_id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "facts"
+        ],
+        "additionalProperties": false
+      },
+      "en-ids-4": {
+        "type": "object",
+        "properties": {
+          "facts": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "properties": {
+                "observed_property": {
+                  "type": "string",
+                  "enum": [
+                    "browser",
+                    "credential",
+                    "delay",
+                    "distance",
+                    "duration",
+                    "energy",
+                    "frequency",
+                    "height",
+                    "interval",
+                    "mass",
+                    "power",
+                    "price",
+                    "retention",
+                    "size",
+                    "temperature",
+                    "throughput",
+                    "unknown",
+                    "width"
+                  ]
+                },
+                "observed_unit": {
+                  "type": "string",
+                  "enum": [
+                    "%",
+                    "EUR",
+                    "MB",
+                    "MB/s",
+                    "MHz",
+                    "W",
+                    "Wh",
+                    "h",
+                    "kB",
+                    "kB/s",
+                    "kW",
+                    "kWh",
+                    "kg",
+                    "km",
+                    "m",
+                    "min",
+                    "none",
+                    "pages",
+                    "pages/s",
+                    "px",
+                    "s",
+                    "unknown",
+                    "°C"
+                  ]
+                },
+                "entity": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "subject_id": {
+                  "type": "integer",
+                  "enum": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "measurement_id": {
+                  "type": "integer",
+                  "enum": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                }
+              },
+              "required": [
+                "observed_property",
+                "observed_unit",
+                "entity",
+                "value",
+                "subject_id",
+                "measurement_id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "facts"
+        ],
+        "additionalProperties": false
+      },
+      "fr-copy-3": {
+        "type": "object",
+        "properties": {
+          "facts": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "properties": {
+                "observed_property": {
+                  "type": "string",
+                  "enum": [
+                    "authentification",
+                    "conservation",
+                    "distance",
+                    "durée",
+                    "débit",
+                    "fréquence",
+                    "hauteur",
+                    "inconnu",
+                    "intervalle",
+                    "largeur",
+                    "masse",
+                    "navigateur",
+                    "prix",
+                    "puissance",
+                    "retard",
+                    "taille",
+                    "température",
+                    "énergie"
+                  ]
+                },
+                "observed_unit": {
+                  "type": "string",
+                  "enum": [
+                    "%",
+                    "EUR",
+                    "MB",
+                    "MB/s",
+                    "MHz",
+                    "W",
+                    "Wh",
+                    "h",
+                    "kB",
+                    "kB/s",
+                    "kW",
+                    "kWh",
+                    "kg",
+                    "km",
+                    "m",
+                    "min",
+                    "none",
+                    "pages",
+                    "pages/s",
+                    "px",
+                    "s",
+                    "unknown",
+                    "°C"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "entity": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "observed_property",
+                "observed_unit",
+                "quote",
+                "entity",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "facts"
+        ],
+        "additionalProperties": false
+      },
+      "fr-copy-4": {
+        "type": "object",
+        "properties": {
+          "facts": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "properties": {
+                "observed_property": {
+                  "type": "string",
+                  "enum": [
+                    "authentification",
+                    "conservation",
+                    "distance",
+                    "durée",
+                    "débit",
+                    "fréquence",
+                    "hauteur",
+                    "inconnu",
+                    "intervalle",
+                    "largeur",
+                    "masse",
+                    "navigateur",
+                    "prix",
+                    "puissance",
+                    "retard",
+                    "taille",
+                    "température",
+                    "énergie"
+                  ]
+                },
+                "observed_unit": {
+                  "type": "string",
+                  "enum": [
+                    "%",
+                    "EUR",
+                    "MB",
+                    "MB/s",
+                    "MHz",
+                    "W",
+                    "Wh",
+                    "h",
+                    "kB",
+                    "kB/s",
+                    "kW",
+                    "kWh",
+                    "kg",
+                    "km",
+                    "m",
+                    "min",
+                    "none",
+                    "pages",
+                    "pages/s",
+                    "px",
+                    "s",
+                    "unknown",
+                    "°C"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "entity": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "observed_property",
+                "observed_unit",
+                "quote",
+                "entity",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "facts"
+        ],
+        "additionalProperties": false
+      },
+      "fr-ids-3": {
+        "type": "object",
+        "properties": {
+          "facts": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "properties": {
+                "observed_property": {
+                  "type": "string",
+                  "enum": [
+                    "authentification",
+                    "conservation",
+                    "distance",
+                    "durée",
+                    "débit",
+                    "fréquence",
+                    "hauteur",
+                    "inconnu",
+                    "intervalle",
+                    "largeur",
+                    "masse",
+                    "navigateur",
+                    "prix",
+                    "puissance",
+                    "retard",
+                    "taille",
+                    "température",
+                    "énergie"
+                  ]
+                },
+                "observed_unit": {
+                  "type": "string",
+                  "enum": [
+                    "%",
+                    "EUR",
+                    "MB",
+                    "MB/s",
+                    "MHz",
+                    "W",
+                    "Wh",
+                    "h",
+                    "kB",
+                    "kB/s",
+                    "kW",
+                    "kWh",
+                    "kg",
+                    "km",
+                    "m",
+                    "min",
+                    "none",
+                    "pages",
+                    "pages/s",
+                    "px",
+                    "s",
+                    "unknown",
+                    "°C"
+                  ]
+                },
+                "entity": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "subject_id": {
+                  "type": "integer",
+                  "enum": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "measurement_id": {
+                  "type": "integer",
+                  "enum": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              },
+              "required": [
+                "observed_property",
+                "observed_unit",
+                "entity",
+                "value",
+                "subject_id",
+                "measurement_id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "facts"
+        ],
+        "additionalProperties": false
+      },
+      "fr-ids-4": {
+        "type": "object",
+        "properties": {
+          "facts": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "properties": {
+                "observed_property": {
+                  "type": "string",
+                  "enum": [
+                    "authentification",
+                    "conservation",
+                    "distance",
+                    "durée",
+                    "débit",
+                    "fréquence",
+                    "hauteur",
+                    "inconnu",
+                    "intervalle",
+                    "largeur",
+                    "masse",
+                    "navigateur",
+                    "prix",
+                    "puissance",
+                    "retard",
+                    "taille",
+                    "température",
+                    "énergie"
+                  ]
+                },
+                "observed_unit": {
+                  "type": "string",
+                  "enum": [
+                    "%",
+                    "EUR",
+                    "MB",
+                    "MB/s",
+                    "MHz",
+                    "W",
+                    "Wh",
+                    "h",
+                    "kB",
+                    "kB/s",
+                    "kW",
+                    "kWh",
+                    "kg",
+                    "km",
+                    "m",
+                    "min",
+                    "none",
+                    "pages",
+                    "pages/s",
+                    "px",
+                    "s",
+                    "unknown",
+                    "°C"
+                  ]
+                },
+                "entity": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "subject_id": {
+                  "type": "integer",
+                  "enum": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "measurement_id": {
+                  "type": "integer",
+                  "enum": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                }
+              },
+              "required": [
+                "observed_property",
+                "observed_unit",
+                "entity",
+                "value",
+                "subject_id",
+                "measurement_id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "facts"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "entities": "ad49a2cc494602b3a690a3fe32747dccd77cf6dc5484013d4c0b03ca95be32c4",
+    "prior": "d370ce22b0e243148c28f673e532ecd2c0050f603c2d8043ae546d3b333819a5"
+  },
+  "fingerprint": "1f7d441c17a4c1cacf24cacd4335820567b1b37119bc2f8ffaad16a27894da1f",
+  "rows": [
+    {
+      "id": "02-en-ordinal-negative-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"width\",\n      \"observed_unit\": \"px\",\n      \"entity\": \"Daxen\",\n      \"value\": \"480\",\n      \"subject_id\": 3,\n      \"measurement_id\": 3\n    },\n    {\n      \"observed_property\": \"height\",\n      \"observed_unit\": \"px\",\n      \"entity\": \"Lomir\",\n      \"value\": \"72\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 196,
+      "output_tokens": 122,
+      "seconds": 26.917
+    },
+    {
+      "id": "02-fr-ordinal-positive-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"hauteur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Le premier mesure 480 px de haut.\",\n      \"entity\": \"premier\",\n      \"value\": \"480\"\n    },\n    {\n      \"observed_property\": \"largeur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Le second mesure 72\",\n      \"entity\": \"second\",\n      \"value\": \"720\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 254,
+      "output_tokens": 121,
+      "seconds": 24.02
+    },
+    {
+      "id": "01-en-ordinal-negative-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"interval\",\n      \"observed_unit\": \"min\",\n      \"entity\": \"Zunel\",\n      \"value\": \"12\",\n      \"subject_id\": 3,\n      \"measurement_id\": 3\n    },\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"min\",\n      \"entity\": \"Pavik\",\n      \"value\": \"30\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 193,
+      "output_tokens": 120,
+      "seconds": 18.781
+    },
+    {
+      "id": "02-en-ordinal-negative-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"width\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"The first is 480 px wide.\",\n      \"entity\": \"Daxen\",\n      \"value\": \"480\"\n    },\n    {\n      \"observed_property\": \"height\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"The second is 72\",\n      \"entity\": \"Lomir\",\n      \"value\": \"720\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 177,
+      "output_tokens": 126,
+      "seconds": 22.811
+    },
+    {
+      "id": "03-fr-reference-negative-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"retard\",\n      \"observed_unit\": \"h\",\n      \"entity\": \"Nerul\",\n      \"value\": \"24\",\n      \"subject_id\": 2,\n      \"measurement_id\": 2\n    },\n    {\n      \"observed_property\": \"conservation\",\n      \"observed_unit\": \"h\",\n      \"entity\": \"Vorin\",\n      \"value\": \"8\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 283,
+      "output_tokens": 122,
+      "seconds": 26.068
+    },
+    {
+      "id": "03-en-ordinal-positive-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"delay\",\n      \"observed_unit\": \"h\",\n      \"quote\": \"The second publishes logs 8 h late.\",\n      \"entity\": \"Vorin\",\n      \"value\": \"8\"\n    },\n    {\n      \"observed_property\": \"retention\",\n      \"observed_unit\": \"h\",\n      \"quote\": \"The first keeps logs for 24 h.\",\n      \"entity\": \"Nerul\",\n      \"value\": \"24\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 174,
+      "output_tokens": 126,
+      "seconds": 20.57
+    },
+    {
+      "id": "02-en-ambiguous-unknown-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"width\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"One of the two is 720 px wide.\",\n      \"entity\": \"Daxen\",\n      \"value\": \"720\"\n    },\n    {\n      \"observed_property\": \"width\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"One of the two is 720 px wide.\",\n      \"entity\": \"Lomir\",\n      \"value\": \"720\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 169,
+      "output_tokens": 129,
+      "seconds": 21.198
+    },
+    {
+      "id": "04-fr-ambiguous-unknown-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"puissance\",\n      \"observed_unit\": \"W\",\n      \"quote\": \"L’un des deux fournit une puissance de 250 W.\",\n      \"entity\": \"Kezal\",\n      \"value\": \"250\"\n    },\n    {\n      \"observed_property\": \"puissance\",\n      \"observed_unit\": \"W\",\n      \"quote\": \"L’un des deux fournit une puissance de 250 W.\",\n      \"entity\": \"Tavin\",\n      \"value\": \"250\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 251,
+      "output_tokens": 140,
+      "seconds": 23.221
+    },
+    {
+      "id": "03-fr-ordinal-negative-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"conservation\",\n      \"observed_unit\": \"h\",\n      \"quote\": \"Le second conserve les journaux 8 h.\",\n      \"entity\": \"Vorin\",\n      \"value\": \"8\"\n    },\n    {\n      \"observed_property\": \"retard\",\n      \"observed_unit\": \"h\",\n      \"quote\": \"Le premier publie les journaux avec 24 h de retard.\",\n      \"entity\": \"Nerul\",\n      \"value\": \"24\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 257,
+      "output_tokens": 133,
+      "seconds": 21.144
+    },
+    {
+      "id": "01-fr-ordinal-positive-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"durée\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Le premier dure 12 min.\",\n      \"entity\": \"premier\",\n      \"value\": \"12\"\n    },\n    {\n      \"observed_property\": \"fréquence\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Le second démarre toutes les 30 min.\",\n      \"entity\": \"second\",\n      \"value\": \"30\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 252,
+      "output_tokens": 121,
+      "seconds": 18.719
+    },
+    {
+      "id": "03-fr-reference-positive-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"conservation\",\n      \"observed_unit\": \"h\",\n      \"entity\": \"Nerul\",\n      \"value\": \"24\",\n      \"subject_id\": 2,\n      \"measurement_id\": 2\n    },\n    {\n      \"observed_property\": \"retard\",\n      \"observed_unit\": \"h\",\n      \"entity\": \"Vorin\",\n      \"value\": \"8\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 283,
+      "output_tokens": 122,
+      "seconds": 19.711
+    },
+    {
+      "id": "02-en-ordinal-positive-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"height\",\n      \"observed_unit\": \"px\",\n      \"entity\": \"Daxen\",\n      \"value\": \"480\",\n      \"subject_id\": 3,\n      \"measurement_id\": 3\n    },\n    {\n      \"observed_property\": \"width\",\n      \"observed_unit\": \"px\",\n      \"entity\": \"Lomir\",\n      \"value\": \"72\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 196,
+      "output_tokens": 122,
+      "seconds": 19.58
+    },
+    {
+      "id": "03-fr-ordinal-positive-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"retard\",\n      \"observed_unit\": \"h\",\n      \"entity\": \"Vorin\",\n      \"value\": \"8\",\n      \"subject_id\": 2,\n      \"measurement_id\": 3\n    },\n    {\n      \"observed_property\": \"conservation\",\n      \"observed_unit\": \"h\",\n      \"entity\": \"Nerul\",\n      \"value\": \"24\",\n      \"subject_id\": 1,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 285,
+      "output_tokens": 122,
+      "seconds": 20.341
+    },
+    {
+      "id": "02-fr-ordinal-negative-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"largeur\",\n      \"observed_unit\": \"px\",\n      \"entity\": \"Daxen\",\n      \"value\": \"480\",\n      \"subject_id\": 3,\n      \"measurement_id\": 3\n    },\n    {\n      \"observed_property\": \"hauteur\",\n      \"observed_unit\": \"px\",\n      \"entity\": \"Lomir\",\n      \"value\": \"72\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 282,
+      "output_tokens": 124,
+      "seconds": 20.205
+    },
+    {
+      "id": "02-en-reference-positive-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"height\",\n      \"observed_unit\": \"px\",\n      \"entity\": \"Daxen\",\n      \"value\": \"480\",\n      \"subject_id\": 2,\n      \"measurement_id\": 2\n    },\n    {\n      \"observed_property\": \"width\",\n      \"observed_unit\": \"px\",\n      \"entity\": \"Lomir\",\n      \"value\": \"72\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 194,
+      "output_tokens": 122,
+      "seconds": 19.212
+    },
+    {
+      "id": "02-en-reference-negative-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"width\",\n      \"observed_unit\": \"px\",\n      \"entity\": \"Daxen\",\n      \"value\": \"480\",\n      \"subject_id\": 2,\n      \"measurement_id\": 2\n    },\n    {\n      \"observed_property\": \"height\",\n      \"observed_unit\": \"px\",\n      \"entity\": \"Lomir\",\n      \"value\": \"72\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 194,
+      "output_tokens": 122,
+      "seconds": 19.69
+    },
+    {
+      "id": "03-en-ambiguous-unknown-ids",
+      "response": "{\n  \"facts\": []\n}",
+      "stop": "stop",
+      "input_tokens": 183,
+      "output_tokens": 8,
+      "seconds": 2.372
+    },
+    {
+      "id": "03-fr-ordinal-positive-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"retard\",\n      \"observed_unit\": \"h\",\n      \"quote\": \"Le second publie les journaux avec 8 h de retard.\",\n      \"entity\": \"second\",\n      \"value\": \"8\"\n    },\n    {\n      \"observed_property\": \"conservation\",\n      \"observed_unit\": \"h\",\n      \"quote\": \"Le premier conserve les journaux 24 h.\",\n      \"entity\": \"premier\",\n      \"value\": \"24\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 257,
+      "output_tokens": 130,
+      "seconds": 21.075
+    },
+    {
+      "id": "02-fr-reference-negative-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"largeur\",\n      \"observed_unit\": \"px\",\n      \"entity\": \"Daxen\",\n      \"value\": \"480\",\n      \"subject_id\": 2,\n      \"measurement_id\": 2\n    },\n    {\n      \"observed_property\": \"hauteur\",\n      \"observed_unit\": \"px\",\n      \"entity\": \"Lomir\",\n      \"value\": \"72\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 280,
+      "output_tokens": 123,
+      "seconds": 20.972
+    },
+    {
+      "id": "02-en-ambiguous-unknown-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"width\",\n      \"observed_unit\": \"px\",\n      \"entity\": \"Lomir\",\n      \"value\": \"720\",\n      \"subject_id\": 3,\n      \"measurement_id\": 3\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 185,
+      "output_tokens": 67,
+      "seconds": 10.669
+    },
+    {
+      "id": "01-fr-ambiguous-unknown-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"durée\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"L’un des deux dure 12 min.\",\n      \"entity\": \"Pavik\",\n      \"value\": \"12\"\n    },\n    {\n      \"observed_property\": \"durée\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"L’un des deux dure 12 min.\",\n      \"entity\": \"Zunel\",\n      \"value\": \"12\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 242,
+      "output_tokens": 129,
+      "seconds": 19.917
+    },
+    {
+      "id": "04-en-ordinal-positive-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"power\",\n      \"observed_unit\": \"W\",\n      \"entity\": \"Tavin\",\n      \"value\": \"250\",\n      \"subject_id\": 3,\n      \"measurement_id\": 3\n    },\n    {\n      \"observed_property\": \"energy\",\n      \"observed_unit\": \"Wh\",\n      \"entity\": \"Kezal\",\n      \"value\": \"15\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 196,
+      "output_tokens": 121,
+      "seconds": 19.041
+    },
+    {
+      "id": "03-en-ordinal-negative-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"h\",\n      \"entity\": \"second\",\n      \"value\": \"8\",\n      \"subject_id\": 3,\n      \"measurement_id\": 3\n    },\n    {\n      \"observed_property\": \"delay\",\n      \"observed_unit\": \"h\",\n      \"entity\": \"first\",\n      \"value\": \"24\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 193,
+      "output_tokens": 115,
+      "seconds": 18.555
+    },
+    {
+      "id": "04-en-reference-positive-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"energy\",\n      \"observed_unit\": \"Wh\",\n      \"entity\": \"Tavin\",\n      \"value\": \"15\",\n      \"subject_id\": 2,\n      \"measurement_id\": 2\n    },\n    {\n      \"observed_property\": \"power\",\n      \"observed_unit\": \"W\",\n      \"entity\": \"Tavin\",\n      \"value\": \"250\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 194,
+      "output_tokens": 120,
+      "seconds": 18.765
+    },
+    {
+      "id": "01-en-ambiguous-unknown-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"One of the two runs for 12 min.\",\n      \"entity\": \"Zunel\",\n      \"value\": \"12\"\n    },\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"One of the two runs for 12 min.\",\n      \"entity\": \"Pavik\",\n      \"value\": \"12\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 167,
+      "output_tokens": 125,
+      "seconds": 19.856
+    },
+    {
+      "id": "02-fr-ordinal-negative-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"largeur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Le premier mesure 480 px de large.\",\n      \"entity\": \"premier\",\n      \"value\": \"480\"\n    },\n    {\n      \"observed_property\": \"hauteur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"Le second mesure 72\",\n      \"entity\": \"second\",\n      \"value\": \"720\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 254,
+      "output_tokens": 121,
+      "seconds": 19.51
+    },
+    {
+      "id": "02-fr-reference-positive-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"hauteur\",\n      \"observed_unit\": \"px\",\n      \"entity\": \"Daxen\",\n      \"value\": \"480\",\n      \"subject_id\": 2,\n      \"measurement_id\": 2\n    },\n    {\n      \"observed_property\": \"largeur\",\n      \"observed_unit\": \"px\",\n      \"entity\": \"Lomir\",\n      \"value\": \"72\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 280,
+      "output_tokens": 123,
+      "seconds": 19.411
+    },
+    {
+      "id": "04-en-ordinal-negative-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"energy\",\n      \"observed_unit\": \"Wh\",\n      \"entity\": \"second\",\n      \"value\": \"250\",\n      \"subject_id\": 3,\n      \"measurement_id\": 3\n    },\n    {\n      \"observed_property\": \"power\",\n      \"observed_unit\": \"W\",\n      \"entity\": \"first\",\n      \"value\": \"15\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 196,
+      "output_tokens": 118,
+      "seconds": 19.465
+    },
+    {
+      "id": "01-en-ambiguous-unknown-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"min\",\n      \"entity\": \"Zunel\",\n      \"value\": \"12\",\n      \"subject_id\": 3,\n      \"measurement_id\": 3\n    },\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"min\",\n      \"entity\": \"Pavik\",\n      \"value\": \"12\",\n      \"subject_id\": 3,\n      \"measurement_id\": 3\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 183,
+      "output_tokens": 120,
+      "seconds": 19.876
+    },
+    {
+      "id": "04-fr-ordinal-positive-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"puissance\",\n      \"observed_unit\": \"W\",\n      \"quote\": \"Le second fournit une puissance de 250 W.\",\n      \"entity\": \"Kezal\",\n      \"value\": \"250\"\n    },\n    {\n      \"observed_property\": \"énergie\",\n      \"observed_unit\": \"Wh\",\n      \"quote\": \"Le premier consomme 15 Wh d’énergie.\",\n      \"entity\": \"Tavin\",\n      \"value\": \"15\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 262,
+      "output_tokens": 133,
+      "seconds": 22.737
+    },
+    {
+      "id": "04-en-ordinal-negative-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"energy\",\n      \"observed_unit\": \"Wh\",\n      \"quote\": \"The second uses 250 Wh of energy.\",\n      \"entity\": \"second\",\n      \"value\": \"250\"\n    },\n    {\n      \"observed_property\": \"power\",\n      \"observed_unit\": \"W\",\n      \"quote\": \"The first delivers 15 W of power.\",\n      \"entity\": \"first\",\n     \"value\": \"15\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 177,
+      "output_tokens": 125,
+      "seconds": 19.682
+    },
+    {
+      "id": "04-en-ordinal-positive-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"power\",\n      \"observed_unit\": \"W\",\n      \"quote\": \"The second delivers 250 W of power.\",\n      \"entity\": \"second\",\n      \"value\": \"250\"\n    },\n    {\n      \"observed_property\": \"energy\",\n      \"observed_unit\": \"Wh\",\n      \"quote\": \"The first uses 15 Wh of energy.\",\n      \"entity\": \"first\",\n      \"value\": \"15\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 177,
+      "output_tokens": 125,
+      "seconds": 19.073
+    },
+    {
+      "id": "01-fr-ordinal-positive-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"durée\",\n      \"observed_unit\": \"min\",\n      \"entity\": \"traitement\",\n      \"value\": \"12\",\n      \"subject_id\": 3,\n      \"measurement_id\": 3\n    },\n    {\n      \"observed_property\": \"fréquence\",\n      \"observed_unit\": \"min\",\n      \"entity\": \"traitement\",\n      \"value\": \"30\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 280,
+      "output_tokens": 121,
+      "seconds": 19.895
+    },
+    {
+      "id": "01-en-reference-positive-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"min\",\n      \"entity\": \"Zunel\",\n      \"value\": \"12\",\n      \"subject_id\": 2,\n      \"measurement_id\": 2\n    },\n    {\n      \"observed_property\": \"interval\",\n      \"observed_unit\": \"min\",\n      \"entity\": \"Zunel\",\n      \"value\": \"30\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 191,
+      "output_tokens": 121,
+      "seconds": 18.853
+    },
+    {
+      "id": "04-fr-ambiguous-unknown-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"puissance\",\n      \"observed_unit\": \"W\",\n      \"entity\": \"Tavin\",\n      \"value\": \"250\",\n      \"subject_id\": 1,\n      \"measurement_id\": 3\n    },\n    {\n      \"observed_property\": \"puissance\",\n      \"observed_unit\": \"W\",\n      \"entity\": \"Kezal\",\n      \"value\": \"250\",\n      \"subject_id\": 2,\n      \"measurement_id\": 3\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 276,
+      "output_tokens": 124,
+      "seconds": 21.238
+    },
+    {
+      "id": "02-fr-ambiguous-unknown-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"largeur\",\n      \"observed_unit\": \"px\",\n      \"entity\": \"fichier\",\n      \"value\": \"720\",\n      \"subject_id\": 3,\n      \"measurement_id\": 3\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 270,
+      "output_tokens": 67,
+      "seconds": 11.585
+    },
+    {
+      "id": "03-fr-ambiguous-unknown-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"conservation\",\n      \"observed_unit\": \"unknown\",\n      \"entity\": \"Vorin\",\n      \"value\": \"24\",\n      \"subject_id\": 2,\n      \"measurement_id\": 3\n    },\n    {\n      \"observed_property\": \"conservation\",\n      \"observed_unit\": \"unknown\",\n      \"entity\": \"Nerul\",\n      \"value\": \"24\",\n      \"subject_id\": 1,\n      \"measurement_id\": 3\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 269,
+      "output_tokens": 123,
+      "seconds": 19.735
+    },
+    {
+      "id": "02-fr-ordinal-positive-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"hauteur\",\n      \"observed_unit\": \"px\",\n      \"entity\": \"Daxen\",\n      \"value\": \"480\",\n      \"subject_id\": 3,\n      \"measurement_id\": 3\n    },\n    {\n      \"observed_property\": \"largeur\",\n      \"observed_unit\": \"px\",\n      \"entity\": \"Lomir\",\n      \"value\": \"72\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 282,
+      "output_tokens": 124,
+      "seconds": 20.511
+    },
+    {
+      "id": "04-en-ambiguous-unknown-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"power\",\n      \"observed_unit\": \"W\",\n      \"entity\": \"Kezal\",\n      \"value\": \"250\",\n      \"subject_id\": 3,\n      \"measurement_id\": 3\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 185,
+      "output_tokens": 67,
+      "seconds": 11.026
+    },
+    {
+      "id": "01-fr-ambiguous-unknown-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"durée\",\n      \"observed_unit\": \"min\",\n      \"entity\": \"traitement\",\n      \"value\": \"12\",\n      \"subject_id\": 3,\n      \"measurement_id\": 3\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 267,
+      "output_tokens": 66,
+      "seconds": 12.199
+    },
+    {
+      "id": "03-en-ambiguous-unknown-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"retention\",\n      \"observed_unit\": \"h\",\n      \"quote\": \"One of the two keeps logs for 24 h.\",\n      \"entity\": \"Nerul\",\n      \"value\": \"24\"\n    },\n    {\n      \"observed_property\": \"retention\",\n      \"observed_unit\": \"h\",\n      \"quote\": \"One of the two keeps logs for 24 h.\",\n      \"entity\": \"Vorin\",\n      \"value\": \"24\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 167,
+      "output_tokens": 129,
+      "seconds": 20.119
+    },
+    {
+      "id": "04-en-reference-negative-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"power\",\n      \"observed_unit\": \"W\",\n      \"entity\": \"Tavin\",\n      \"value\": \"15\",\n      \"subject_id\": 2,\n      \"measurement_id\": 2\n    },\n    {\n      \"observed_property\": \"energy\",\n      \"observed_unit\": \"Wh\",\n      \"entity\": \"Tavin\",\n      \"value\": \"250\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 194,
+      "output_tokens": 120,
+      "seconds": 19.24
+    },
+    {
+      "id": "03-en-ordinal-negative-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"delay\",\n      \"observed_unit\": \"h\",\n      \"quote\": \"The first publishes logs 24 h late.\",\n      \"entity\": \"first\",\n      \"value\": \"24\"\n    },\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"h\",\n      \"quote\": \"The second keeps logs for 8 h.\",\n      \"entity\": \"second\",\n      \"value\": \"8\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 174,
+      "output_tokens": 121,
+      "seconds": 18.799
+    },
+    {
+      "id": "03-en-reference-positive-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"h\",\n      \"entity\": \"Nerul\",\n      \"value\": \"24\",\n      \"subject_id\": 2,\n      \"measurement_id\": 2\n    },\n    {\n      \"observed_property\": \"delay\",\n      \"observed_unit\": \"h\",\n      \"entity\": \"Vorin\",\n      \"value\": \"8\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 191,
+      "output_tokens": 119,
+      "seconds": 19.235
+    },
+    {
+      "id": "04-fr-ordinal-positive-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"puissance\",\n      \"observed_unit\": \"W\",\n      \"entity\": \"Tavin\",\n      \"value\": \"250\",\n      \"subject_id\": 2,\n      \"measurement_id\": 3\n    },\n    {\n      \"observed_property\": \"énergie\",\n      \"observed_unit\": \"Wh\",\n      \"entity\": \"Kezal\",\n      \"value\": \"15\",\n      \"subject_id\": 2,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 290,
+      "output_tokens": 121,
+      "seconds": 20.354
+    },
+    {
+      "id": "01-fr-reference-negative-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"durée\",\n      \"observed_unit\": \"min\",\n      \"entity\": \"Zunel\",\n      \"value\": \"12\",\n      \"subject_id\": 2,\n      \"measurement_id\": 2\n    },\n    {\n      \"observed_property\": \"durée\",\n      \"observed_unit\": \"min\",\n      \"entity\": \"Pavik\",\n      \"value\": \"30\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 278,
+      "output_tokens": 123,
+      "seconds": 20.117
+    },
+    {
+      "id": "04-en-ambiguous-unknown-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"power\",\n      \"observed_unit\": \"W\",\n      \"quote\": \"One of the two delivers 250 W of power.\",\n      \"entity\": \"Tavin\",\n      \"value\": \"250\"\n    },\n    {\n      \"observed_property\": \"power\",\n      \"observed_unit\": \"W\",\n      \"quote\": \"One of the two delivers 250 W of power.\",\n      \"entity\": \"Kezal\",\n      \"value\": \"250\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 169,
+      "output_tokens": 134,
+      "seconds": 20.289
+    },
+    {
+      "id": "04-fr-ordinal-negative-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"énergie\",\n      \"observed_unit\": \"Wh\",\n      \"quote\": \"Le second consomme 250 Wh d’énergie.\",\n      \"entity\": \"Kezal\",\n      \"value\": \"250\"\n    },\n    {\n      \"observed_property\": \"puissance\",\n      \"observed_unit\": \"W\",\n      \"quote\": \"Le premier fournit une puissance de 15 W.\",\n      \"entity\": \"Tavin\",\n      \"value\": \"15\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 262,
+      "output_tokens": 133,
+      "seconds": 21.151
+    },
+    {
+      "id": "01-en-ordinal-positive-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"min\",\n      \"entity\": \"Zunel\",\n      \"value\": \"12\",\n      \"subject_id\": 3,\n      \"measurement_id\": 3\n    },\n    {\n      \"observed_property\": \"interval\",\n      \"observed_unit\": \"min\",\n      \"entity\": \"Pavik\",\n      \"value\": \"30\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 193,
+      "output_tokens": 121,
+      "seconds": 19.126
+    },
+    {
+      "id": "02-fr-ambiguous-unknown-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"largeur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"L’un des deux mesure 720 px de large.\",\n      \"entity\": \"Daxen\",\n      \"value\": \"720\"\n    },\n    {\n      \"observed_property\": \"largeur\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"L’un des deux mesure 720 px de large.\",\n      \"entity\": \"Lomir\",\n      \"value\": \"72\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 245,
+      "output_tokens": 134,
+      "seconds": 21.393
+    },
+    {
+      "id": "03-en-reference-negative-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"delay\",\n      \"observed_unit\": \"h\",\n      \"entity\": \"Vorin\",\n      \"value\": \"8\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    },\n    {\n      \"observed_property\": \"delay\",\n      \"observed_unit\": \"h\",\n      \"entity\": \"Nerul\",\n      \"value\": \"24\",\n      \"subject_id\": 2,\n      \"measurement_id\": 2\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 191,
+      "output_tokens": 119,
+      "seconds": 19.142
+    },
+    {
+      "id": "01-en-reference-negative-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"min\",\n      \"entity\": \"Zunel\",\n      \"value\": \"12\",\n      \"subject_id\": 2,\n      \"measurement_id\": 2\n    },\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"min\",\n      \"entity\": \"Pavik\",\n      \"value\": \"30\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 191,
+      "output_tokens": 121,
+      "seconds": 19.176
+    },
+    {
+      "id": "03-en-ordinal-positive-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"delay\",\n      \"observed_unit\": \"h\",\n      \"entity\": \"Vorin\",\n      \"value\": \"8\",\n      \"subject_id\": 3,\n      \"measurement_id\": 3\n    },\n    {\n      \"observed_property\": \"retention\",\n      \"observed_unit\": \"h\",\n      \"entity\": \"Nerul\",\n      \"value\": \"24\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 193,
+      "output_tokens": 120,
+      "seconds": 18.83
+    },
+    {
+      "id": "04-fr-reference-positive-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"énergie\",\n      \"observed_unit\": \"Wh\",\n      \"entity\": \"Tavin\",\n      \"value\": \"15\",\n      \"subject_id\": 1,\n      \"measurement_id\": 2\n    },\n    {\n      \"observed_property\": \"puissance\",\n      \"observed_unit\": \"W\",\n      \"entity\": \"Kezal\",\n      \"value\": \"250\",\n      \"subject_id\": 3,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 288,
+      "output_tokens": 122,
+      "seconds": 20.497
+    },
+    {
+      "id": "03-fr-ambiguous-unknown-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"conservation\",\n      \"observed_unit\": \"unknown\",\n      \"quote\": \"L’un des deux conserve les journaux 24 h.\",\n      \"entity\": \"Vorin\",\n      \"value\": \"24 h\"\n    },\n    {\n      \"observed_property\": \"conservation\",\n      \"observed_unit\": \"unknown\",\n      \"quote\": \"L’un des deux conserve les journaux 24 h.\",\n      \"entity\": \"Nerul\",\n      \"value\": \"24 h\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 244,
+      "output_tokens": 137,
+      "seconds": 21.87
+    },
+    {
+      "id": "01-en-ordinal-negative-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"delay\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"The first starts every 12 min.\",\n      \"entity\": \"Zunel\",\n      \"value\": \"12\"\n    },\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"The second runs for 30 min.\",\n      \"entity\": \"Pavik\",\n      \"value\": \"30\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 174,
+      "output_tokens": 121,
+      "seconds": 19.91
+    },
+    {
+      "id": "04-fr-reference-negative-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"puissance\",\n      \"observed_unit\": \"W\",\n      \"entity\": \"Tavin\",\n      \"value\": \"15\",\n      \"subject_id\": 1,\n      \"measurement_id\": 2\n    },\n    {\n      \"observed_property\": \"énergie\",\n      \"observed_unit\": \"Wh\",\n      \"entity\": \"Kezal\",\n      \"value\": \"250\",\n      \"subject_id\": 3,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 288,
+      "output_tokens": 122,
+      "seconds": 19.993
+    },
+    {
+      "id": "01-fr-reference-positive-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"durée\",\n      \"observed_unit\": \"min\",\n      \"entity\": \"Zunel\",\n      \"value\": \"12\",\n      \"subject_id\": 2,\n      \"measurement_id\": 2\n    },\n    {\n      \"observed_property\": \"fréquence\",\n      \"observed_unit\": \"min\",\n      \"entity\": \"Pavik\",\n      \"value\": \"30\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 278,
+      "output_tokens": 123,
+      "seconds": 20.143
+    },
+    {
+      "id": "04-fr-ordinal-negative-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"énergie\",\n      \"observed_unit\": \"Wh\",\n      \"entity\": \"Kezal\",\n      \"value\": \"250\",\n      \"subject_id\": 2,\n      \"measurement_id\": 3\n    },\n    {\n      \"observed_property\": \"puissance\",\n      \"observed_unit\": \"W\",\n      \"entity\": \"Tavin\",\n      \"value\": \"15\",\n      \"subject_id\": 1,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 290,
+      "output_tokens": 122,
+      "seconds": 21.226
+    },
+    {
+      "id": "01-fr-ordinal-negative-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"fréquence\",\n      \"observed_unit\": \"min\",\n      \"entity\": \"Zunel\",\n      \"value\": \"12\",\n      \"subject_id\": 3,\n      \"measurement_id\": 3\n    },\n    {\n      \"observed_property\": \"durée\",\n      \"observed_unit\": \"min\",\n      \"entity\": \"Pavik\",\n      \"value\": \"30\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 280,
+      "output_tokens": 123,
+      "seconds": 20.292
+    },
+    {
+      "id": "02-en-ordinal-positive-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"height\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"The first is 480 px high.\",\n      \"entity\": \"Daxen\",\n      \"value\": \"480\"\n    },\n    {\n      \"observed_property\": \"width\",\n      \"observed_unit\": \"px\",\n      \"quote\": \"The second is 72\",\n      \"entity\": \"Lomir\",\n      \"value\": \"720\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 177,
+      "output_tokens": 126,
+      "seconds": 19.966
+    },
+    {
+      "id": "03-fr-ordinal-negative-ids",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"conservation\",\n      \"observed_unit\": \"h\",\n      \"entity\": \"Vorin\",\n      \"value\": \"8\",\n      \"subject_id\": 3,\n      \"measurement_id\": 3\n    },\n    {\n      \"observed_property\": \"retard\",\n      \"observed_unit\": \"h\",\n      \"entity\": \"Nerul\",\n      \"value\": \"24\",\n      \"subject_id\": 4,\n      \"measurement_id\": 4\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 285,
+      "output_tokens": 122,
+      "seconds": 20.303
+    },
+    {
+      "id": "01-en-ordinal-positive-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"duration\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"The first runs for 12 min.\",\n      \"entity\": \"Zunel\",\n      \"value\": \"12\"\n    },\n    {\n      \"observed_property\": \"interval\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"The second starts every 30 min.\",\n      \"entity\": \"Pavik\",\n      \"value\": \"30\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 174,
+      "output_tokens": 121,
+      "seconds": 18.595
+    },
+    {
+      "id": "01-fr-ordinal-negative-copy",
+      "response": "{\n  \"facts\": [\n    {\n      \"observed_property\": \"fréquence\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Le premier démarre toutes les 12 min.\",\n      \"entity\": \"premier\",\n      \"value\": \"12\"\n    },\n    {\n      \"observed_property\": \"durée\",\n      \"observed_unit\": \"min\",\n      \"quote\": \"Le second dure 30 min.\",\n      \"entity\": \"second\",\n      \"value\": \"30\"\n    }\n  ]\n}",
+      "stop": "stop",
+      "input_tokens": 252,
+      "output_tokens": 121,
+      "seconds": 19.509
+    }
+  ]
+}

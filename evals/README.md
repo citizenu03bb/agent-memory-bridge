@@ -42,6 +42,8 @@ The [public forum pilot](PUBLIC.md) checks standalone questions with two blind a
 
 [Entity copying](ENTITIES.md) tests explicit name constraints on new subjects and pronouns in English and French. See [paired results](ENTITIES_RESULTS.md).
 
+[Sentence IDs](LINKS.md) tests bilingual subject and measurement links with competing antecedents. See [results](LINKS_RESULTS.md).
+
 ## Reproduce
 
 ```sh
