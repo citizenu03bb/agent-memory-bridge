@@ -79,12 +79,12 @@ def _current(graph, row):
             and row["id"] == _identity(graph, src, dst))
 
 
-def enqueue_reviews(note_id: str, agent: str) -> list[dict]:
+def enqueue_reviews(note_id: str, agent: str, *, blocking: bool = True) -> list[dict]:
     """Append only unseen versions. Repeating a scan never reopens a decision."""
     agent = agent.strip().lower()
     if not agent:
         raise ValueError("Agent name cannot be empty.")
-    with links._Locked():
+    with links._Locked(blocking=blocking):
         graph = Graph(source="all", strict=True)
         focus = links.canonical(note_id)
         if focus not in graph.nodes:
@@ -183,3 +183,37 @@ def get_review(review_id: str) -> dict:
         if row["id"] == review_id:
             return row
     raise ValueError("Unknown review")
+
+
+def after_record(note_id: str, agent: str) -> dict:
+    """Best effort after commit. A failed scan can be repeated without duplicates."""
+    try:
+        rows = enqueue_reviews(note_id, agent, blocking=False)
+    except Exception as exc:
+        return {"node": note_id, "skipped": type(exc).__name__}
+    return {"node": note_id, "created": len(rows)}
+
+
+def record_notice(result: dict, *, mcp=False) -> str:
+    report = result.get("reviews", {})
+    if not report.get("created") and not report.get("skipped"):
+        return ""
+    node = report["node"]
+    if "skipped" in report:
+        retry = f"enqueue_reviews(node={node!r}, agent={result['agent']!r})" if mcp else f"review scan {node}"
+        return f"[reviews] Scan incomplete ({report['skipped']}). Retry with {retry}."
+    follow = f"list_reviews(node={node!r})" if mcp else f"review list --node {node}"
+    return f"[reviews] Queued {report['created']}. No links created. Check {follow}."
+
+
+def pending_for(graph: Graph, keys: set[str]) -> list[str]:
+    """Read only the journals, using the same snapshot as brief for visibility and freshness.
+
+    Do not create a lock file on a read. A concurrent partial append fails the
+    strict replay and is reported as unavailable by the caller.
+    """
+    if not keys or not reviews_path().exists():
+        return []
+    return [row["id"] for row in _replay().values()
+            if row["status"] == "pending" and (row["src"] in keys or row["dst"] in keys)
+            and _current(graph, row)]

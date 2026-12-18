@@ -32,7 +32,7 @@ def list_memories() -> str:
     return core_list()
 
 
-@app.tool(name="memory_brief", description="Compact project context. Check missing pins and conflicts. "
+@app.tool(name="memory_brief", description="Compact project context. Check missing pins, conflicts and pending reviews (get_review). "
           "Coverage is unknown: follow up with search_memories, read_memory and memory_neighbors.")
 def memory_brief(project: str, task: str, budget: int = 1500, format: str = "text") -> str:
     try:
@@ -67,7 +67,7 @@ def read_memory(slug: str) -> str:
 @app.tool(
     name="record_memory",
     description=(
-        "Record a persistent memory note in the neutral store. "
+        "Record a neutral note and queue possible changes for review without linking. "
         "Strict Evidence-Bound contract: for scope='shared', a non-empty external verifiable 'evidence' "
         "('file:...', 'commit:...', 'user:...') is strictly required. "
         "Model-specific behavioral rules or self-discipline notes must NOT be recorded here; "
@@ -114,6 +114,7 @@ def record_memory(
             f"Evidence: {res['evidence']}\n"
             f"Agent: {res['agent']}\n"
             f"Date: {res['date']}"
+            + (("\n" + notice) if (notice := reviews.record_notice(res, mcp=True)) else "")
             + (("\n\n" + graph_note) if (graph_note := report_text(res.get("graph"))) else "")
         )
     except (ValueError, FileExistsError) as e:

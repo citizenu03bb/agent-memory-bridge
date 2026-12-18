@@ -86,12 +86,19 @@ def active_links() -> Dict[Tuple[str, str], dict]:
 class _Locked:
     """Exclusive lock on links.jsonl.lock: one writer at a time, across processes."""
 
+    def __init__(self, *, blocking=True):
+        self.blocking = blocking
+
     def __enter__(self):
         import fcntl
         p = links_path()
         p.parent.mkdir(parents=True, exist_ok=True)
         self.fd = os.open(str(p) + ".lock", os.O_RDWR | os.O_CREAT, 0o644)
-        fcntl.flock(self.fd, fcntl.LOCK_EX)
+        try:
+            fcntl.flock(self.fd, fcntl.LOCK_EX | (0 if self.blocking else fcntl.LOCK_NB))
+        except BaseException:
+            os.close(self.fd)
+            raise
         return self
 
     def __exit__(self, *exc):

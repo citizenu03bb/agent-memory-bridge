@@ -185,15 +185,17 @@ def brief(project: str, task: str, budget: int = 1500, format: str = "text") -> 
     pins = [e["id"] for e in candidates if e.get("pinned")]
     follow = "search / read / memory_neighbors"
 
-    def render(entries):
+    def render(entries, follow=follow, **signals):
         included = {e["id"] for e in entries}
         missing = [key for key in pins if key not in included]
         omitted = len(candidates) - len(entries)
         if format == "json":
             return _json(dict(missing_pins=missing, omitted=omitted, coverage="unknown",
-                              counting=mode, follow_up=follow, entries=entries)) + "\n"
+                              counting=mode, follow_up=follow, **signals, entries=entries)) + "\n"
         alert = "MISSING PINS: " + ", ".join(missing) + "\n" if missing else ""
         header = f"{mode} | omitted={omitted} | semantic coverage unknown | {follow}"
+        for key, value in signals.items():
+            header += f" | {key}={_json(value)}"
         return alert + "\n".join([header] + [_text(e) for e in entries]) + "\n"
 
     selected = []
@@ -206,4 +208,27 @@ def brief(project: str, task: str, budget: int = 1500, format: str = "text") -> 
         if count(trial) <= budget:
             selected.append(entry)
             output = trial
+
+    # Enrich only the selected context. Suggestions never displace a pin,
+    # alter ranking, or hide an excerpt. Prefer a count over a partial ID.
+    if not selected:
+        return output
+    from .reviews import pending_for
+    keys = {entry.get("current", entry["id"]) for entry in selected}
+    try:
+        pending = pending_for(graph, keys)
+    except Exception:
+        trial = render(selected, reviews_unavailable=True)
+        if count(trial) > budget:
+            trial = render(selected, follow="read", reviews_unavailable=True)
+        return trial if count(trial) <= budget else output
+    if pending:
+        for n in range(min(3, len(pending)), -1, -1):
+            ids = {"review_ids": pending[:n]} if n else {}
+            trial = render(selected, pending_reviews=len(pending), **ids)
+            if count(trial) <= budget:
+                return trial
+        trial = render(selected, follow="read", pending_reviews=len(pending))
+        if count(trial) <= budget:
+            return trial
     return output

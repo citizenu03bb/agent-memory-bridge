@@ -750,9 +750,16 @@ def record_memory(
     except Exception as e:
         graph_report = {"skipped": f"graph check unavailable: {e}"}
 
+    # Only ordinary notes enter the queue. Attempts have a separate evidence lifecycle.
+    review_fields = {}
+    if clean_kind != "attempt":
+        from .reviews import after_record
+        review_fields["reviews"] = after_record("neutral:" + note_path.stem, clean_agent)
+
     return {
         "status": "success",
         "graph": graph_report,
+        **review_fields,
         **({"maturity": "observed", "warnings": warnings} if clean_kind == "attempt" else {}),
         "file": str(note_path),
         "filename": filename,

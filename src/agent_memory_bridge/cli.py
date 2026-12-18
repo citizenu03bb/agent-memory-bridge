@@ -260,6 +260,8 @@ def main(argv: List[str] = None) -> int:
             print(f"Kind: {res['kind']}")
             print(f"Evidence: {res['evidence']}")
             from .graph.check import report_text
+            if notice := reviews.record_notice(res):
+                print(notice)
             note = report_text(res.get("graph"))
             if note:
                 print(note)
