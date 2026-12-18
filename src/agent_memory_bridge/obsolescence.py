@@ -3,7 +3,7 @@
 No proposal changes availability, status or the pool for subsequent comparisons.
 Only likely_supersedes has a direction (src replaces dst).
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime, timezone
 import re
 from typing import Literal
@@ -34,6 +34,35 @@ class _Note:
     day: date | None
     minute: datetime | None
     effective: bool
+    title: frozenset[str] = frozenset()
+    lead: tuple["_Note", ...] = ()
+    parts: tuple["_Note", ...] = ()
+
+
+# The rules in _compare read one statement. Every calibration fixture (E4, E4 bis,
+# E4 ter) has at most 10 terms; real notes often hold dozens of facts, where a
+# cue, value or "also" anywhere in the text says nothing about the shared one.
+_LONG = 25
+_SPLIT = re.compile(r"\n+|(?<=[.!?;])\s+(?=[A-Z\u00C0-\u00DD`*(\"'])")
+_RANK = {"likely_supersedes": 0, "possible_conflict": 1, "needs_context": 2}
+
+
+def _values(text):
+    return (tuple(re.findall(r"`([^`\n]+)`", text))
+            or tuple(re.findall(r"(?<!\w)\d+(?:[.,]\d+)?(?:\s*(?:ms|gb|mb|kw|px|%|[smhd]))?(?!\w)",
+                                text, re.I))
+            or tuple(re.findall(r"\b[\w.-]+\s*=\s*([^\s;,]+)", text)))
+
+
+def _statements(note, text):
+    out = []
+    for raw in _SPLIT.split(text):
+        raw = re.sub(r"^\s*(?:[-*+>]|\d+[.)]|#+)\s*", "", raw).strip()
+        terms = frozenset(_tokens(raw))
+        if len(terms) >= 4:
+            out.append(replace(note, text=_fold(raw), terms=terms, values=_values(raw),
+                               title=frozenset(), lead=(), parts=()))
+    return tuple(out)
 
 
 def _time(value):
@@ -73,13 +102,16 @@ def _note(node):
         return None
     day, minute = _time(meta.get("effective_at", meta.get("date")))
     terms = frozenset(_tokens(text))
-    values = tuple(re.findall(r"`([^`\n]+)`", text))
-    if not values:
-        values = tuple(re.findall(r"(?<!\w)\d+(?:[.,]\d+)?(?:\s*(?:ms|gb|mb|kw|px|%|[smhd]))?(?!\w)",
-                                  text, re.I))
-    if not values:
-        values = tuple(re.findall(r"\b[\w.-]+\s*=\s*([^\s;,]+)", text))
-    return _Note(node["id"], scope, _fold(text), terms, tags, values, day, minute, "effective_at" in meta)
+    note = _Note(node["id"], scope, _fold(text), terms, tags, _values(text), day, minute,
+                 "effective_at" in meta)
+    if len(terms) <= _LONG:
+        return note
+    # A title or description summarizes the note and is compared as a statement.
+    heads = [meta[f] for f in ("title", "name", "description") if isinstance(meta.get(f), str)]
+    title = frozenset(t for t in _tokens(re.sub(r"[_-]", " ", heads[0] if heads else ""))
+                      if not t.isdigit())
+    lead = _statements(note, "\n".join(h for h in heads if not re.fullmatch(r"[\w-]+", h)))
+    return replace(note, title=title, lead=lead, parts=_statements(note, text))
 
 
 def _has(pattern, text):
@@ -115,7 +147,34 @@ def _order(a, b):
     return a.day, b.day
 
 
-def _compare(a, b):
+def _pair(a, b):
+    """Short notes are single statements. Long notes need a shared subject, then
+    the statement rules apply to aligned statements, never to the whole text."""
+    if not (a.parts or b.parts):
+        return _compare(a, b)
+    if a.scope != b.scope or not (a.tags & b.tags or len(a.title & b.title) >= 2):
+        return None
+    found = []
+    # Summaries of one subject share most title words; then a changed value in
+    # them stands for the note, even when each summary also says more.
+    small = min(len(a.title), len(b.title))
+    summary = bool(small) and len(a.title & b.title) >= 0.5 * small
+    for x in a.lead or (a,):
+        for y in b.lead or (b,):
+            found.append(_compare(x, y, same_subject=summary))
+    for x in a.parts or (a,):
+        for y in b.parts or (b,):
+            common = x.terms & y.terms
+            if len(common) >= 3 and len(common) >= 0.6 * min(len(x.terms), len(y.terms)):
+                found.append(_compare(x, y))
+    found = [p for p in found if p]
+    if not found:
+        return None
+    best = min(found, key=lambda p: _RANK[p.kind])
+    return replace(best, reasons=(*best.reasons, "statement_match"))
+
+
+def _compare(a, b, same_subject=False):
     if a.scope != b.scope or a.text == b.text:
         return None
     common = a.terms & b.terms
@@ -147,7 +206,7 @@ def _compare(a, b):
     # An unordered bag of words would also match reversed subject/object pairs.
     same_field = (changed and len(a.values) == len(b.values) == 1
                   and x.replace(_fold(a.values[0]), "#", 1) == y.replace(_fold(b.values[0]), "#", 1))
-    dense = len(common) >= 0.6 * max(len(a.terms), len(b.terms))
+    dense = same_subject or len(common) >= 0.6 * max(len(a.terms), len(b.terms))
     requirement = _has(_REQUIREMENT, x + " " + y)
     current = changed and dense and _has(_CURRENT, y)
     if migration and not (px & py or dense):
@@ -214,7 +273,7 @@ def detect_obsolescence(graph: Graph, note_id: str) -> list[Proposal]:
             continue
         peer = _note(graph.nodes[key])
         if peer is not None:
-            proposal = _compare(peer, focus)
+            proposal = _pair(peer, focus)
             if proposal:
                 proposals.append(proposal)
     return proposals

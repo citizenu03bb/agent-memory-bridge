@@ -182,7 +182,7 @@ In `brief`, context overlap boosts relevant attempts. JSON separates `maturity` 
 
 ### Assisted review
 
-**A queued suggestion leaves both notes and their graph status unchanged.** After a successful `record` or `record_memory`, the bridge compares the new note with active notes in the same scope. The local detector needs no model. It uses words, tags, dates and cues such as changed values or completed tasks. It can miss paraphrases or confuse different settings. A newer timestamp alone cannot settle a disagreement. An edit made directly in a native store needs a manual `review scan`. [Attempts](#reusable-attempts) have their own evidence review.
+**A queued suggestion leaves both notes and their graph status unchanged.** After a successful `record` or `record_memory`, the bridge compares the new note with active notes in the same scope. The local detector needs no model. It uses words, tags, dates and cues such as changed values or completed tasks. It can miss paraphrases or confuse different settings. A long note (more than 25 terms) is never judged as one block: the pair first needs a shared tag or two shared title words, then the rules apply to its title, description and aligned sentences or bullets. A newer timestamp alone cannot settle a disagreement. An edit made directly in a native store needs a manual `review scan`. [Attempts](#reusable-attempts) have their own evidence review.
 
 #### Try a change in an isolated store
 

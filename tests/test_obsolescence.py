@@ -122,3 +122,46 @@ def test_literal_subject_is_not_a_setting():
 def test_title_alone_cannot_connect_different_topics():
     meta = {"title": "Project infrastructure update"}
     assert not pair("Workers `2`", "Queues now `4`", meta, meta)
+
+
+# Long multi-fact notes: whole-text cues must not decide; aligned statements do.
+FILLER = ("Context: the operator reviewed the rollout notes with the team and recorded "
+          "follow up items about monitoring dashboards, alert routing, retention windows, "
+          "documentation owners and quarterly capacity planning for the platform.")
+SERVER_OLD = ("Live `media-server.service` upgraded to build abc123, cache=1500 (~120 pp / 19.8 t/s).\n"
+              "- Verified with a short prompt on the evening of the upgrade.\n" + FILLER)
+SERVER_NEW = ("Final live `media-server.service` tuning: build abc123+prefetch, cache=1500, "
+              "share=0.6 (140 pp / 21.9 t/s).\n- Prefetch flag also enabled in the unit.\n" + FILLER)
+
+
+def long_pair(old, new, before=None, after=None):
+    # Titles are plain summaries, like real ones, without inline code.
+    return pair(old, new, {"title": old.split("\n")[0].replace("`", ""), **(before or {})},
+                {"title": new.split("\n")[0].replace("`", ""), **(after or {})})
+
+
+def test_unrelated_long_notes_stay_quiet():
+    # Two shared words, differing literals and a requirement word anywhere used to flag.
+    git = ("Projects for publication must use the no-reply identity `id@example` for Pat.\n" + FILLER)
+    health = ("Pat tracks a 2018 to 2026 recovery pattern per weekly review notes.\n"
+              "Publication of the diary is not planned.\n" + FILLER.replace("platform", "household"))
+    assert not long_pair(git, health)
+
+
+def test_long_notes_compare_their_summaries():
+    p, = long_pair(SERVER_OLD, SERVER_NEW, {"tags": ["media"]}, {"tags": ["media"]})
+    assert (p.src, p.dst, p.kind) == ("neutral:b", "neutral:a", r1.REPLACE)
+    assert {"current_state", "statement_match"} <= set(p.reasons)
+
+
+def test_long_notes_need_a_shared_subject():
+    other = ("Nightly `backup-agent.service` retention: keep=30 days, compress=zstd.\n"
+             "- Restore drill also scheduled for the platform.\n" + FILLER)
+    assert not long_pair(SERVER_OLD, other, {"tags": ["media"]}, {"tags": ["backup"]})
+
+
+def test_long_progress_reports_complete_each_other():
+    b = "Checkpoint B: phases 1 and 2 finished, ready for phases 3 and 4.\n" + FILLER
+    d = "Checkpoint D: phases 1 to 4 finished end to end.\n" + FILLER
+    p, = long_pair(b, d, {"tags": ["checkpoint"]}, {"tags": ["checkpoint"]})
+    assert (p.src, p.kind) == ("neutral:b", r1.REPLACE) and "completion" in p.reasons
