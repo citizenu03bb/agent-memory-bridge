@@ -74,9 +74,26 @@ Save a new persistent memory note in the neutral store with structured YAML fron
 
 Ordinary records can queue suggestions automatically. If scanning fails, the note is already saved. Retry with `agent-memory-bridge review scan <memory-id>` (MCP `enqueue_reviews`). Attempts use `review-attempt` separately.
 
-### `agent-memory-bridge review show <review-id>`
+### `agent-memory-bridge review list|show|scan|accept|reject|defer`
 
-Only decide a review when authorized and after checking the evidence. Use `review defer` for missing evidence or `review reject` for compatible claims, each followed by the review ID and `--reason`. Inspect deferred items with `review list --status deferred`. For a verified change use `review accept <review-id> --relation supersedes --replacement <memory-id> --reason "…"`. For an unresolved contradiction specify `--relation contradicts` and omit the replacement. MCP `decide_review` takes `review_id`, `decision`, `agent`, `reason` and optional `relation` and `replacement`. Acceptance writes a critical link. Verify with `status`.
+Inspect with `review list [--node <memory-id>] [--status pending|deferred|rejected|accepted|stale|all]` and `review show <review-id>`. Decide with `review reject|defer <review-id> --reason "…"`, `review accept <review-id> --relation supersedes --replacement <memory-id> --reason "…"`, or `--relation contradicts` without a replacement. Add `--agent <your name>`. Follow the rules below.
+
+## Maintain the graph (any agent, with evidence)
+
+Any agent may scan the queue and decide reviews (`review accept|reject|defer`), or `link` and `unlink`, without asking first, provided it has evidence. Every decision is logged with the agent and its reason. To change one later, `unlink` with a reason.
+
+1. **Read both notes in full** with `read`, not the brief excerpt or the review summary.
+2. **Check the claim against its source of truth** when one is reachable: the config file, `git log`, `gh repo view`, the running service. Both notes can be wrong.
+3. **Cite that check in `--reason`**, e.g. `vision.conf has CPU_SHARE=0.6 as in the new note` or `gh repo view: PRIVATE`. If you cannot cite a checkable fact, `defer` and say what would settle it.
+4. **Choose the decision:**
+   - Accept `supersedes` only if the old note holds no fact that is still true. Briefs then quote the successor instead of the old note, so a fact only the old note holds disappears from briefs. Record that fact in a new neutral note first, or reject.
+   - Reject when the notes complement each other: successive progress reports or checkpoints, a plan and its execution, different facets of one subject. The detector often labels progress reports `likely_supersedes`.
+   - Accept `contradicts` only for a conflict that no source of truth settles. If one does, fix the wrong note instead.
+5. **A wrong note in a native store** (Claude Code, Codex) is never written by the bridge. Correct it through the owning agent's own memory mechanism, or tell the user, then reject the review and cite the correction.
+6. **`stale`** means a note changed or stopped being active. Re-read it and `review scan` the active endpoint.
+7. **Verify** the result with `status <memory-id>`.
+
+**Consolidation pass.** Run `agent-memory-bridge review scan neutral:<slug>` for each note in `~/.local/share/agent-memory/notes/`, then work through `review list --limit 100`. The detector is deterministic and uses no model. It misses paraphrases and French/English pairs. Treat a proposal as a prompt, not a verdict. Also look yourself for missed pairs, such as the same service or the same title prefix on different dates. If a scan floods the queue with unrelated pairs, reject them with one shared reason and report the detector problem.
 
 ## MCP Tools (Native for Antigravity)
 
@@ -85,3 +102,4 @@ If running in an MCP-enabled agent like Antigravity, the `agent-memory` MCP serv
 - `search_memories(query="...", case_sensitive=False, regex=False)`
 - `read_memory(slug="...")`
 - `record_memory(title="...", content="...", evidence="...", agent="antigravity", tags=[...], scope="shared", kind="fact")`
+- `memory_brief`, `memory_status`, `enqueue_reviews`, `list_reviews`, `get_review`, `decide_review(review_id, decision, reason, agent, relation=None, replacement=None)`, `link_memories`, `unlink_memories`

@@ -227,6 +227,8 @@ The first brief should show one pending pair. After acceptance, the old note is 
 
 #### Inspect and decide
 
+**Any agent may decide, with evidence.** No separate authorization is needed. Read both notes in full, check the claim against its source of truth (configuration, git history, the service itself), and cite that check in the reason. Without a checkable fact, defer. Accept `supersedes` only if the old note holds no fact that is still true: briefs quote the successor instead, so a fact found only in the old note stops appearing. Record that fact first, or reject. Successive progress reports, a plan and its execution, or different facets of one subject complement each other. Reject such pairs. If a native-store note (Claude Code, Codex) is wrong, correct it through that agent's own memory, then reject citing the correction.
+
 Use the **review ID** from `review_ids` or the queue's `items[].id` for the decision. Use the **memory IDs** in `src` and `dst` for `read` and `status`. Check both sources, their project, environment and effective dates. A completed backup, for example, leaves a daily backup requirement in force.
 
 | Suggestion | Default on explicit acceptance | What to verify |
@@ -479,7 +481,7 @@ The page inlines the full text of every note: open it locally, never publish it.
 
 ## Skill Installation & Symlinks
 
-The repo ships a `consult-memory` skill in two flavours: read-write (`skill/`) for agents without native memory, and read-only (`skill-readonly/`) for Claude Code and Codex, which record through their own mechanism. It also ships `memory-graph/`, a skill for every agent that drives the `graph`, `link` and `record --links` commands (see [Memory graph](#memory-graph)). To link the skills into every installed agent:
+The repo ships a `consult-memory` skill in two flavours: read-write (`skill/`) for agents without native memory, and a variant without recording (`skill-readonly/`) for Claude Code and Codex, which record through their own mechanism. Both explain how any agent maintains the review queue and links with evidence. It also ships `memory-graph/`, a skill for every agent that drives the `graph`, `link` and `record --links` commands (see [Memory graph](#memory-graph)). To link the skills into every installed agent:
 
 ```bash
 # Preview changes

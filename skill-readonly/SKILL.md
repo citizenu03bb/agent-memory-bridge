@@ -1,16 +1,16 @@
 ---
 name: consult-memory
-description: Query the user's persistent agent memories across Claude Code (~/.claude/projects/*/memory/), Codex (~/.codex/memories/), and the neutral agent store (~/.local/share/agent-memory/). Use when you need historical context, user preferences, prior research findings, production deployments, or hardware/environment constraints.
+description: Query the user's persistent agent memories and maintain their review queue and links across Claude Code (~/.claude/projects/*/memory/), Codex (~/.codex/memories/), and the neutral agent store (~/.local/share/agent-memory/). Use when you need historical context, user preferences, prior research findings, production deployments, or hardware/environment constraints.
 ---
 
-# consult-memory (Read-Only)
+# consult-memory (no recording)
 
 The user maintains persistent memory stores across sessions:
 1. `~/.claude/projects/` populated by Claude Code sessions (global memory in the home-directory project, e.g. `-home-<user>/memory/`, plus project-specific memories).
 2. `~/.codex/memories/` populated by Codex sessions (`memory_summary.md`, `MEMORY.md`, and `rollout_summaries/`).
 3. `~/.local/share/agent-memory/` neutral persistent store populated by Antigravity, Pi, and CLI sessions (`INDEX.md` and `notes/`).
 
-This skill lets you query all stores transparently. (For agents with native memory stores such as Claude Code or Codex, recording is managed via your native mechanism).
+This skill lets you query all stores transparently and maintain the shared graph. Agents with native memory stores, such as Claude Code or Codex, record new memories through their own mechanism, not here.
 
 ## When to consult
 
@@ -49,3 +49,24 @@ Search across memory bodies in Claude, Codex, and Neutral stores. Returns matchi
 Print the full body of a specific memory file across all stores.
 - Qualified ID: `claude:global/<slug>`, `claude:<project>/<slug>`, `codex:<slug>`, `codex:rollout/<name>`, or `neutral:<slug>`.
 - Naked slug: resolved automatically via strict total order (exact cwd match $\to$ exact global Claude $\to$ exact unique Neutral/Codex $\to$ unique substring match).
+
+### `agent-memory-bridge review list|show|scan|accept|reject|defer`
+
+Inspect with `review list [--node <memory-id>] [--status pending|deferred|rejected|accepted|stale|all]` and `review show <review-id>`. Decide with `review reject|defer <review-id> --reason "…"`, `review accept <review-id> --relation supersedes --replacement <memory-id> --reason "…"`, or `--relation contradicts` without a replacement. Add `--agent <your name>`. MCP: `enqueue_reviews`, `list_reviews`, `get_review`, `decide_review`. Follow the rules below.
+
+## Maintain the graph (any agent, with evidence)
+
+Any agent may scan the queue and decide reviews (`review accept|reject|defer`), or `link` and `unlink`, without asking first, provided it has evidence. Every decision is logged with the agent and its reason. To change one later, `unlink` with a reason.
+
+1. **Read both notes in full** with `read`, not the brief excerpt or the review summary.
+2. **Check the claim against its source of truth** when one is reachable: the config file, `git log`, `gh repo view`, the running service. Both notes can be wrong.
+3. **Cite that check in `--reason`**, e.g. `vision.conf has CPU_SHARE=0.6 as in the new note` or `gh repo view: PRIVATE`. If you cannot cite a checkable fact, `defer` and say what would settle it.
+4. **Choose the decision:**
+   - Accept `supersedes` only if the old note holds no fact that is still true. Briefs then quote the successor instead of the old note, so a fact only the old note holds disappears from briefs. Record that fact in a new neutral note first, or reject.
+   - Reject when the notes complement each other: successive progress reports or checkpoints, a plan and its execution, different facets of one subject. The detector often labels progress reports `likely_supersedes`.
+   - Accept `contradicts` only for a conflict that no source of truth settles. If one does, fix the wrong note instead.
+5. **A wrong note in a native store** (Claude Code, Codex) is never written by the bridge. Correct it through the owning agent's own memory mechanism, or tell the user, then reject the review and cite the correction.
+6. **`stale`** means a note changed or stopped being active. Re-read it and `review scan` the active endpoint.
+7. **Verify** the result with `status <memory-id>`.
+
+**Consolidation pass.** Run `agent-memory-bridge review scan neutral:<slug>` for each note in `~/.local/share/agent-memory/notes/`, then work through `review list --limit 100`. The detector is deterministic and uses no model. It misses paraphrases and French/English pairs. Treat a proposal as a prompt, not a verdict. Also look yourself for missed pairs, such as the same service or the same title prefix on different dates. If a scan floods the queue with unrelated pairs, reject them with one shared reason and report the detector problem.

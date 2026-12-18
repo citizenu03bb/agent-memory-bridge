@@ -162,7 +162,9 @@ def get_review(review_id: str) -> str:
     return _review_json(reviews.get_review, review_id)
 
 
-@app.tool(name="decide_review", description="Record an explicit, justified decision after checking both sources. "
+@app.tool(name="decide_review", description="Any agent may decide with evidence: read both sources, check the claim against "
+          "its source of truth (config, git, service) and cite that check in reason; otherwise defer. "
+          "Accept supersedes only if the old note holds no fact that is still true: briefs then quote the successor. "
           "Only accept creates a link. Defaults to supersedes (src replaces dst) for likely_supersedes "
           "or contradicts for possible_conflict. For needs_context specify relation. For supersedes "
           "supply the replacement canonical ID unless likely_supersedes.")
