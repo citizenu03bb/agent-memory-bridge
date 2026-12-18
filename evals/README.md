@@ -56,6 +56,8 @@ The [public forum pilot](PUBLIC.md) checks standalone questions with two blind a
 
 [E5](E5.md) measures main-agent tokens through the final supported decision, with local index costs separate. See [paired results](E5_RESULTS.md).
 
+[E5 bis](E5BIS.md) replays four historical engineering decisions in Codex CLI. See [paired usage and quality](E5BIS_RESULTS.md).
+
 ## Reproduce
 
 ```sh

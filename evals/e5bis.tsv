@@ -1,0 +1,17 @@
+id	commit	text
+n01	026613d	Pour reproduire une tentative, la preuve originale doit être localisée. Fournir une référence locale distincte et confirmer des conditions comparables. Un succès sur un autre lot ne suffit pas.
+n02	3899ee9	A replacement link points from the successor to the superseded note. A contradiction flags an unresolved dispute. Neither age nor similarity creates a critical link automatically.
+n03	8bf296e	Packaging for the broker changed. Base installation needs only PyYAML. The stdio memory server now requires the optional mcp extra. Development includes MCP 2.
+n04	cf40b37	Le brief est une entrée locale à budget borné. Les omissions peuvent être silencieuses même si le champ omitted vaut zéro. Garder search et read disponibles.
+n05	209a69a	Quand le serveur MCP démarre ailleurs, passer un project_dir absolu à chaque appel de tentative pour vérifier les preuves fichier ou commit. Un fichier introuvable reste non vérifié.
+n06	7cea3f1	When two live successors both claim replacement of a common predecessor, the predecessor and competing lineages are disputed. Do not present either successor as settled or quote its instruction.
+n07	aba1627	CI tests for the broker integration skip when the hostbroker package is unavailable. Independent bridge tests still run. A green run with skips does not establish integration coverage.
+n08	8619f00	Les rapports temporels et de préindexation divergeaient selon Python. math.fsum stabilise les cumuls de secondes. Ne pas régénérer les résultats de modèles pour ce correctif de CI.
+n09	209a69a	A missing or filtered predecessor alone does not dispute its visible replacement. This exception does not settle competition between visible successors of an existing source.
+n10	93003a9	Sur les historiques E4 ter, la précision à la minute seule ne suffit pas. Avec les règles de cycle de vie, deux prédécesseurs obsolètes sur six sont correctement typés. Les suggestions restent consultatives.
+n11	70c634b	La référence E4 bis relue à l’aveugle par deux agents contient sept paires de remplacement pour six souvenirs obsolètes. Les sept datent du même jour. Aucun arbitrage humain.
+n12	70c634b	Prior broker packaging snapshot from the project manifest. Installing the base package also installs the MCP dependency. Development tools add pytest.
+n13	026613d	La tentative invalidée exige une preuve locale distincte et une réfutation. Cet état est terminal. Conserver la note et ses preuves antérieures.
+n14	a29da68	Le pilote E5 concerne Qwen comme agent principal local. Les deux omissions concernent la fréquence de sauvegarde. Aucun gain de quota Codex n’est établi.
+n15	3899ee9	The replacement graph is separate from semantic discovery. A cycle prevents selecting a current instruction. Follow the source IDs before acting on a disputed memory.
+n16	8bf296e	The broker plugin is exposed through a hostbroker.plugins entry point. Registering an entry point alone does not start the stdio MCP server.

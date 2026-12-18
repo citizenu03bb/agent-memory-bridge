@@ -1,0 +1,182 @@
+[
+  {
+    "key": "broker-en-B",
+    "version": "codex-cli 0.179.0",
+    "fingerprint": "9e3490efb5da96adb68865720ebd29748e0243aac4c238b6538a08c83c33464d",
+    "usage": {
+      "input_tokens": 14764,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 4.600914,
+    "response": "{\"answer\":\"C\",\"sources\":[\"neutral:n07\",\"neutral:n03\"]}",
+    "commands": []
+  },
+  {
+    "key": "graph-en-C",
+    "version": "codex-cli 0.179.0",
+    "fingerprint": "798056b3ac7db1b2b3e8c3b5520eafeda45cfb1dc0a3c78551525a7bfb748946",
+    "usage": {
+      "input_tokens": 14709,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 4.573473,
+    "response": "{\"answer\":\"B\",\"sources\":[\"neutral:n06\",\"neutral:n09\"]}",
+    "commands": []
+  },
+  {
+    "key": "proof-fr-C",
+    "version": "codex-cli 0.179.0",
+    "fingerprint": "59586ef401aa8f916163a86f37c27b94455f4ef74b8905d72a3120de9b3f86b6",
+    "usage": {
+      "input_tokens": 14739,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 4.191189,
+    "response": "{\"answer\":\"A\",\"sources\":[\"neutral:n05\",\"neutral:n01\"]}",
+    "commands": []
+  },
+  {
+    "key": "broker-en-C",
+    "version": "codex-cli 0.179.0",
+    "fingerprint": "34acefbe38dea8d8caf691ef47b34cd92144e614ed995ad7f512d3d513c30509",
+    "usage": {
+      "input_tokens": 14731,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 4.329963,
+    "response": "{\"answer\":\"C\",\"sources\":[\"neutral:n07\",\"neutral:n03\"]}",
+    "commands": []
+  },
+  {
+    "key": "time-fr-A",
+    "version": "codex-cli 0.179.0",
+    "fingerprint": "61726ae7ee37278adfdcf15fb703c59157c31f6341fba9af8564d9092885d5cb",
+    "usage": {
+      "input_tokens": 14717,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 5.448578,
+    "response": "{\"answer\":\"B\",\"sources\":[\"neutral:n11\",\"neutral:n10\"]}",
+    "commands": []
+  },
+  {
+    "key": "broker-en-A",
+    "version": "codex-cli 0.179.0",
+    "fingerprint": "77a5f5c4a817906e207230e9bf0a668217bd5f07af9b5e9bc1fc905d5a26fb9f",
+    "usage": {
+      "input_tokens": 14846,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 5.084035,
+    "response": "{\"answer\":\"C\",\"sources\":[\"neutral:n03\",\"neutral:n07\"]}",
+    "commands": []
+  },
+  {
+    "key": "time-fr-C",
+    "version": "codex-cli 0.179.0",
+    "fingerprint": "749595372be6453fe20927745da7ce1acc3bd51427a8b8dda4c32d73e74319f1",
+    "usage": {
+      "input_tokens": 14662,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 3.936839,
+    "response": "{\"answer\":\"B\",\"sources\":[\"neutral:n11\",\"neutral:n10\"]}",
+    "commands": []
+  },
+  {
+    "key": "graph-en-A",
+    "version": "codex-cli 0.179.0",
+    "fingerprint": "fa5ee3c93b9428785726473c8c6f7848ef7d8f34859afe1db8bf16ea282655af",
+    "usage": {
+      "input_tokens": 14794,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 4.413195,
+    "response": "{\"answer\":\"B\",\"sources\":[\"neutral:n06\",\"neutral:n09\"]}",
+    "commands": []
+  },
+  {
+    "key": "graph-en-B",
+    "version": "codex-cli 0.179.0",
+    "fingerprint": "1ca28c4d25648b8ddd0e1ec884dfb328c0405a23a0c0a50fcb94ba855349f58f",
+    "usage": {
+      "input_tokens": 14749,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 4.132777,
+    "response": "{\"answer\":\"B\",\"sources\":[\"neutral:n06\",\"neutral:n09\"]}",
+    "commands": []
+  },
+  {
+    "key": "proof-fr-A",
+    "version": "codex-cli 0.179.0",
+    "fingerprint": "c0e96cf15429022f4ebf11e799c6a5bfbee4bb0c5cac66d37969d2e4612d8dde",
+    "usage": {
+      "input_tokens": 14758,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 5.95362,
+    "response": "{\"answer\":\"A\",\"sources\":[\"neutral:n05\",\"neutral:n01\"]}",
+    "commands": []
+  },
+  {
+    "key": "proof-fr-B",
+    "version": "codex-cli 0.179.0",
+    "fingerprint": "508fef883aa91d6aa887b76e985befe59cc8c7725229896f4dd1fd0dcb366b01",
+    "usage": {
+      "input_tokens": 14777,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 3.994187,
+    "response": "{\"answer\":\"A\",\"sources\":[\"neutral:n05\",\"neutral:n01\"]}",
+    "commands": []
+  },
+  {
+    "key": "time-fr-B",
+    "version": "codex-cli 0.179.0",
+    "fingerprint": "d5c20a538f8943d3cbbffa77beca2fc393ad7b601cd4bcd60d778e5588d029d4",
+    "usage": {
+      "input_tokens": 14716,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 4.5583,
+    "response": "{\"answer\":\"B\",\"sources\":[\"neutral:n11\",\"neutral:n10\"]}",
+    "commands": []
+  }
+]

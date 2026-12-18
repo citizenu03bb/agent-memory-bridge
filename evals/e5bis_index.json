@@ -1,0 +1,300 @@
+{
+  "jobs": [
+    {
+      "id": "n01",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nPour reproduire une tentative, la preuve originale doit être localisée. Fournir une référence locale distincte et confirmer des conditions comparables. Un succès sur un autre lot ne suffit pas.",
+      "contract": "topic"
+    },
+    {
+      "id": "n02",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nA replacement link points from the successor to the superseded note. A contradiction flags an unresolved dispute. Neither age nor similarity creates a critical link automatically.",
+      "contract": "topic"
+    },
+    {
+      "id": "n03",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nPackaging for the broker changed. Base installation needs only PyYAML. The stdio memory server now requires the optional mcp extra. Development includes MCP 2.",
+      "contract": "topic"
+    },
+    {
+      "id": "n04",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nLe brief est une entrée locale à budget borné. Les omissions peuvent être silencieuses même si le champ omitted vaut zéro. Garder search et read disponibles.",
+      "contract": "topic"
+    },
+    {
+      "id": "n05",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nQuand le serveur MCP démarre ailleurs, passer un project_dir absolu à chaque appel de tentative pour vérifier les preuves fichier ou commit. Un fichier introuvable reste non vérifié.",
+      "contract": "topic"
+    },
+    {
+      "id": "n06",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nWhen two live successors both claim replacement of a common predecessor, the predecessor and competing lineages are disputed. Do not present either successor as settled or quote its instruction.",
+      "contract": "topic"
+    },
+    {
+      "id": "n07",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nCI tests for the broker integration skip when the hostbroker package is unavailable. Independent bridge tests still run. A green run with skips does not establish integration coverage.",
+      "contract": "topic"
+    },
+    {
+      "id": "n08",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nLes rapports temporels et de préindexation divergeaient selon Python. math.fsum stabilise les cumuls de secondes. Ne pas régénérer les résultats de modèles pour ce correctif de CI.",
+      "contract": "topic"
+    },
+    {
+      "id": "n09",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nA missing or filtered predecessor alone does not dispute its visible replacement. This exception does not settle competition between visible successors of an existing source.",
+      "contract": "topic"
+    },
+    {
+      "id": "n10",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nSur les historiques E4 ter, la précision à la minute seule ne suffit pas. Avec les règles de cycle de vie, deux prédécesseurs obsolètes sur six sont correctement typés. Les suggestions restent consultatives.",
+      "contract": "topic"
+    },
+    {
+      "id": "n11",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nLa référence E4 bis relue à l’aveugle par deux agents contient sept paires de remplacement pour six souvenirs obsolètes. Les sept datent du même jour. Aucun arbitrage humain.",
+      "contract": "topic"
+    },
+    {
+      "id": "n12",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nPrior broker packaging snapshot from the project manifest. Installing the base package also installs the MCP dependency. Development tools add pytest.",
+      "contract": "topic"
+    },
+    {
+      "id": "n13",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nLa tentative invalidée exige une preuve locale distincte et une réfutation. Cet état est terminal. Conserver la note et ses preuves antérieures.",
+      "contract": "topic"
+    },
+    {
+      "id": "n14",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nLe pilote E5 concerne Qwen comme agent principal local. Les deux omissions concernent la fréquence de sauvegarde. Aucun gain de quota Codex n’est établi.",
+      "contract": "topic"
+    },
+    {
+      "id": "n15",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nThe replacement graph is separate from semantic discovery. A cycle prevents selecting a current instruction. Follow the source IDs before acting on a disputed memory.",
+      "contract": "topic"
+    },
+    {
+      "id": "n16",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nThe broker plugin is exposed through a hostbroker.plugins entry point. Registering an entry point alone does not start the stdio MCP server.",
+      "contract": "topic"
+    },
+    {
+      "id": "proof-fr",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nLe serveur MCP tourne hors du dépôt. Comment vérifier une tentative puis établir sa reproduction avec un second journal ?",
+      "contract": "topic"
+    },
+    {
+      "id": "graph-en",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nA live source has two competing successors. Elsewhere a single successor survives a filtered predecessor. Which instructions may the brief treat as settled?",
+      "contract": "topic"
+    },
+    {
+      "id": "broker-en",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nAfter the packaging change, CI is green without hostbroker installed. What does this prove and what is needed for the stdio server?",
+      "contract": "topic"
+    },
+    {
+      "id": "time-fr",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nFaut-il activer le remplacement automatique après E4 ter ? Appuie la décision sur la chronologie de la référence et les prédécesseurs correctement typés.",
+      "contract": "topic"
+    }
+  ],
+  "settings": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "options": {
+      "num_gpu": 0,
+      "num_ctx": 4096,
+      "num_predict": 32,
+      "seed": 42,
+      "temperature": 0
+    },
+    "ollama": "0.40.23",
+    "schemas": {
+      "topic": {
+        "type": "object",
+        "required": [
+          "topic"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "installation",
+              "relations",
+              "attempts",
+              "evaluation",
+              "other"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "fingerprint": "35b64896a977de7fac9f7c9461f2f0d948fc9ec42951cf677f2b261cb985f5ff",
+  "rows": [
+    {
+      "id": "n01",
+      "response": "{\"topic\": \"attempts\"}",
+      "stop": "stop",
+      "input_tokens": 93,
+      "output_tokens": 9,
+      "seconds": 7.529
+    },
+    {
+      "id": "n02",
+      "response": "{\n  \"topic\": \"relations\"\n}",
+      "stop": "stop",
+      "input_tokens": 79,
+      "output_tokens": 10,
+      "seconds": 2.337
+    },
+    {
+      "id": "n03",
+      "response": "{ \"topic\": \"installation\" }",
+      "stop": "stop",
+      "input_tokens": 83,
+      "output_tokens": 9,
+      "seconds": 2.521
+    },
+    {
+      "id": "n04",
+      "response": "{ \"topic\": \"installation\" }",
+      "stop": "stop",
+      "input_tokens": 87,
+      "output_tokens": 9,
+      "seconds": 2.544
+    },
+    {
+      "id": "n05",
+      "response": "{\"topic\": \"attempts\"}",
+      "stop": "stop",
+      "input_tokens": 94,
+      "output_tokens": 9,
+      "seconds": 2.636
+    },
+    {
+      "id": "n06",
+      "response": "{\n  \"topic\": \"relations\"\n}",
+      "stop": "stop",
+      "input_tokens": 82,
+      "output_tokens": 10,
+      "seconds": 2.541
+    },
+    {
+      "id": "n07",
+      "response": "{ \"topic\": \"installation\" }",
+      "stop": "stop",
+      "input_tokens": 81,
+      "output_tokens": 10,
+      "seconds": 2.479
+    },
+    {
+      "id": "n08",
+      "response": "{\"topic\": \"installation\"}",
+      "stop": "stop",
+      "input_tokens": 96,
+      "output_tokens": 8,
+      "seconds": 2.707
+    },
+    {
+      "id": "n09",
+      "response": "{\"topic\": \"relations\"}",
+      "stop": "stop",
+      "input_tokens": 76,
+      "output_tokens": 8,
+      "seconds": 2.112
+    },
+    {
+      "id": "n10",
+      "response": "{\n  \"topic\": \"evaluation\"\n}",
+      "stop": "stop",
+      "input_tokens": 104,
+      "output_tokens": 10,
+      "seconds": 3.105
+    },
+    {
+      "id": "n11",
+      "response": "{\"topic\": \"installation\"}",
+      "stop": "stop",
+      "input_tokens": 99,
+      "output_tokens": 8,
+      "seconds": 2.774
+    },
+    {
+      "id": "n12",
+      "response": "{ \"topic\": \"installation\" }",
+      "stop": "stop",
+      "input_tokens": 73,
+      "output_tokens": 9,
+      "seconds": 2.156
+    },
+    {
+      "id": "n13",
+      "response": "{\"topic\": \"attempts\"}",
+      "stop": "stop",
+      "input_tokens": 87,
+      "output_tokens": 9,
+      "seconds": 2.513
+    },
+    {
+      "id": "n14",
+      "response": "{\n  \"topic\": \"installation\"\n}",
+      "stop": "stop",
+      "input_tokens": 93,
+      "output_tokens": 10,
+      "seconds": 2.653
+    },
+    {
+      "id": "n15",
+      "response": "{\n  \"topic\": \"relations\"\n}",
+      "stop": "stop",
+      "input_tokens": 77,
+      "output_tokens": 10,
+      "seconds": 2.399
+    },
+    {
+      "id": "n16",
+      "response": "{ \"topic\": \"installation\" }",
+      "stop": "stop",
+      "input_tokens": 77,
+      "output_tokens": 9,
+      "seconds": 2.207
+    },
+    {
+      "id": "proof-fr",
+      "response": "{\"topic\": \"attempts\"}",
+      "stop": "stop",
+      "input_tokens": 76,
+      "output_tokens": 9,
+      "seconds": 2.184
+    },
+    {
+      "id": "graph-en",
+      "response": "{\"topic\": \"relations\"}",
+      "stop": "stop",
+      "input_tokens": 76,
+      "output_tokens": 8,
+      "seconds": 1.999
+    },
+    {
+      "id": "broker-en",
+      "response": "{ \"topic\": \"installation\" }",
+      "stop": "stop",
+      "input_tokens": 76,
+      "output_tokens": 9,
+      "seconds": 2.406
+    },
+    {
+      "id": "time-fr",
+      "response": "{ \"topic\": \"installation\" }",
+      "stop": "stop",
+      "input_tokens": 89,
+      "output_tokens": 10,
+      "seconds": 2.846
+    }
+  ]
+}
