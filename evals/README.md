@@ -40,6 +40,8 @@ The [public forum pilot](PUBLIC.md) checks standalone questions with two blind a
 
 [Sentence extraction](SENTENCES.md) compares whole passages and individual sentences with the same Qwen 4B prompts. See [field and decision results](SENTENCES_RESULTS.md).
 
+[Entity copying](ENTITIES.md) tests explicit name constraints on new subjects and pronouns in English and French. See [paired results](ENTITIES_RESULTS.md).
+
 ## Reproduce
 
 ```sh
