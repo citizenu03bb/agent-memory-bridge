@@ -45,28 +45,26 @@ def canonical(note_id: str, ids: Optional[Dict[str, str]] = None) -> str:
     return ids[note_id]
 
 
-def _read_log(*, strict=False) -> List[dict]:
-    p = links_path()
-    if not p.exists():
+def committed_lines(path) -> List[str]:
+    """Lines ended by a newline. An unterminated tail is an unfinished or torn
+    append: it was never acknowledged, so readers ignore it and the next
+    writer sets it aside (see _set_aside_torn_tail)."""
+    if not path.exists():
         return []
+    content = path.read_text(encoding="utf-8", errors="replace")
+    return content.split("\n")[:-1]
+
+
+def _read_log() -> List[dict]:
+    """Committed, well-formed records. Like the graph, skip a damaged line."""
     out = []
-    content = p.read_text(encoding="utf-8")
-    if strict and content and not content.endswith("\n"):
-        raise ValueError("Incomplete links journal")
-    for line in content.split("\n"):
-        line = line.strip()
-        if not line:
-            continue
+    for line in committed_lines(links_path()):
         try:
             rec = json.loads(line)
         except ValueError:
-            if strict:
-                raise ValueError("Invalid links journal")
             continue
         if isinstance(rec, dict) and all(isinstance(rec.get(k), str) and rec[k] for k in ("src", "dst")):
             out.append(rec)
-        elif strict:
-            raise ValueError("Invalid links journal")
     return out
 
 
@@ -107,10 +105,40 @@ class _Locked:
         os.close(self.fd)
 
 
+def torn_path(path):
+    return path.with_name(path.name + ".torn")
+
+
+def _set_aside_torn_tail(path) -> None:
+    """Under _Locked, move an unterminated tail to <journal>.torn before appending.
+
+    No writer is active, so the tail is a crashed or partial write that was never
+    acknowledged. Keeping its bytes aside preserves them for inspection; leaving it
+    in place would glue the next record onto it.
+    """
+    if not path.exists():
+        return
+    with path.open("rb+") as stream:
+        data = stream.read()
+        if not data or data.endswith(b"\n"):
+            return
+        cut = data.rfind(b"\n") + 1
+        fd = os.open(str(torn_path(path)), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
+        try:
+            os.write(fd, data[cut:] + b"\n")
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+        stream.truncate(cut)
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
 def _append(rec: dict, *, path=None) -> None:
     """Append one record as a single write (callers hold _Locked)."""
     p = path or links_path()
     p.parent.mkdir(parents=True, exist_ok=True)
+    _set_aside_torn_tail(p)
     line = json.dumps(rec, ensure_ascii=False) + "\n"
     fd = os.open(str(p), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600 if path else 0o644)
     try:

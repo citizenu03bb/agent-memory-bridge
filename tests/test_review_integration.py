@@ -47,7 +47,7 @@ def test_record_to_brief_no_approval(old):
     assert not links.links_path().exists()
 
 
-@pytest.mark.parametrize("decision", ["defer", "reject", "accept", "edit", "delete"])
+@pytest.mark.parametrize("decision", ["reject", "accept", "edit", "delete"])
 def test_only_current_pending_reviews(old, decision):
     core.record_memory(**ARGS)
     row, = reviews.list_reviews()
@@ -105,14 +105,46 @@ def test_busy_queue_does_not_block_record_and_can_retry(old):
 
 
 def test_cli_corrupt_queue_is_visible_and_nonfatal(old, capsys):
-    reviews.reviews_path().write_text("{")
+    reviews.reviews_path().write_text("{\n")
     assert main(["record", "--title", ARGS["title"], "--content", ARGS["content"],
                  "--scope", ARGS["scope"], "--evidence", ARGS["evidence"]]) == 0
     output = capsys.readouterr().out
-    assert "Recorded memory successfully" in output and "review scan neutral:" in output
+    assert "Recorded memory successfully" in output and "Queue unavailable" in output
+    assert "line 1: move that line aside" in output and "Retry" not in output
     assert view()["reviews_unavailable"] and len(view()["entries"]) == 2
     assert "reviews_unavailable=true" in brief("demo", "gateway")
-    assert reviews.reviews_path().read_text() == "{"
+    assert reviews.reviews_path().read_text() == "{\n"
+
+
+def test_torn_queue_tail_heals_on_next_record(old, capsys):
+    reviews.reviews_path().write_text('{"id":"x","sta')
+    result = core.record_memory(**ARGS)
+    assert result["reviews"]["created"] == 1
+    assert links.torn_path(reviews.reviews_path()).read_text() == '{"id":"x","sta\n'
+    assert view()["pending_reviews"] == 1
+
+
+def test_append_in_progress_does_not_hide_signal(old):
+    core.record_memory(**ARGS)
+    with reviews.reviews_path().open("a") as out:
+        out.write('{"id":"partial"')
+    data = view()
+    assert data["pending_reviews"] == 1 and "reviews_unavailable" not in data
+
+
+def test_deferred_review_stays_visible(old):
+    core.record_memory(**ARGS)
+    row, = reviews.list_reviews()
+    reviews.decide_review(row["id"], "defer", "awaiting logs", "tester")
+    data = view()
+    assert data["deferred_reviews"] == 1 and "pending_reviews" not in data
+    assert "deferred_reviews=1" in brief("demo", "gateway")
+    assert "deferred_reviews" not in view("foreign")
+    compact = {k: v for k, v in data.items() if k != "deferred_reviews"}
+    budget = len(json.dumps(compact, ensure_ascii=False, separators=(",", ":")).encode()) + 1
+    assert view(budget=budget) == compact   # dropped before any entry
+    reviews.decide_review(row["id"], "reject", "different hosts", "tester")
+    assert "deferred_reviews" not in view() and not links.active_links()
 
 
 @pytest.mark.asyncio

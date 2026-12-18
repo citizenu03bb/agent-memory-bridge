@@ -213,21 +213,30 @@ def brief(project: str, task: str, budget: int = 1500, format: str = "text") -> 
     # alter ranking, or hide an excerpt. Prefer a count over a partial ID.
     if not selected:
         return output
-    from .reviews import pending_for
+    # A deferred pair is still undecided: show its count after pending signals,
+    # so a deferral cannot silently disappear from every brief.
+    from .reviews import open_for
     keys = {entry.get("current", entry["id"]) for entry in selected}
     try:
-        pending = pending_for(graph, keys)
+        found = open_for(graph, keys)
     except Exception:
         trial = render(selected, reviews_unavailable=True)
         if count(trial) > budget:
             trial = render(selected, follow="read", reviews_unavailable=True)
         return trial if count(trial) <= budget else output
+    pending, deferred = found["pending"], found["deferred"]
+    later = [{"deferred_reviews": len(deferred)}, {}] if deferred else [{}]
+    trials = []
     if pending:
-        for n in range(min(3, len(pending)), -1, -1):
-            ids = {"review_ids": pending[:n]} if n else {}
-            trial = render(selected, pending_reviews=len(pending), **ids)
-            if count(trial) <= budget:
-                return trial
+        trials += [dict(pending_reviews=len(pending), **({"review_ids": pending[:n]} if n else {}), **d)
+                   for n in range(min(3, len(pending)), -1, -1) for d in later]
+    elif deferred:
+        trials.append(later[0])
+    for signals in trials:
+        trial = render(selected, **signals)
+        if count(trial) <= budget:
+            return trial
+    if pending:   # Worth shortening follow-up; a deferral alone is not.
         trial = render(selected, follow="read", pending_reviews=len(pending))
         if count(trial) <= budget:
             return trial

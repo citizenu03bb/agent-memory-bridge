@@ -32,42 +32,47 @@ def _event(status, agent, **fields):
     return dict(status=status, agent=agent, ts=datetime.now().astimezone().isoformat(), **fields)
 
 
+class JournalError(ValueError):
+    """A damaged committed line. Retrying cannot help until it is moved aside."""
+
+
 def _replay():
     rows = {}
     path = reviews_path()
-    if not path.exists():
-        return rows
-    with path.open(encoding="utf-8") as stream:
-        for i, line in enumerate(stream, 1):
-            try:
-                event = json.loads(line)
-                key = event["id"]
-                if not line.endswith("\n") or not all(isinstance(event[k], str) and event[k]
-                                                      for k in ("id", "status", "ts", "agent")):
+    # An unterminated tail was never acknowledged: skip it here, set it aside on
+    # the next write. Any other damaged line stops the queue rather than guess.
+    for i, line in enumerate(links.committed_lines(path), 1):
+        try:
+            event = json.loads(line)
+            key = event["id"]
+            if not all(isinstance(event[k], str) and event[k]
+                       for k in ("id", "status", "ts", "agent")):
+                raise ValueError
+            if event["status"] == "pending" and key not in rows:
+                if (event["kind"] not in (*_RELATIONS, "needs_context")
+                        or not all(isinstance(event[k], str) and event[k] for k in ("src", "dst"))
+                        or event["src"] == event["dst"]
+                        or event["focus"] not in (event["src"], event["dst"])
+                        or not isinstance(event["reasons"], list)):
                     raise ValueError
-                if event["status"] == "pending" and key not in rows:
-                    if (event["kind"] not in (*_RELATIONS, "needs_context")
-                            or not all(isinstance(event[k], str) and event[k] for k in ("src", "dst"))
-                            or event["src"] == event["dst"]
-                            or event["focus"] not in (event["src"], event["dst"])
-                            or not isinstance(event["reasons"], list)):
-                        raise ValueError
-                    rows[key] = {**event, "history": [event]}
-                elif (event["status"] in ("deferred", "rejected") and key in rows
-                      and rows[key]["status"] in _OPEN and event["reason"]):
-                    rows[key]["status"] = event["status"]
-                    rows[key]["history"].append(event)
-                else:
-                    raise ValueError
-            except (KeyError, TypeError, ValueError) as exc:
-                raise ValueError(f"Invalid review journal at line {i}") from exc
-    for link in links._read_log(strict=True):
+                rows[key] = {**event, "history": [event]}
+            elif (event["status"] in ("deferred", "rejected") and key in rows
+                  and rows[key]["status"] in _OPEN and event["reason"]):
+                rows[key]["status"] = event["status"]
+                rows[key]["history"].append(event)
+            else:
+                raise ValueError
+        except (KeyError, TypeError, ValueError) as exc:
+            raise JournalError(f"Invalid review journal {path} at line {i}: move that line "
+                               f"aside to {links.torn_path(path).name}, then retry") from exc
+    # Same tolerant view as the graph: a damaged links line is no link for anyone.
+    for link in links._read_log():
         key = link.get("review_id")
         if link.get("op") == "link" and key in rows:
             if (rows[key]["status"] not in _OPEN
                     or {link["src"], link["dst"]} != {rows[key]["src"], rows[key]["dst"]}
                     or link.get("relation") not in _RELATIONS.values()):
-                raise ValueError("Inconsistent review decision in links journal")
+                raise JournalError("Inconsistent review decision in links journal")
             rows[key]["status"] = "accepted"
             rows[key]["history"].append({**link, "status": "accepted"})
     return rows
@@ -189,6 +194,8 @@ def after_record(note_id: str, agent: str) -> dict:
     """Best effort after commit. A failed scan can be repeated without duplicates."""
     try:
         rows = enqueue_reviews(note_id, agent, blocking=False)
+    except JournalError as exc:
+        return {"node": note_id, "skipped": "JournalError", "detail": str(exc)}
     except Exception as exc:
         return {"node": note_id, "skipped": type(exc).__name__}
     return {"node": note_id, "created": len(rows)}
@@ -199,6 +206,8 @@ def record_notice(result: dict, *, mcp=False) -> str:
     if not report.get("created") and not report.get("skipped"):
         return ""
     node = report["node"]
+    if report.get("skipped") == "JournalError":
+        return f"[reviews] Queue unavailable: {report['detail']}."
     if "skipped" in report:
         retry = f"enqueue_reviews(node={node!r}, agent={result['agent']!r})" if mcp else f"review scan {node}"
         return f"[reviews] Scan incomplete ({report['skipped']}). Retry with {retry}."
@@ -206,14 +215,18 @@ def record_notice(result: dict, *, mcp=False) -> str:
     return f"[reviews] Queued {report['created']}. No links created. Check {follow}."
 
 
-def pending_for(graph: Graph, keys: set[str]) -> list[str]:
-    """Read only the journals, using the same snapshot as brief for visibility and freshness.
+def open_for(graph: Graph, keys: set[str]) -> dict[str, list[str]]:
+    """{"pending": ids, "deferred": ids} of current pairs touching keys, in proposal order.
 
-    Do not create a lock file on a read. A concurrent partial append fails the
-    strict replay and is reported as unavailable by the caller.
+    Read only the journals, using the same snapshot as brief for visibility and
+    freshness. Do not create a lock file on a read. A concurrent append in
+    progress is an unterminated tail, which the replay skips.
     """
+    found = {status: [] for status in _OPEN}
     if not keys or not reviews_path().exists():
-        return []
-    return [row["id"] for row in _replay().values()
-            if row["status"] == "pending" and (row["src"] in keys or row["dst"] in keys)
-            and _current(graph, row)]
+        return found
+    for row in _replay().values():
+        if (row["status"] in _OPEN and (row["src"] in keys or row["dst"] in keys)
+                and _current(graph, row)):
+            found[row["status"]].append(row["id"])
+    return found

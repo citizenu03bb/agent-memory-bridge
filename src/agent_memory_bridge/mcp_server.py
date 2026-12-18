@@ -32,7 +32,7 @@ def list_memories() -> str:
     return core_list()
 
 
-@app.tool(name="memory_brief", description="Compact project context. Check missing pins, conflicts and pending reviews (get_review). "
+@app.tool(name="memory_brief", description="Compact project context. Check missing pins, conflicts, pending and deferred reviews (get_review, list_reviews). "
           "Coverage is unknown: follow up with search_memories, read_memory and memory_neighbors.")
 def memory_brief(project: str, task: str, budget: int = 1500, format: str = "text") -> str:
     try:

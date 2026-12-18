@@ -141,10 +141,25 @@ def test_invalid_input_and_damaged_log(pair):
     with pytest.raises(ValueError):
         decide(key, "reject", relation="contradicts")
     with r.reviews_path().open("a") as out:
-        out.write('{"id":')
-    with pytest.raises(ValueError, match="journal"):
+        out.write('{"id":\n')
+    with pytest.raises(r.JournalError, match="line 2: move that line aside to reviews.jsonl.torn"):
         decide(key)
+    with pytest.raises(r.JournalError):
+        r.enqueue_reviews(B, "again")
     assert not links.active_links()
+
+
+def test_torn_review_tail_is_set_aside(pair):
+    key = enqueue()
+    committed = r.reviews_path().read_text()
+    with r.reviews_path().open("a") as out:
+        out.write('{"id":"' + key + '","status":"rej')   # crash mid-append
+    assert r.list_reviews()[0]["id"] == key          # never acknowledged: ignored
+    decide(key, "defer")
+    lines = r.reviews_path().read_text().splitlines()
+    assert r.reviews_path().read_text().startswith(committed) and len(lines) == 2
+    assert links.torn_path(r.reviews_path()).read_text() == '{"id":"' + key + '","status":"rej\n'
+    assert r.list_reviews("deferred")[0]["id"] == key
 
 
 def test_failed_link_write_keeps_review_open(pair, monkeypatch):
@@ -176,13 +191,23 @@ def test_concurrent_scan_and_decision(pair):
     assert len(links.list_links()) == 1
 
 
-def test_truncated_link_cannot_swallow_acceptance(pair):
+def test_torn_link_tail_is_set_aside_not_counted(pair):
     key = enqueue()
-    links.links_path().write_text('{"op":"link"')
-    with pytest.raises(ValueError, match="links journal"):
-        decide(key)
-    assert links.links_path().read_text() == '{"op":"link"'
-    assert links.active_links() == {}  # Legacy graph reader remains tolerant.
+    links.links_path().write_text('{"op":"link"')   # unacknowledged, unterminated
+    assert r.list_reviews()[0]["id"] == key and links.active_links() == {}
+    assert decide(key)["status"] == "accepted"
+    assert links.torn_path(links.links_path()).read_text() == '{"op":"link"\n'
+    assert [l["review_id"] for l in links.list_links()] == [key]
+    assert r.list_reviews("accepted")[0]["id"] == key
+
+
+def test_damaged_link_line_is_skipped_like_the_graph(pair):
+    key = enqueue()
+    links.links_path().write_text('not json\n{"op":"link"}\n')
+    assert r.list_reviews()[0]["id"] == key and links.active_links() == {}
+    decide(key)
+    assert r.list_reviews("accepted")[0]["id"] == key
+    assert len(links.active_links()) == 1
 
 
 def test_changed_detector_cannot_silently_change_decision(pair, monkeypatch):

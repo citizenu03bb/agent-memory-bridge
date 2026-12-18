@@ -46,7 +46,7 @@ Print aggregated memory summaries from Claude, Codex, and Neutral stores in real
 
 Optional starting point (MCP `memory_brief`). Check omitted pins, disputes and replacements. Cite the current ID after verifying with `read`. Search alternate terms even when no candidates were omitted. The budget is estimated unless a matching local tokenizer is configured.
 
-If `pending_reviews` appears, inspect `review_ids` with `agent-memory-bridge review show <review-id>` (MCP `get_review`). Use `review list --node <memory-id>` (MCP `list_reviews`) when IDs are omitted or `reviews_unavailable` appears. Read both `src` and `dst` before relying on a contested detail. Pending suggestions leave both statuses unchanged. Surface uncertainty and preserve the source IDs.
+If `pending_reviews` appears, inspect `review_ids` with `agent-memory-bridge review show <review-id>` (MCP `get_review`). Use `review list --node <memory-id>` (MCP `list_reviews`) when IDs are omitted or `reviews_unavailable` appears. Read both `src` and `dst` before relying on a contested detail. If `deferred_reviews` appears, use `review list --node <memory-id> --status deferred` (MCP `list_reviews` with `status`): a deferred pair is still undecided. Pending and deferred suggestions leave both statuses unchanged. Surface uncertainty and preserve the source IDs.
 
 ### `agent-memory-bridge status <qualified-id>`
 
