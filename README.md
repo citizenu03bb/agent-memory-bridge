@@ -234,7 +234,7 @@ Use the **review ID** from `review_ids` or the queue's `items[].id` for the deci
 
 | Suggestion | Default on explicit acceptance | What to verify |
 |---|---|---|
-| `likely_supersedes` | `supersedes`, source replaces destination | The replacement covers the same setting or obligation. |
+| `likely_supersedes` | `supersedes`, source replaces destination | The replacement covers the same setting or obligation, and the old note holds no other fact that is still true. |
 | `possible_conflict` | `contradicts`, symmetric | The claims truly conflict in the same context. |
 | `needs_context` | No default | Specify the relation or defer until evidence is available. |
 
