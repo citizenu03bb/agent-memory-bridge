@@ -10,11 +10,14 @@ authors = [
 license = {text = "MIT"}
 dependencies = [
     "pyyaml>=6.0",
-    "mcp>=2.0.0",
 ]
 
 [project.optional-dependencies]
+mcp = [
+    "mcp>=2.0.0",
+]
 dev = [
+    "mcp>=2.0.0",
     "pytest>=8.0.0",
     "pytest-asyncio>=0.23.0",
 ]
@@ -22,6 +25,9 @@ dev = [
 [project.scripts]
 agent-memory-bridge = "agent_memory_bridge.cli:main"
 agent-memory-mcp = "agent_memory_bridge.mcp_server:main"
+
+[project.entry-points."hostbroker.plugins"]
+memory = "agent_memory_bridge.hostbroker_plugin:register"
 
 [build-system]
 requires = ["setuptools>=61.0", "wheel"]

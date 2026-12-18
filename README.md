@@ -62,18 +62,21 @@ Requires Python 3.10+.
 git clone https://github.com/citizenu03bb/agent-memory-bridge.git
 cd agent-memory-bridge
 
-# Install the commands on your PATH
-uv tool install .        # or: pipx install .
+# Install the CLI (and hostbroker plugin) on your PATH
+uv tool install .             # or: pipx install .
+
+# Include the MCP stdio server (agent-memory-mcp)
+uv tool install ".[mcp]"      # or: pipx install ".[mcp]"
 ```
 
-This provides two commands: `agent-memory-bridge` (CLI) and `agent-memory-mcp` (MCP stdio server).
+The base package provides `agent-memory-bridge` (CLI). Installing with the `[mcp]` extra adds the `mcp` dependency required by `agent-memory-mcp` (MCP stdio server).
 
 For development, use an in-repo virtualenv for the tests, and install the commands in editable mode so changes to the checkout apply without reinstalling:
 
 ```bash
 uv venv
 uv pip install -e ".[dev]"
-uv tool install -e . --force     # agent-memory-bridge / agent-memory-mcp run the checkout's code
+uv tool install -e ".[mcp]" --force     # agent-memory-bridge / agent-memory-mcp run the checkout's code
 ```
 
 ## Quick Start (CLI)
