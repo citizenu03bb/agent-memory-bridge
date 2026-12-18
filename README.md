@@ -215,7 +215,8 @@ This Bash example uses a temporary directory, the CLI and Python 3. It simulates
   done
 
   agent-memory-bridge review accept "$review_id" --relation supersedes \
-    --replacement "$new" --reason "Verified 8443 in the deployed configuration"
+    --replacement "$new" --reason "Verified 8443 in the deployed configuration" \
+    --evidence "user:operator checked 8443 in the deployed configuration"
   agent-memory-bridge status "$old"
   agent-memory-bridge brief --project demo --task "gateway port" --format json
 )
@@ -227,7 +228,7 @@ The first brief should show one pending pair. After acceptance, the old note is 
 
 #### Inspect and decide
 
-**Any agent may decide, with evidence.** No separate authorization is needed. Read both notes in full, check the claim against its source of truth (configuration, git history, the service itself), and cite that check in the reason. Without a checkable fact, defer. Accept `supersedes` only if the old note holds no fact that is still true: briefs quote the successor instead, so a fact found only in the old note stops appearing. Record that fact first, or reject. Successive progress reports, a plan and its execution, or different facets of one subject complement each other. Reject such pairs. If a native-store note (Claude Code, Codex) is wrong, correct it through that agent's own memory, then reject citing the correction.
+**Any agent may decide, with evidence.** No separate authorization is needed. Read both notes in full and check the claim against its source of truth (configuration, git history, the service itself). Accepting or rejecting requires `--evidence` (MCP `evidence`): `file:<path>#<line>`, `commit:<hash>`, `cmd:<command> -> <observed result>` or `user:<instruction>`. It is stored with the decision and on the accepted link. Without a checkable fact, defer. Accept `supersedes` only if the old note holds no fact that is still true: briefs quote the successor instead, so a fact found only in the old note stops appearing. Record that fact first, or reject. Successive progress reports, a plan and its execution, or different facets of one subject complement each other. Reject such pairs. If a native-store note (Claude Code, Codex) is wrong, correct it through that agent's own memory, then reject citing the correction.
 
 Use the **review ID** from `review_ids` or the queue's `items[].id` for the decision. Use the **memory IDs** in `src` and `dst` for `read` and `status`. Check both sources, their project, environment and effective dates. A completed backup, for example, leaves a daily backup requirement in force.
 
@@ -244,8 +245,8 @@ For a replacement, pass `--relation supersedes --replacement MEMORY_ID` to ident
 | `review list --node neutral:old --limit 5` | `list_reviews` · `{"node":"neutral:old","limit":5}` |
 | `review show REVIEW_ID` | `get_review` · `{"review_id":"REVIEW_ID"}` |
 | `review defer REVIEW_ID --reason "Awaiting logs"` | `decide_review` · `{"review_id":"REVIEW_ID","decision":"defer","reason":"Awaiting logs","agent":"pi"}` |
-| `review reject REVIEW_ID --reason "Different regions"` | `decide_review` · `{"review_id":"REVIEW_ID","decision":"reject","reason":"Different regions","agent":"pi"}` |
-| `review accept REVIEW_ID --relation supersedes --replacement neutral:new --reason "Verified rollout"` | `decide_review` · `{"review_id":"REVIEW_ID","decision":"accept","relation":"supersedes","replacement":"neutral:new","reason":"Verified rollout","agent":"pi"}` |
+| `review reject REVIEW_ID --reason "Different regions" --evidence "file:deploy/regions.yaml#4"` | `decide_review` · `{"review_id":"REVIEW_ID","decision":"reject","reason":"Different regions","evidence":"file:deploy/regions.yaml#4","agent":"pi"}` |
+| `review accept REVIEW_ID --relation supersedes --replacement neutral:new --reason "Verified rollout" --evidence "cmd:curl -sI gw:8443 -> 200"` | `decide_review` · `{"review_id":"REVIEW_ID","decision":"accept","relation":"supersedes","replacement":"neutral:new","reason":"Verified rollout","evidence":"cmd:curl -sI gw:8443 -> 200","agent":"pi"}` |
 | `review scan neutral:new` | `enqueue_reviews` · `{"node":"neutral:new","agent":"pi"}` |
 
 These are alternatives. Substitute real IDs and the recording or reviewing agent. CLI writes default to `--agent cli`. MCP writes require `agent` for the queue.
@@ -256,7 +257,7 @@ Use `review list --status` (MCP `list_reviews` with `status`) to select `pending
 - **Scan** compares one qualified ID, including an existing native note, and persists only new pairs. Use it after an external edit or a scan failure. The original write survives a busy or unavailable queue. Retry the scan instead of recording the note again. The receipt shows at most ten new items. Use `review list --node MEMORY_ID` for the rest.
 - **Stale** means a source changed, disappeared or ceased to be active. Read the current versions and scan an active endpoint again. The same pair of unchanged contents cannot be queued twice. An existing link on the ordered pair blocks acceptance. Inspect it before changing anything.
 - **History** lives under `AMB_NEUTRAL_DIR` (see [Configuration](#configuration)). Keep `reviews.jsonl` and `links.jsonl` together when backing up. A final line without a newline is an interrupted write that was never acknowledged: readers ignore it and the next write moves it to `reviews.jsonl.torn` or `links.jsonl.torn`. A damaged complete line in `reviews.jsonl` stops the queue, and the error names the line to move aside. The graph and the queue both skip a damaged line in `links.jsonl`. The accepted link carries the review ID. Unlinking preserves that decision history. Reasons and agent IDs persist locally, so keep secrets out of them.
-- **Versions** of the whole graph: `agent-memory-bridge graph snapshot --agent NAME --reason "…"` records every source the graph is built from (neutral notes, drafts, index and journals, Claude Code and Codex memory files, graph state). Each distinct file is stored once, xz-compressed and addressed by its SHA-256, under `snapshots/` in the neutral store (private, `0700`). An unchanged store records nothing. `graph versions` lists them. `graph verify [VERSION]` restores a version into a temporary tree, rebuilds the graph in a separate process and compares node contents, active links and statuses with the fingerprint saved at snapshot time. `graph restore VERSION --to DIR` writes a version to a new empty directory outside the live stores, verifies it and prints the `AMB_*` and `MEMORY_GRAPH_STATE_DIR` values that point the bridge at it. It never overwrites the live stores. Snapshots hold personal notes: keep them local and inside an encrypted backup.
+- **Versions** of the whole graph: `agent-memory-bridge graph snapshot --agent NAME --reason "…"` records every source the graph is built from (neutral notes, drafts, index and journals, Claude Code and Codex memory files, graph state). Each distinct file is stored once, xz-compressed and addressed by its SHA-256, under `snapshots/` in the neutral store (private, `0700`). An unchanged store records nothing. `graph versions` lists them. `graph verify [VERSION]` restores a version into a temporary tree, rebuilds the graph in a separate process and compares node contents, active links and statuses with the fingerprint saved at snapshot time. `graph restore VERSION --to DIR` writes a version to a new empty directory outside the live stores, verifies it and prints the `AMB_*` and `MEMORY_GRAPH_STATE_DIR` values that point the bridge at it. It never overwrites the live stores. Snapshots hold personal notes: keep them local and inside an encrypted backup. `bash scripts/install_snapshot_timer.sh --apply [--at=HH:MM]` installs a systemd user timer that records and verifies a version every night (01:55 by default).
 
 In the [end-to-end evaluation](evals/R5_RESULTS.md), the queue flagged all five stale first choices across eleven queries on edited histories. After simulated decisions based on existing annotations, none ranked first, but two responses still quoted an obsolete note. Reviewing cost more bytes than the shorter briefs saved. Verify important claims even after review.
 
@@ -482,7 +483,7 @@ The page inlines the full text of every note: open it locally, never publish it.
 
 ## Skill Installation & Symlinks
 
-The repo ships a `consult-memory` skill in two flavours: read-write (`skill/`) for agents without native memory, and a variant without recording (`skill-readonly/`) for Claude Code and Codex, which record through their own mechanism. Both explain how any agent maintains the review queue and links with evidence. It also ships `memory-graph/`, a skill for every agent that drives the `graph`, `link` and `record --links` commands (see [Memory graph](#memory-graph)). To link the skills into every installed agent:
+The repo ships one `consult-memory` skill (`skill/`) for every agent: querying, recording (agents with native memory, such as Claude Code and Codex, keep recording there) and maintaining the review queue, links and graph versions with evidence. It also ships `memory-graph/`, a skill for every agent that drives the `graph`, `link` and `record --links` commands (see [Memory graph](#memory-graph)). To link the skills into every installed agent:
 
 ```bash
 # Preview changes

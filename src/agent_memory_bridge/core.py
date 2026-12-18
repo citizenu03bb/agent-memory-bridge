@@ -641,7 +641,7 @@ def record_memory(
     # Reject write bypass attempts from agents with native memory stores
     if is_native_memory_agent(clean_agent):
         raise ValueError(
-            f"[MemoryRejection] Agent '{agent}' uses native persistent memory and should not write to neutral store. Use skill-readonly."
+            f"[MemoryRejection] Agent '{agent}' uses native persistent memory and should not write to neutral store. Record through your native memory instead."
         )
 
     clean_scope = (scope or "shared").strip().lower()

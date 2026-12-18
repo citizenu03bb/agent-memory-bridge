@@ -1,20 +1,16 @@
 #!/bin/bash
 # Install or update the consult-memory and memory-graph skill symlinks across agent configs.
-# Read-Write skill for Antigravity and Pi; Read-Only skill for Claude Code, Codex, and .agents.
+# One consult-memory skill for every agent; agents with native memory keep recording there.
 set -e
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SKILL_RW="$REPO_DIR/skill"
-SKILL_RO="$REPO_DIR/skill-readonly"
 SKILL_GRAPH="$REPO_DIR/memory-graph"
 
 TARGETS_RW=(
   "$HOME/.gemini/config/skills/consult-memory"
   "$HOME/.gemini/skills/consult-memory"
   "$HOME/.pi/agent/skills/consult-memory"
-)
-
-TARGETS_RO=(
   "$HOME/.claude/skills/consult-memory"
   "$HOME/.codex/skills/consult-memory"
   "$HOME/.agents/skills/consult-memory"
@@ -49,19 +45,13 @@ for arg in "$@"; do
 done
 
 echo "Agent Memory Bridge - Symlink Installer"
-echo "Read-Write skill: $SKILL_RW"
-echo "Read-Only skill:  $SKILL_RO"
+echo "consult-memory:   $SKILL_RW"
 echo "Memory graph:     $SKILL_GRAPH"
 echo "Mode: $( [ "$APPLY" = true ] && echo "APPLY" || echo "DRY-RUN (use --apply to execute)" )"
 echo ""
 
 if [ ! -f "$SKILL_RW/SKILL.md" ]; then
   echo "Error: Read-write skill not found at $SKILL_RW/SKILL.md" >&2
-  exit 1
-fi
-
-if [ ! -f "$SKILL_RO/SKILL.md" ]; then
-  echo "Error: Read-only skill not found at $SKILL_RO/SKILL.md" >&2
   exit 1
 fi
 
@@ -97,17 +87,12 @@ _install_target() {
   echo ""
 }
 
-echo "=== 1. Read-Write Targets (Antigravity, Pi) ==="
+echo "=== 1. consult-memory (all agents) ==="
 for target in "${TARGETS_RW[@]}"; do
-  _install_target "$target" "$SKILL_RW" "Read-Write"
+  _install_target "$target" "$SKILL_RW" "consult-memory"
 done
 
-echo "=== 2. Read-Only Targets (Claude Code, Codex, Shared Agents) ==="
-for target in "${TARGETS_RO[@]}"; do
-  _install_target "$target" "$SKILL_RO" "Read-Only"
-done
-
-echo "=== 3. Memory graph (all agents) ==="
+echo "=== 2. Memory graph (all agents) ==="
 for target in "${TARGETS_GRAPH[@]}"; do
   _install_target "$target" "$SKILL_GRAPH" "Memory graph"
 done

@@ -1,43 +1,28 @@
 ---
 name: consult-memory
-description: Query and record the user's persistent agent memories across Claude Code (~/.claude/projects/*/memory/), Codex (~/.codex/memories/), and the neutral agent store (~/.local/share/agent-memory/). Use when you need historical context, user preferences, prior research findings, production deployments, or hardware/environment constraints.
+description: Query, record and maintain the user's persistent agent memories across Claude Code (~/.claude/projects/*/memory/), Codex (~/.codex/memories/) and the neutral shared store (~/.local/share/agent-memory/) through agent-memory-bridge. Use when you need historical context, user preferences, prior research findings, production deployments or hardware/environment constraints, and when the user asks to consolidate, clean up, deduplicate, review, version or restore shared or cross-agent memories ("souvenirs partagés", "consolide la mémoire", review queue, obsolete or conflicting notes, graph snapshots).
 ---
 
 # consult-memory
 
-The user maintains persistent memory stores across sessions:
-1. `~/.claude/projects/` populated by Claude Code sessions (global memory in the home-directory project, e.g. `-home-<user>/memory/`, plus project-specific memories).
-2. `~/.codex/memories/` populated by Codex sessions (`memory_summary.md`, `MEMORY.md`, and `rollout_summaries/`).
-3. `~/.local/share/agent-memory/` neutral persistent store populated by Antigravity, Pi, and CLI sessions (`INDEX.md` and `notes/`).
+The user keeps persistent memory in three stores:
+1. `~/.claude/projects/*/memory/`, written by Claude Code (global memory in the home-directory project, e.g. `-home-<user>/memory/`).
+2. `~/.codex/memories/`, written by Codex (`memory_summary.md`, `MEMORY.md`, `rollout_summaries/`).
+3. `~/.local/share/agent-memory/`, the neutral shared store written through the bridge by Antigravity, Pi and CLI sessions (`INDEX.md`, `notes/`, plus the `links.jsonl` and `reviews.jsonl` journals and `snapshots/`).
 
-This skill lets you query all stores transparently and record persistent findings into the neutral store.
+The bridge reads all three, records into the neutral store, and lets any agent maintain the shared graph: review queue, links, versions.
 
 ## When to consult
 
-- Before making assumptions about project status, production state, or capabilities (e.g. where a service is deployed, public vs private repos).
-- You're about to do something costly (re-extract a model, re-run an experiment, restart a daemon) — check first whether prior state exists.
-- You're about to make a design call (parameter sweep vs. structural test, single PR vs. many) — check if the user has a documented preference.
-- The user references prior work ("the gate thing", "the patch we wrote", "the daemon") — pull the relevant memory rather than reconstructing.
-- Anything about the user's environment (hardware, RAM, GPU, mount points, file paths) where guessing is worse than checking.
-
-## When to record & The Evidence-Bound Invariant
-
-You should record a memory when:
-- You resolved a non-obvious bug or architectural constraint that future agents must know.
-- You established a new production deployment invariant (e.g. systemd unit, token format, backup schedule).
-- The user states a recurring preference or explicit rule.
-
-### Strict Rules: No Model Introspection or Self-Discipline Notes
-- **The Swap Test**: An entry is eligible for shared memory if and only if replacing the model/agent name with `__AGENT__` keeps the proposition true and useful for any other agent.
-- **Model-Specific Disciplines Belong in Harness Files**: Any rule compensating for a model's specific blind spots or tool execution habits (e.g. "remember to call write_to_file before updating status") belongs **exclusively** in the local harness configuration file (`GEMINI.md`, `CLAUDE.md`, `OPENCODE.md`, `~/.pi/agent/AGENTS.md`), **never** in the shared memory store.
-- **Mandatory Evidence**: All notes with `scope: shared` require verifiable non-empty `evidence` pointing to an external artifact:
-  - Code reference: `file:<path>#<line>` (e.g. `file:src/db.py#45`)
-  - Commit reference: `commit:<hash>` (e.g. `commit:56746fb`)
-  - Explicit user directive: `user:<date/id>` (e.g. `user:instruction_2026-10-21`)
+- Before assuming project status, production state or capabilities (where a service runs, public vs private repos).
+- Before something costly (re-extracting a model, re-running an experiment, restarting a daemon): check for prior state.
+- Before a design call where the user may have a documented preference.
+- When the user refers to prior work ("the gate thing", "the patch we wrote"): pull the memory instead of reconstructing it.
+- For the user's environment (hardware, GPU, mounts, paths), where guessing is worse than checking.
 
 ## Tools (CLI)
 
-Invoke the `agent-memory-bridge` command (installed with `uv tool install` or `pipx install`). If it is not on `PATH`, use the equivalent wrapper scripts in the `scripts/` directory of the agent-memory-bridge checkout this skill is linked from (`list_memories.sh`, `grep_memories.sh`, `read_memory.sh`, `record_memory.sh`).
+Invoke `agent-memory-bridge` (installed with `uv tool install` or `pipx install`). If it is not on `PATH`, use the wrapper scripts in the `scripts/` directory of the checkout this skill is linked from (`list_memories.sh`, `grep_memories.sh`, `read_memory.sh`, `record_memory.sh`).
 
 ### `agent-memory-bridge list`
 Print aggregated memory summaries from Claude, Codex, and Neutral stores in real time. Use this first to explore available knowledge.
@@ -65,42 +50,56 @@ Print the full body of a specific memory file across all stores.
 - Qualified ID: `claude:global/<slug>`, `claude:<project>/<slug>`, `codex:<slug>`, `codex:rollout/<name>`, or `neutral:<slug>`.
 - Naked slug: resolved automatically via strict total order (exact cwd match $\to$ exact global Claude $\to$ exact unique Neutral/Codex $\to$ unique substring match).
 
-### `agent-memory-bridge record-attempt --tried ACTION --context CONDITIONS --outcome RESULT --evidence REF`
+## Record
 
-Use for reusable observations. Add `--limits` and `--hypothesis` when known. Default is an unindexed draft. Use `--swap-test yes` only after the Swap Test passes. Skip trivial incidents. MCP equivalents are `record_attempt` and `review_attempt`. Review with distinct evidence and a reason. Reproduction requires comparable conditions. Never generalize a single failed run.
+**Where you record depends on your harness.** Claude Code, Codex and other agents with their own memory record there, never through the bridge: `record` rejects their agent names. Agents without native memory (Antigravity, Pi, CLI) record in the neutral store as follows.
+
+Record when you resolved a non-obvious bug or constraint future agents must know, established a deployment invariant (unit, token format, schedule), or the user states a recurring preference or rule.
+
+- **Swap Test**: a note belongs in shared memory only if replacing the agent's name with `__AGENT__` keeps it true and useful for any other agent.
+- **Model-specific disciplines** (rules compensating one model's habits) go in the local harness file (`GEMINI.md`, `CLAUDE.md`, `OPENCODE.md`, `~/.pi/agent/AGENTS.md`), never in shared memory.
+- **Mandatory evidence** for `scope: shared`: `file:<path>#<line>`, `commit:<hash>` or `user:<instruction or date>`.
 
 ### `agent-memory-bridge record --title "<title>" --evidence "<evidence>" [--scope "shared"] [--kind "fact"] [--agent "<agent>"] [--tags "<t1,t2>"] [--body "<text>"]`
 Save a new persistent memory note in the neutral store with structured YAML frontmatter and atomic indexing.
 
 Ordinary records can queue suggestions automatically. If scanning fails, the note is already saved. Retry with `agent-memory-bridge review scan <memory-id>` (MCP `enqueue_reviews`). Attempts use `review-attempt` separately.
 
-### `agent-memory-bridge review list|show|scan|accept|reject|defer`
+### `agent-memory-bridge record-attempt --tried ACTION --context CONDITIONS --outcome RESULT --evidence REF`
 
-Inspect with `review list [--node <memory-id>] [--status pending|deferred|rejected|accepted|stale|all]` and `review show <review-id>`. Decide with `review reject|defer <review-id> --reason "…"`, `review accept <review-id> --relation supersedes --replacement <memory-id> --reason "…"`, or `--relation contradicts` without a replacement. Add `--agent <your name>`. Follow the rules below.
+Use for reusable observations. Add `--limits` and `--hypothesis` when known. Default is an unindexed draft. Use `--swap-test yes` only after the Swap Test passes. Skip trivial incidents. MCP equivalents are `record_attempt` and `review_attempt`. Review with distinct evidence and a reason. Reproduction requires comparable conditions. Never generalize a single failed run.
 
 ## Maintain the graph (any agent, with evidence)
 
-Any agent may scan the queue and decide reviews (`review accept|reject|defer`), or `link` and `unlink`, without asking first, provided it has evidence. Every decision is logged with the agent and its reason. To change one later, `unlink` with a reason.
+Any agent may scan the queue, decide reviews, or `link` and `unlink`, without asking first, provided it has evidence. Every decision is logged with the agent, its reason and its evidence. To change one later, `unlink` with a reason.
+
+Inspect with `review list [--node <memory-id>] [--status pending|deferred|rejected|accepted|stale|all] [--limit 100]` and `review show <review-id>`. Decide with:
+
+- `review reject <review-id> --reason "…" --evidence <ref> --agent <you>`
+- `review accept <review-id> --relation supersedes --replacement <memory-id> --reason "…" --evidence <ref> --agent <you>`, or `--relation contradicts` without a replacement
+- `review defer <review-id> --reason "what would settle it" --agent <you>` (no evidence needed: deferring means it is missing)
+
+MCP: `enqueue_reviews`, `list_reviews`, `get_review`, `decide_review(review_id, decision, reason, agent, evidence, relation, replacement)`.
+
+**Evidence** (`--evidence`, required to accept or reject) is what you checked: `file:<path>#<line>` (a config line, or a line of one of the notes), `commit:<hash>`, `cmd:<command> -> <observed result>` (e.g. `cmd:gh repo view o/r --json visibility -> PRIVATE`) or `user:<instruction>`.
 
 1. **Read both notes in full** with `read`, not the brief excerpt or the review summary.
 2. **Check the claim against its source of truth** when one is reachable: the config file, `git log`, `gh repo view`, the running service. Both notes can be wrong.
-3. **Cite that check in `--reason`**, e.g. `vision.conf has CPU_SHARE=0.6 as in the new note` or `gh repo view: PRIVATE`. If you cannot cite a checkable fact, `defer` and say what would settle it.
+3. **Cite that check** in `--evidence`, and explain the decision in `--reason`. Without a checkable fact, `defer`.
 4. **Choose the decision:**
-   - Accept `supersedes` only if the old note holds no fact that is still true. Briefs then quote the successor instead of the old note, so a fact only the old note holds disappears from briefs. Record that fact in a new neutral note first, or reject.
+   - Accept `supersedes` only if the old note holds no fact that is still true. Briefs then quote the successor instead of the old note, so a fact only the old note holds disappears from briefs. Record that fact in a new note first, or reject.
    - Reject when the notes complement each other: successive progress reports or checkpoints, a plan and its execution, different facets of one subject. The detector often labels progress reports `likely_supersedes`.
    - Accept `contradicts` only for a conflict that no source of truth settles. If one does, fix the wrong note instead.
-5. **A wrong note in a native store** (Claude Code, Codex) is never written by the bridge. Correct it through the owning agent's own memory mechanism, or tell the user, then reject the review and cite the correction.
+5. **A wrong note in a native store** (Claude Code, Codex) is never written by the bridge. Correct it through the owning agent's own memory, or tell the user, then reject the review and cite the correction.
 6. **`stale`** means a note changed or stopped being active. Re-read it and `review scan` the active endpoint.
 7. **Verify** the result with `status <memory-id>`.
-8. **After a batch of decisions**, record a version: `agent-memory-bridge graph snapshot --agent <your name> --reason "…"`, then `graph verify`. `graph restore VERSION --to <new dir>` rebuilds an earlier state without touching the live stores.
 
-**Consolidation pass.** Run `agent-memory-bridge review scan neutral:<slug>` for each note in `~/.local/share/agent-memory/notes/`, then work through `review list --limit 100`. The detector is deterministic and uses no model. It misses paraphrases and French/English pairs. Treat a proposal as a prompt, not a verdict. Also look yourself for missed pairs, such as the same service or the same title prefix on different dates. If a scan floods the queue with unrelated pairs, reject them with one shared reason and report the detector problem.
+**Consolidation pass.** Run `agent-memory-bridge review scan neutral:<slug> --agent <you>` for each note in `~/.local/share/agent-memory/notes/`, then work through `review list --limit 100`. The detector is deterministic and uses no model. It misses paraphrases and French/English pairs. Treat a proposal as a prompt, not a verdict, and look yourself for missed pairs (same service, same title prefix on different dates). If a scan floods the queue with unrelated pairs, reject them with one shared reason and report the detector problem.
 
-## MCP Tools (Native for Antigravity)
+## Versions
 
-If running in an MCP-enabled agent like Antigravity, the `agent-memory` MCP server provides native tools:
-- `list_memories()`
-- `search_memories(query="...", case_sensitive=False, regex=False)`
-- `read_memory(slug="...")`
-- `record_memory(title="...", content="...", evidence="...", agent="antigravity", tags=[...], scope="shared", kind="fact")`
-- `memory_brief`, `memory_status`, `enqueue_reviews`, `list_reviews`, `get_review`, `decide_review(review_id, decision, reason, agent, relation=None, replacement=None)`, `link_memories`, `unlink_memories`
+A nightly timer records a version of every graph source. After a batch of decisions, record one yourself: `agent-memory-bridge graph snapshot --agent <you> --reason "…"`, then `graph verify`. `graph versions` lists them. `graph restore <version> --to <new dir>` rebuilds an earlier state in a separate tree and prints the environment that points the bridge at it. It never touches the live stores.
+
+## MCP tools
+
+The `agent-memory` MCP server exposes the same operations: `memory_brief`, `list_memories`, `search_memories`, `read_memory`, `memory_status`, `record_memory`, `record_attempt`, `review_attempt`, `enqueue_reviews`, `list_reviews`, `get_review`, `decide_review`, `link_memories`, `unlink_memories`, and the graph analysis tools described by the `memory-graph` skill.

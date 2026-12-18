@@ -1,6 +1,6 @@
 ---
 name: memory-graph
-description: Build, open and query the memory graph of the federated agent memory (Claude Code projects, Codex session summaries, the neutral shared store, via agent-memory-bridge) — an interactive constellation where each star is a memory and edges are links — and link memories together. Use when the user asks to see, refresh or visualize their memory graph or knowledge constellation, asks what is orphaned, central or disconnected in their memory, or asks to link two memories.
+description: Build, open and query the memory graph of the federated agent memory (Claude Code projects, Codex session summaries, the neutral shared store, via agent-memory-bridge) — an interactive constellation where each star is a memory and edges are links — and link memories together. Use when the user asks to see, refresh or visualize their memory graph or knowledge constellation, asks what is orphaned, central or disconnected in their memory, or asks to link two memories. For consolidating, reviewing or versioning memories use consult-memory.
 ---
 
 # Memory graph
@@ -36,11 +36,9 @@ Native stores (Claude Code, Codex) are never written by the bridge. Links go two
 - While recording a neutral note: `agent-memory-bridge record … --links claude:global/<slug> neutral:<slug>` (MCP: `record_memory(links=[…])`) adds a validated `**Related:**` line.
 - Between existing notes: `agent-memory-bridge link <src-id> <dst-id> --reason "why they belong together" --agent <your name>` (MCP: `link_memories`). `unlink` removes one, also with a reason; `agent-memory-bridge links [id]` lists them.
 
-- Check `agent-memory-bridge status <id>` (MCP `memory_status`) before relying on an old note. Inspect conflicts and issues even when a successor exists. Briefs quote a superseding note instead of the one it replaces, so a fact only the old note holds stops appearing. Use `--relation supersedes` only when the source replaces the destination, or `--relation contradicts` for verified conflicting claims. MCP uses `relation`. The default is `related`.
+Link only what you verified belongs together, always with a concrete reason; never link just because the check or the spark suggested it. Both ids must exist (`agent-memory-bridge list`). Agents with native memory may also write `[[slug]]` or `[[<full id>]]` in their own notes. For `supersedes` and `contradicts`, the review queue, evidence rules and graph versions, follow "Maintain the graph" in the `consult-memory` skill: the rules live there only.
 
-Rules: link only what you verified belongs together, always with a concrete reason; never link just because the check or the spark suggested it. Both ids must exist (`agent-memory-bridge list`). Agents with native memory may also write `[[slug]]` or `[[<full id>]]` in their own notes.
-
-After indexing, the graph check reports orphans and near-duplicates. Its default timeout is 2 seconds. A separate local scan can queue changes for review. Inspect `agent-memory-bridge review list --node <id>` and `review show <review-id>` (MCP `list_reviews`, `get_review`). Any agent may decide with evidence: read both sources, check the claim against its source of truth, and cite that check in the reason. The `consult-memory` skill lists the maintenance rules. A pending suggestion has no effect on graph status. Only an explicit acceptance creates a critical link. Attempts have a separate evidence review via `review-attempt`.
+After indexing, the graph check reports orphans and near-duplicates (default timeout 2 seconds) and a local scan may queue review suggestions. A pending suggestion has no effect on graph status.
 
 ## Models (optional)
 
