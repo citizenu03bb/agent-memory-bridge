@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import os
 import shutil
 import stat
@@ -14,7 +15,10 @@ from unittest.mock import patch
 
 from agent_memory_bridge import hostbroker_plugin as plugin
 
+HAS_HOSTBROKER = importlib.util.find_spec("hostbroker") is not None
 
+
+@unittest.skipUnless(HAS_HOSTBROKER, "nanobot-host-broker not installed")
 class MemoryForget(unittest.TestCase):
     def setUp(self):
         from hostbroker.core import settings
@@ -96,6 +100,7 @@ class MemoryForget(unittest.TestCase):
         self.assertIn("no neutral note", plugin.forget("link"))
 
 
+@unittest.skipUnless(HAS_HOSTBROKER, "nanobot-host-broker not installed")
 class TestPluginTools(unittest.TestCase):
     def setUp(self):
         from hostbroker.core import Broker, settings
