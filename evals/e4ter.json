@@ -1,0 +1,245 @@
+[
+  {
+    "day": [
+      0,
+      0
+    ],
+    "minute": [
+      0,
+      1
+    ],
+    "pairs": [
+      [],
+      [
+        {
+          "overlap": 6,
+          "guard": false,
+          "life": "neutral",
+          "change": false
+        }
+      ]
+    ]
+  },
+  {
+    "day": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "minute": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "pairs": [
+      [],
+      [
+        {
+          "overlap": 4,
+          "guard": false,
+          "life": "neutral",
+          "change": false
+        }
+      ],
+      [
+        {
+          "overlap": 1,
+          "guard": false,
+          "life": "neutral",
+          "change": true
+        },
+        {
+          "overlap": 1,
+          "guard": false,
+          "life": "neutral",
+          "change": true
+        }
+      ],
+      [
+        {
+          "overlap": 2,
+          "guard": true,
+          "life": "neutral",
+          "change": false
+        },
+        {
+          "overlap": 2,
+          "guard": true,
+          "life": "neutral",
+          "change": false
+        },
+        {
+          "overlap": 2,
+          "guard": true,
+          "life": "neutral",
+          "change": false
+        }
+      ]
+    ]
+  },
+  {
+    "day": [
+      0,
+      0
+    ],
+    "minute": [
+      0,
+      1
+    ],
+    "pairs": [
+      [],
+      [
+        {
+          "overlap": 2,
+          "guard": false,
+          "life": "neutral",
+          "change": false
+        }
+      ]
+    ]
+  },
+  {
+    "day": [
+      0,
+      0
+    ],
+    "minute": [
+      0,
+      1
+    ],
+    "pairs": [
+      [],
+      [
+        {
+          "overlap": 6,
+          "guard": false,
+          "life": "neutral",
+          "change": false
+        }
+      ]
+    ]
+  },
+  {
+    "day": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "minute": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "pairs": [
+      [],
+      [
+        {
+          "overlap": 2,
+          "guard": false,
+          "life": "neutral",
+          "change": false
+        }
+      ],
+      [
+        {
+          "overlap": 1,
+          "guard": true,
+          "life": "neutral",
+          "change": false
+        },
+        {
+          "overlap": 1,
+          "guard": false,
+          "life": "neutral",
+          "change": false
+        }
+      ],
+      [
+        {
+          "overlap": 1,
+          "guard": true,
+          "life": "neutral",
+          "change": false
+        },
+        {
+          "overlap": 1,
+          "guard": false,
+          "life": "protect",
+          "change": false
+        },
+        {
+          "overlap": 4,
+          "guard": false,
+          "life": "advance",
+          "change": false
+        }
+      ],
+      [
+        {
+          "overlap": 1,
+          "guard": true,
+          "life": "neutral",
+          "change": false
+        },
+        {
+          "overlap": 1,
+          "guard": false,
+          "life": "neutral",
+          "change": false
+        },
+        {
+          "overlap": 3,
+          "guard": false,
+          "life": "advance",
+          "change": false
+        },
+        {
+          "overlap": 3,
+          "guard": false,
+          "life": "advance",
+          "change": false
+        }
+      ],
+      [
+        {
+          "overlap": 4,
+          "guard": false,
+          "life": "neutral",
+          "change": false
+        },
+        {
+          "overlap": 2,
+          "guard": false,
+          "life": "neutral",
+          "change": false
+        },
+        {
+          "overlap": 1,
+          "guard": true,
+          "life": "neutral",
+          "change": false
+        },
+        {
+          "overlap": 1,
+          "guard": true,
+          "life": "neutral",
+          "change": false
+        },
+        {
+          "overlap": 1,
+          "guard": true,
+          "life": "neutral",
+          "change": false
+        }
+      ]
+    ]
+  }
+]

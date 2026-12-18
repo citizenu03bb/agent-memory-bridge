@@ -52,6 +52,8 @@ The [public forum pilot](PUBLIC.md) checks standalone questions with two blind a
 
 [E4 bis blind assessment](E4BLIND.md) freezes two independent ballots and rechecks disputed pairs against additional source evidence. See [agreement and queue results](E4BLIND_RESULTS.md).
 
+[E4 ter](E4TER.md) isolates timestamp precision, completion evidence and scope guards. See [factorial results](E4TER_RESULTS.md).
+
 ## Reproduce
 
 ```sh

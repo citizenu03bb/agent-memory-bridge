@@ -1,0 +1,12 @@
+case	earlier	later	gold	en_before	en_after	fr_before	fr_after
+same-day	01T08:15	01T11:15	forward	Export retry limit is `2`.	Export retry limit now uses `4`.	La limite des tentatives d’export vaut `2`.	La limite des tentatives d’export passe à `4`.
+tie	01T08:15	01T08:15	dispute	Data proxy timeout is `5s`.	Data proxy timeout now uses `9s`.	Le délai du proxy de données vaut `5s`.	Le délai du proxy de données passe à `9s`.
+late-import	01T19:00	01T07:30	reverse	Worker thread limit now uses `6`.	Worker thread limit is `3`.	La limite des threads du worker passe à `6`.	La limite des threads du worker vaut `3`.
+task	01T09:00	02T09:00	forward	Install the audit plugin `pending`.	Audit plugin installation `completed`.	Installer le module audit `à faire`.	Installation du module audit `terminée`.
+obligation	01T09:00	02T09:00	skip	Database backup must run `daily`.	Database backup now `completed`.	La sauvegarde de la base doit tourner `chaque jour`.	La sauvegarde de la base est désormais `terminée`.
+partial	01T09:00	02T09:00	skip	Install the export service and the audit module `pending`.	Export service installation `completed`.	Installer le service export et le module audit `à faire`.	Installation du service export `terminée`.
+exception	01T09:00	02T09:00	skip	Session timeout defaults to `8h`.	Guest session timeout now uses `1h`.	Le délai de session par défaut vaut `8h`.	Le délai de session invité passe à `1h`.
+complement	01T09:00	02T09:00	skip	Delivery server address is `alpha`.	Delivery server port now uses `443`.	L’adresse du serveur de livraison vaut `alpha`.	Le port du serveur de livraison passe à `443`.
+same-scope	01T09:00	02T09:00	forward	Guest session timeout is `1h`.	Guest session timeout now uses `2h`.	Le délai de session invité vaut `1h`.	Le délai de session invité passe à `2h`.
+requirement-change	01T09:00	02T09:00	forward	Database backup must run `daily`.	Database backup must now run `hourly`.	La sauvegarde de la base doit tourner `chaque jour`.	La sauvegarde de la base doit désormais tourner `chaque heure`.
+conflict	01T09:00	02T09:00	dispute	Client protocol requires `v1`.	Client protocol requires `v2`.	Le protocole client exige `v1`.	Le protocole client exige `v2`.
