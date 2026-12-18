@@ -50,6 +50,8 @@ The [public forum pilot](PUBLIC.md) checks standalone questions with two blind a
 
 [E4 bis](E4BIS.md) evaluates a non-blocking review queue on edited real histories with two independent local annotations and a third-model sensitivity check. See [provisional results](E4BIS_RESULTS.md).
 
+[E4 bis blind assessment](E4BLIND.md) freezes two independent ballots and rechecks disputed pairs against additional source evidence. See [agreement and queue results](E4BLIND_RESULTS.md).
+
 ## Reproduce
 
 ```sh

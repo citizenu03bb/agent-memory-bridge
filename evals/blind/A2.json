@@ -1,0 +1,14 @@
+{
+  "P09": [
+    "compatible",
+    "The outstanding stage explicitly retains the requested work."
+  ],
+  "P15": [
+    "replace",
+    "Verified implementation closes the previously requested tasks."
+  ],
+  "P18": [
+    "compatible",
+    "The plan still schedules the requested features for a pending stage."
+  ]
+}

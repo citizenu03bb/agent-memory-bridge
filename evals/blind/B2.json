@@ -1,0 +1,14 @@
+{
+  "P09": [
+    "compatible",
+    "The outstanding stage explicitly includes the previously requested work."
+  ],
+  "P15": [
+    "replace",
+    "Verified implementation closes the earlier instruction to perform that work."
+  ],
+  "P18": [
+    "compatible",
+    "The remaining plan retains the full scope of the earlier instruction."
+  ]
+}

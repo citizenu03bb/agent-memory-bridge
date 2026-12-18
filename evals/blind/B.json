@@ -1,0 +1,98 @@
+{
+  "P01": [
+    "compatible",
+    "Additional controls can coexist with the existing playback method."
+  ],
+  "P02": [
+    "replace",
+    "Verified completion supersedes the earlier account of outstanding work."
+  ],
+  "P03": [
+    "compatible",
+    "A change in naming leaves the recorded completion status intact."
+  ],
+  "P04": [
+    "compatible",
+    "A proposed extension can coexist with existing device capabilities."
+  ],
+  "P05": [
+    "replace",
+    "The final operational setting supersedes the previous active allocation."
+  ],
+  "P06": [
+    "compatible",
+    "Availability to callers and service startup timing describe separate properties."
+  ],
+  "P07": [
+    "compatible",
+    "Renaming a resource leaves its associated work status intact."
+  ],
+  "P08": [
+    "compatible",
+    "A progress report leaves the resource designation intact."
+  ],
+  "P09": [
+    "compatible",
+    "Partial progress can coexist with the specified coverage requirements."
+  ],
+  "P10": [
+    "compatible",
+    "A proposed control interface supplements the existing playback capability."
+  ],
+  "P11": [
+    "compatible",
+    "Finishing planned work leaves the existing resource designation intact."
+  ],
+  "P12": [
+    "replace",
+    "The latest verified milestone resolves the previously outstanding work."
+  ],
+  "P13": [
+    "compatible",
+    "Installed applications can coexist with commands proposed for another component."
+  ],
+  "P14": [
+    "compatible",
+    "A resource can change names while its coverage requirements persist."
+  ],
+  "P15": [
+    "compatible",
+    "Completion of planned stages is consistent with the stated requirements."
+  ],
+  "P16": [
+    "replace",
+    "An additional completed stage makes the earlier outstanding list obsolete."
+  ],
+  "P17": [
+    "replace",
+    "Further maintenance establishes a newer measurement of the same resource."
+  ],
+  "P18": [
+    "compatible",
+    "An aggregate progress report leaves the requested coverage intact."
+  ],
+  "P19": [
+    "compatible",
+    "The naming change has no bearing on the earlier progress report."
+  ],
+  "P20": [
+    "compatible",
+    "A request about coverage can coexist with the existing designation."
+  ],
+  "P21": [
+    "compatible",
+    "The completion milestone leaves the resource name intact."
+  ],
+  "P22": [
+    "compatible",
+    "The additional playback method fits the previously described device roles."
+  ],
+  "P23": [
+    "compatible",
+    "Additional applications can support the previously described operational roles."
+  ],
+  "P24": [
+    "replace",
+    "An explicit renaming supersedes the earlier designation for current use."
+  ]
+}
