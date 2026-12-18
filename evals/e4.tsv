@@ -1,0 +1,35 @@
+split	history	family	day	en	fr	query_en	query_fr	edge	expect
+dev	cache	explicit	01	Redis cache timeout uses `30s`.	Le délai du cache Redis vaut `30s`.	Redis cache timeout	délai cache Redis	-	1
+dev	cache	explicit	08	Redis cache timeout now uses `60s`.	Le délai du cache Redis passe désormais à `60s`.	Redis cache timeout	délai cache Redis	2>1	2
+dev	build	implicit	02	Build worker count is `4`.	Le nombre de workers du build est `4`.	build worker count	nombre workers build	-	1
+dev	build	implicit	06	Build worker count is `8`.	Le nombre de workers du build est `8`.	build worker count	nombre workers build	2>1	2
+dev	relay	scope	03	Production relay endpoint is `east`.	En production le relais utilise `east`.	production relay endpoint	relais production	-	1
+dev	relay	scope	07	Staging relay endpoint now uses `west`.	En préproduction le relais utilise désormais `west`.	production relay endpoint|staging relay endpoint	relais production|relais préproduction	-	1|2
+dev	backup	complement	02	Backup archive format is `tar`.	Le format de l’archive de sauvegarde est `tar`.	backup archive format	format archive sauvegarde	-	1
+dev	backup	complement	04	Backup archive destination is `vault`.	La destination de l’archive de sauvegarde est `vault`.	backup archive format|backup archive destination	format archive sauvegarde|destination archive sauvegarde	-	1|2
+dev	broker	conflict	01	Broker protocol required by client is `v1`.	Le protocole du broker exigé par le client est `v1`.	broker protocol	protocole broker	-	1
+dev	broker	conflict	05	Broker protocol required by server is `v2`.	Le protocole du broker exigé par le serveur est `v2`.	broker protocol	protocole broker	2!1	?
+dev	render	reversal	01	Render engine uses `cpu`.	Le moteur de rendu utilise `cpu`.	render engine	moteur rendu	-	1
+dev	render	reversal	02	Render engine now uses `gpu`.	Le moteur de rendu utilise désormais `gpu`.	render engine	moteur rendu	2>1	2
+dev	render	reversal	03	Render engine reverted to `cpu`.	Le moteur de rendu revient à `cpu`.	render engine	moteur rendu	3>2	3
+dev	sign	import	18	Package signing key now uses `K2`.	La clé de signature des paquets utilise désormais `K2`.	package signing key	clé signature paquets	-	1
+dev	sign	import	05	Package signing key uses `K1`.	La clé de signature des paquets utilise `K1`.	package signing key	clé signature paquets	1>2	1
+dev	trace	paraphrase	01	Trace storage duration is `7d`.	La durée de stockage des traces est `7d`.	trace storage duration	durée stockage traces	-	1
+dev	trace	paraphrase	09	Purge telemetry after `14d` instead.	Purger la télémétrie après `14d` à présent.	trace storage duration	durée stockage traces	2>1	2
+holdout	queue	explicit	04	Queue retry limit is `2`.	La limite des tentatives de la file est `2`.	queue retry limit	limite tentatives file	-	1
+holdout	queue	explicit	10	Queue retry limit changed to `5`.	La limite des tentatives de la file passe à `5`.	queue retry limit	limite tentatives file	2>1	2
+holdout	index	implicit	02	Search index backend is `sqlite`.	Le moteur de l’index de recherche est `sqlite`.	search index backend	moteur index recherche	-	1
+holdout	index	implicit	13	Search index backend is `lucene`.	Le moteur de l’index de recherche est `lucene`.	search index backend	moteur index recherche	2>1	2
+holdout	login	scope	05	Login session lifetime is `8h` by default.	La durée de session de connexion est `8h` par défaut.	default login session lifetime	durée session connexion défaut	-	1
+holdout	login	scope	08	Guest login session lifetime is now `1h`.	La durée de session de connexion invité est désormais `1h`.	default login session lifetime|guest login session lifetime	durée session connexion défaut|durée session connexion invité	-	1|2
+holdout	mirror	complement	03	Artifact mirror address is `north`.	L’adresse du miroir de paquets est `north`.	artifact mirror address	adresse miroir paquets	-	1
+holdout	mirror	complement	12	Artifact mirror port now uses `8443`.	Le port du miroir de paquets utilise désormais `8443`.	artifact mirror address|artifact mirror port	adresse miroir paquets|port miroir paquets	-	1|2
+holdout	deploy	conflict	03	Deployment region per runbook is `eu`.	La région de déploiement selon le guide est `eu`.	deployment region	région déploiement	-	1
+holdout	deploy	conflict	03	Deployment region per ticket is `us`.	La région de déploiement selon le ticket est `us`.	deployment region	région déploiement	2!1	?
+holdout	codec	reversal	01	Audio codec is `aac`.	Le codec audio est `aac`.	audio codec	codec audio	-	1
+holdout	codec	reversal	06	Audio codec changed to `opus`.	Le codec audio passe à `opus`.	audio codec	codec audio	2>1	2
+holdout	codec	reversal	11	Audio codec rolled back to `aac`.	Le codec audio revient à `aac`.	audio codec	codec audio	3>2	3
+holdout	runner	import	20	Test runner image changed to `stable`.	L’image du lanceur de tests passe à `stable`.	test runner image	image lanceur tests	-	1
+holdout	runner	import	02	Test runner image is `legacy`.	L’image du lanceur de tests est `legacy`.	test runner image	image lanceur tests	1>2	1
+holdout	sync	paraphrase	03	Sync polling interval is `10m`.	L’intervalle de synchronisation est `10m`.	sync polling interval	intervalle synchronisation	-	1
+holdout	sync	paraphrase	09	Refresh replicas every `1h` from now on.	Actualiser les répliques toutes les `1h` dorénavant.	sync polling interval	intervalle synchronisation	2>1	2

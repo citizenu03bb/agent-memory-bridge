@@ -46,6 +46,8 @@ The [public forum pilot](PUBLIC.md) checks standalone questions with two blind a
 
 [Candidate selection](CANDIDATES.md) compares constrained subject choices with sentence IDs and nearest names. See [results](CANDIDATES_RESULTS.md).
 
+[E4 · memory obsolescence](E4.md) replays bilingual histories before and after each arrival. See [detection and decision results](E4_RESULTS.md).
+
 ## Reproduce
 
 ```sh
