@@ -1,6 +1,6 @@
 ---
 name: consult-memory
-description: Query, record and maintain the user's persistent agent memories across Claude Code (~/.claude/projects/*/memory/), Codex (~/.codex/memories/) and the neutral shared store (~/.local/share/agent-memory/) through agent-memory-bridge. Use when you need historical context, user preferences, prior research findings, production deployments or hardware/environment constraints, and when the user asks to consolidate, clean up, deduplicate, review, version or restore shared or cross-agent memories ("souvenirs partagés", "consolide la mémoire", review queue, obsolete or conflicting notes, graph snapshots).
+description: Query, record and maintain the user's persistent agent memories across Claude Code (~/.claude/projects/*/memory/), Codex (~/.codex/memories/) and the neutral shared store (~/.local/share/agent-memory/) through agent-memory-bridge. Use when you need historical context, user preferences, prior research findings, production deployments or hardware/environment constraints, and when the user asks, in any language, to consolidate, clean up, deduplicate, review, version or restore shared or cross-agent memories (review queue, obsolete or conflicting notes, graph snapshots).
 ---
 
 # consult-memory
