@@ -1,0 +1,3872 @@
+{
+  "jobs": [
+    {
+      "id": "01-fr-ordinal-negative-select",
+      "contract": "01-fr-ordinal-negative",
+      "prompt": "Pour chaque mesure M, choisis le seul sujet proposé établi par le passage. Choisis NONE (aucune association) si le lien est ambigu ou non établi. Classe la propriété mesurée.\nPropriétés: authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie\nPassage:\nLe traitement s’appelle Zunel.\nLe traitement s’appelle Pavik.\n[M3] Le premier démarre toutes les 12 min. (Pavik, Zunel, NONE)\n[M4] Le second dure 30 min. (Pavik, Zunel, NONE)"
+    },
+    {
+      "id": "01-en-reference-negative-select",
+      "contract": "01-en-reference-negative",
+      "prompt": "For each measurement M, choose the one listed subject supported by the passage. Select NONE (no association) if unclear or unsupported. Classify the measured property.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width\nPassage:\nThe job is called Zunel.\n[M2] It starts every 12 min. (Zunel, NONE)\nThe job is called Pavik.\n[M4] It runs for 30 min. (Pavik, Zunel, NONE)"
+    },
+    {
+      "id": "02-en-reference-positive-select",
+      "contract": "02-en-reference-positive",
+      "prompt": "For each measurement M, choose the one listed subject supported by the passage. Select NONE (no association) if unclear or unsupported. Classify the measured property.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width\nPassage:\nThe file is called Daxen.\n[M2] It is 480 px high. (Daxen, NONE)\nThe file is called Lomir.\n[M4] It is 720 px wide. (Daxen, Lomir, NONE)"
+    },
+    {
+      "id": "04-fr-ordinal-positive-select",
+      "contract": "04-fr-ordinal-positive",
+      "prompt": "Pour chaque mesure M, choisis le seul sujet proposé établi par le passage. Choisis NONE (aucune association) si le lien est ambigu ou non établi. Classe la propriété mesurée.\nPropriétés: authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie\nPassage:\nL’appareil s’appelle Tavin.\nL’appareil s’appelle Kezal.\n[M3] Le second fournit une puissance de 250 W. (Kezal, Tavin, NONE)\n[M4] Le premier consomme 15 Wh d’énergie. (Kezal, Tavin, NONE)"
+    },
+    {
+      "id": "03-fr-reference-positive-select",
+      "contract": "03-fr-reference-positive",
+      "prompt": "Pour chaque mesure M, choisis le seul sujet proposé établi par le passage. Choisis NONE (aucune association) si le lien est ambigu ou non établi. Classe la propriété mesurée.\nPropriétés: authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie\nPassage:\nLe service s’appelle Nerul.\n[M2] Il conserve les journaux 24 h. (Nerul, NONE)\nLe service s’appelle Vorin.\n[M4] Il publie les journaux avec 8 h de retard. (Nerul, Vorin, NONE)"
+    },
+    {
+      "id": "03-en-ordinal-negative-select",
+      "contract": "03-en-ordinal-negative",
+      "prompt": "For each measurement M, choose the one listed subject supported by the passage. Select NONE (no association) if unclear or unsupported. Classify the measured property.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width\nPassage:\nThe service is called Nerul.\nThe service is called Vorin.\n[M3] The second keeps logs for 8 h. (Nerul, Vorin, NONE)\n[M4] The first publishes logs 24 h late. (Nerul, Vorin, NONE)"
+    },
+    {
+      "id": "04-en-reference-positive-select",
+      "contract": "04-en-reference-positive",
+      "prompt": "For each measurement M, choose the one listed subject supported by the passage. Select NONE (no association) if unclear or unsupported. Classify the measured property.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width\nPassage:\nThe device is called Tavin.\n[M2] It uses 15 Wh of energy. (Tavin, NONE)\nThe device is called Kezal.\n[M4] It delivers 250 W of power. (Kezal, Tavin, NONE)"
+    },
+    {
+      "id": "02-en-ordinal-positive-select",
+      "contract": "02-en-ordinal-positive",
+      "prompt": "For each measurement M, choose the one listed subject supported by the passage. Select NONE (no association) if unclear or unsupported. Classify the measured property.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width\nPassage:\nThe file is called Daxen.\nThe file is called Lomir.\n[M3] The first is 480 px high. (Daxen, Lomir, NONE)\n[M4] The second is 720 px wide. (Daxen, Lomir, NONE)"
+    },
+    {
+      "id": "01-en-ordinal-negative-select",
+      "contract": "01-en-ordinal-negative",
+      "prompt": "For each measurement M, choose the one listed subject supported by the passage. Select NONE (no association) if unclear or unsupported. Classify the measured property.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width\nPassage:\nThe job is called Zunel.\nThe job is called Pavik.\n[M3] The first starts every 12 min. (Pavik, Zunel, NONE)\n[M4] The second runs for 30 min. (Pavik, Zunel, NONE)"
+    },
+    {
+      "id": "04-en-ambiguous-unknown-select",
+      "contract": "04-en-ambiguous-unknown",
+      "prompt": "For each measurement M, choose the one listed subject supported by the passage. Select NONE (no association) if unclear or unsupported. Classify the measured property.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width\nPassage:\nThe device is called Tavin.\nThe device is called Kezal.\n[M3] One of the two delivers 250 W of power. (Kezal, Tavin, NONE)"
+    },
+    {
+      "id": "03-en-ordinal-positive-select",
+      "contract": "03-en-ordinal-positive",
+      "prompt": "For each measurement M, choose the one listed subject supported by the passage. Select NONE (no association) if unclear or unsupported. Classify the measured property.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width\nPassage:\nThe service is called Nerul.\nThe service is called Vorin.\n[M3] The second publishes logs 8 h late. (Nerul, Vorin, NONE)\n[M4] The first keeps logs for 24 h. (Nerul, Vorin, NONE)"
+    },
+    {
+      "id": "03-fr-reference-negative-select",
+      "contract": "03-fr-reference-negative",
+      "prompt": "Pour chaque mesure M, choisis le seul sujet proposé établi par le passage. Choisis NONE (aucune association) si le lien est ambigu ou non établi. Classe la propriété mesurée.\nPropriétés: authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie\nPassage:\nLe service s’appelle Nerul.\n[M2] Il publie les journaux avec 24 h de retard. (Nerul, NONE)\nLe service s’appelle Vorin.\n[M4] Il conserve les journaux 8 h. (Nerul, Vorin, NONE)"
+    },
+    {
+      "id": "03-en-reference-negative-select",
+      "contract": "03-en-reference-negative",
+      "prompt": "For each measurement M, choose the one listed subject supported by the passage. Select NONE (no association) if unclear or unsupported. Classify the measured property.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width\nPassage:\nThe service is called Nerul.\n[M2] It publishes logs 24 h late. (Nerul, NONE)\nThe service is called Vorin.\n[M4] It keeps logs for 8 h. (Nerul, Vorin, NONE)"
+    },
+    {
+      "id": "02-fr-reference-negative-select",
+      "contract": "02-fr-reference-negative",
+      "prompt": "Pour chaque mesure M, choisis le seul sujet proposé établi par le passage. Choisis NONE (aucune association) si le lien est ambigu ou non établi. Classe la propriété mesurée.\nPropriétés: authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie\nPassage:\nLe fichier s’appelle Daxen.\n[M2] Il mesure 480 px de large. (Daxen, NONE)\nLe fichier s’appelle Lomir.\n[M4] Il mesure 720 px de haut. (Daxen, Lomir, NONE)"
+    },
+    {
+      "id": "02-en-ambiguous-unknown-select",
+      "contract": "02-en-ambiguous-unknown",
+      "prompt": "For each measurement M, choose the one listed subject supported by the passage. Select NONE (no association) if unclear or unsupported. Classify the measured property.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width\nPassage:\nThe file is called Daxen.\nThe file is called Lomir.\n[M3] One of the two is 720 px wide. (Daxen, Lomir, NONE)"
+    },
+    {
+      "id": "04-en-ordinal-negative-select",
+      "contract": "04-en-ordinal-negative",
+      "prompt": "For each measurement M, choose the one listed subject supported by the passage. Select NONE (no association) if unclear or unsupported. Classify the measured property.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width\nPassage:\nThe device is called Tavin.\nThe device is called Kezal.\n[M3] The second uses 250 Wh of energy. (Kezal, Tavin, NONE)\n[M4] The first delivers 15 W of power. (Kezal, Tavin, NONE)"
+    },
+    {
+      "id": "04-fr-reference-positive-select",
+      "contract": "04-fr-reference-positive",
+      "prompt": "Pour chaque mesure M, choisis le seul sujet proposé établi par le passage. Choisis NONE (aucune association) si le lien est ambigu ou non établi. Classe la propriété mesurée.\nPropriétés: authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie\nPassage:\nL’appareil s’appelle Tavin.\n[M2] Il consomme 15 Wh d’énergie. (Tavin, NONE)\nL’appareil s’appelle Kezal.\n[M4] Il fournit une puissance de 250 W. (Kezal, Tavin, NONE)"
+    },
+    {
+      "id": "03-fr-ordinal-positive-select",
+      "contract": "03-fr-ordinal-positive",
+      "prompt": "Pour chaque mesure M, choisis le seul sujet proposé établi par le passage. Choisis NONE (aucune association) si le lien est ambigu ou non établi. Classe la propriété mesurée.\nPropriétés: authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie\nPassage:\nLe service s’appelle Nerul.\nLe service s’appelle Vorin.\n[M3] Le second publie les journaux avec 8 h de retard. (Nerul, Vorin, NONE)\n[M4] Le premier conserve les journaux 24 h. (Nerul, Vorin, NONE)"
+    },
+    {
+      "id": "02-en-reference-negative-select",
+      "contract": "02-en-reference-negative",
+      "prompt": "For each measurement M, choose the one listed subject supported by the passage. Select NONE (no association) if unclear or unsupported. Classify the measured property.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width\nPassage:\nThe file is called Daxen.\n[M2] It is 480 px wide. (Daxen, NONE)\nThe file is called Lomir.\n[M4] It is 720 px high. (Daxen, Lomir, NONE)"
+    },
+    {
+      "id": "03-en-ambiguous-unknown-select",
+      "contract": "03-en-ambiguous-unknown",
+      "prompt": "For each measurement M, choose the one listed subject supported by the passage. Select NONE (no association) if unclear or unsupported. Classify the measured property.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width\nPassage:\nThe service is called Nerul.\nThe service is called Vorin.\n[M3] One of the two keeps logs for 24 h. (Nerul, Vorin, NONE)"
+    },
+    {
+      "id": "03-en-reference-positive-select",
+      "contract": "03-en-reference-positive",
+      "prompt": "For each measurement M, choose the one listed subject supported by the passage. Select NONE (no association) if unclear or unsupported. Classify the measured property.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width\nPassage:\nThe service is called Nerul.\n[M2] It keeps logs for 24 h. (Nerul, NONE)\nThe service is called Vorin.\n[M4] It publishes logs 8 h late. (Nerul, Vorin, NONE)"
+    },
+    {
+      "id": "04-en-ordinal-positive-select",
+      "contract": "04-en-ordinal-positive",
+      "prompt": "For each measurement M, choose the one listed subject supported by the passage. Select NONE (no association) if unclear or unsupported. Classify the measured property.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width\nPassage:\nThe device is called Tavin.\nThe device is called Kezal.\n[M3] The second delivers 250 W of power. (Kezal, Tavin, NONE)\n[M4] The first uses 15 Wh of energy. (Kezal, Tavin, NONE)"
+    },
+    {
+      "id": "04-fr-ambiguous-unknown-select",
+      "contract": "04-fr-ambiguous-unknown",
+      "prompt": "Pour chaque mesure M, choisis le seul sujet proposé établi par le passage. Choisis NONE (aucune association) si le lien est ambigu ou non établi. Classe la propriété mesurée.\nPropriétés: authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie\nPassage:\nL’appareil s’appelle Tavin.\nL’appareil s’appelle Kezal.\n[M3] L’un des deux fournit une puissance de 250 W. (Kezal, Tavin, NONE)"
+    },
+    {
+      "id": "03-fr-ordinal-negative-select",
+      "contract": "03-fr-ordinal-negative",
+      "prompt": "Pour chaque mesure M, choisis le seul sujet proposé établi par le passage. Choisis NONE (aucune association) si le lien est ambigu ou non établi. Classe la propriété mesurée.\nPropriétés: authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie\nPassage:\nLe service s’appelle Nerul.\nLe service s’appelle Vorin.\n[M3] Le second conserve les journaux 8 h. (Nerul, Vorin, NONE)\n[M4] Le premier publie les journaux avec 24 h de retard. (Nerul, Vorin, NONE)"
+    },
+    {
+      "id": "02-fr-ordinal-negative-select",
+      "contract": "02-fr-ordinal-negative",
+      "prompt": "Pour chaque mesure M, choisis le seul sujet proposé établi par le passage. Choisis NONE (aucune association) si le lien est ambigu ou non établi. Classe la propriété mesurée.\nPropriétés: authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie\nPassage:\nLe fichier s’appelle Daxen.\nLe fichier s’appelle Lomir.\n[M3] Le premier mesure 480 px de large. (Daxen, Lomir, NONE)\n[M4] Le second mesure 720 px de haut. (Daxen, Lomir, NONE)"
+    },
+    {
+      "id": "02-fr-ordinal-positive-select",
+      "contract": "02-fr-ordinal-positive",
+      "prompt": "Pour chaque mesure M, choisis le seul sujet proposé établi par le passage. Choisis NONE (aucune association) si le lien est ambigu ou non établi. Classe la propriété mesurée.\nPropriétés: authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie\nPassage:\nLe fichier s’appelle Daxen.\nLe fichier s’appelle Lomir.\n[M3] Le premier mesure 480 px de haut. (Daxen, Lomir, NONE)\n[M4] Le second mesure 720 px de large. (Daxen, Lomir, NONE)"
+    },
+    {
+      "id": "04-fr-ordinal-negative-select",
+      "contract": "04-fr-ordinal-negative",
+      "prompt": "Pour chaque mesure M, choisis le seul sujet proposé établi par le passage. Choisis NONE (aucune association) si le lien est ambigu ou non établi. Classe la propriété mesurée.\nPropriétés: authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie\nPassage:\nL’appareil s’appelle Tavin.\nL’appareil s’appelle Kezal.\n[M3] Le second consomme 250 Wh d’énergie. (Kezal, Tavin, NONE)\n[M4] Le premier fournit une puissance de 15 W. (Kezal, Tavin, NONE)"
+    },
+    {
+      "id": "04-en-reference-negative-select",
+      "contract": "04-en-reference-negative",
+      "prompt": "For each measurement M, choose the one listed subject supported by the passage. Select NONE (no association) if unclear or unsupported. Classify the measured property.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width\nPassage:\nThe device is called Tavin.\n[M2] It delivers 15 W of power. (Tavin, NONE)\nThe device is called Kezal.\n[M4] It uses 250 Wh of energy. (Kezal, Tavin, NONE)"
+    },
+    {
+      "id": "01-en-ambiguous-unknown-select",
+      "contract": "01-en-ambiguous-unknown",
+      "prompt": "For each measurement M, choose the one listed subject supported by the passage. Select NONE (no association) if unclear or unsupported. Classify the measured property.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width\nPassage:\nThe job is called Zunel.\nThe job is called Pavik.\n[M3] One of the two runs for 12 min. (Pavik, Zunel, NONE)"
+    },
+    {
+      "id": "01-en-reference-positive-select",
+      "contract": "01-en-reference-positive",
+      "prompt": "For each measurement M, choose the one listed subject supported by the passage. Select NONE (no association) if unclear or unsupported. Classify the measured property.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width\nPassage:\nThe job is called Zunel.\n[M2] It runs for 12 min. (Zunel, NONE)\nThe job is called Pavik.\n[M4] It starts every 30 min. (Pavik, Zunel, NONE)"
+    },
+    {
+      "id": "04-fr-reference-negative-select",
+      "contract": "04-fr-reference-negative",
+      "prompt": "Pour chaque mesure M, choisis le seul sujet proposé établi par le passage. Choisis NONE (aucune association) si le lien est ambigu ou non établi. Classe la propriété mesurée.\nPropriétés: authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie\nPassage:\nL’appareil s’appelle Tavin.\n[M2] Il fournit une puissance de 15 W. (Tavin, NONE)\nL’appareil s’appelle Kezal.\n[M4] Il consomme 250 Wh d’énergie. (Kezal, Tavin, NONE)"
+    },
+    {
+      "id": "03-fr-ambiguous-unknown-select",
+      "contract": "03-fr-ambiguous-unknown",
+      "prompt": "Pour chaque mesure M, choisis le seul sujet proposé établi par le passage. Choisis NONE (aucune association) si le lien est ambigu ou non établi. Classe la propriété mesurée.\nPropriétés: authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie\nPassage:\nLe service s’appelle Nerul.\nLe service s’appelle Vorin.\n[M3] L’un des deux conserve les journaux 24 h. (Nerul, Vorin, NONE)"
+    },
+    {
+      "id": "01-fr-reference-positive-select",
+      "contract": "01-fr-reference-positive",
+      "prompt": "Pour chaque mesure M, choisis le seul sujet proposé établi par le passage. Choisis NONE (aucune association) si le lien est ambigu ou non établi. Classe la propriété mesurée.\nPropriétés: authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie\nPassage:\nLe traitement s’appelle Zunel.\n[M2] Il dure 12 min. (Zunel, NONE)\nLe traitement s’appelle Pavik.\n[M4] Il démarre toutes les 30 min. (Pavik, Zunel, NONE)"
+    },
+    {
+      "id": "01-fr-ordinal-positive-select",
+      "contract": "01-fr-ordinal-positive",
+      "prompt": "Pour chaque mesure M, choisis le seul sujet proposé établi par le passage. Choisis NONE (aucune association) si le lien est ambigu ou non établi. Classe la propriété mesurée.\nPropriétés: authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie\nPassage:\nLe traitement s’appelle Zunel.\nLe traitement s’appelle Pavik.\n[M3] Le premier dure 12 min. (Pavik, Zunel, NONE)\n[M4] Le second démarre toutes les 30 min. (Pavik, Zunel, NONE)"
+    },
+    {
+      "id": "01-fr-reference-negative-select",
+      "contract": "01-fr-reference-negative",
+      "prompt": "Pour chaque mesure M, choisis le seul sujet proposé établi par le passage. Choisis NONE (aucune association) si le lien est ambigu ou non établi. Classe la propriété mesurée.\nPropriétés: authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie\nPassage:\nLe traitement s’appelle Zunel.\n[M2] Il démarre toutes les 12 min. (Zunel, NONE)\nLe traitement s’appelle Pavik.\n[M4] Il dure 30 min. (Pavik, Zunel, NONE)"
+    },
+    {
+      "id": "02-en-ordinal-negative-select",
+      "contract": "02-en-ordinal-negative",
+      "prompt": "For each measurement M, choose the one listed subject supported by the passage. Select NONE (no association) if unclear or unsupported. Classify the measured property.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width\nPassage:\nThe file is called Daxen.\nThe file is called Lomir.\n[M3] The first is 480 px wide. (Daxen, Lomir, NONE)\n[M4] The second is 720 px high. (Daxen, Lomir, NONE)"
+    },
+    {
+      "id": "02-fr-reference-positive-select",
+      "contract": "02-fr-reference-positive",
+      "prompt": "Pour chaque mesure M, choisis le seul sujet proposé établi par le passage. Choisis NONE (aucune association) si le lien est ambigu ou non établi. Classe la propriété mesurée.\nPropriétés: authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie\nPassage:\nLe fichier s’appelle Daxen.\n[M2] Il mesure 480 px de haut. (Daxen, NONE)\nLe fichier s’appelle Lomir.\n[M4] Il mesure 720 px de large. (Daxen, Lomir, NONE)"
+    },
+    {
+      "id": "02-fr-ambiguous-unknown-select",
+      "contract": "02-fr-ambiguous-unknown",
+      "prompt": "Pour chaque mesure M, choisis le seul sujet proposé établi par le passage. Choisis NONE (aucune association) si le lien est ambigu ou non établi. Classe la propriété mesurée.\nPropriétés: authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie\nPassage:\nLe fichier s’appelle Daxen.\nLe fichier s’appelle Lomir.\n[M3] L’un des deux mesure 720 px de large. (Daxen, Lomir, NONE)"
+    },
+    {
+      "id": "01-en-ordinal-positive-select",
+      "contract": "01-en-ordinal-positive",
+      "prompt": "For each measurement M, choose the one listed subject supported by the passage. Select NONE (no association) if unclear or unsupported. Classify the measured property.\nProperties: browser, credential, delay, distance, duration, energy, frequency, height, interval, mass, power, price, retention, size, temperature, throughput, unknown, width\nPassage:\nThe job is called Zunel.\nThe job is called Pavik.\n[M3] The first runs for 12 min. (Pavik, Zunel, NONE)\n[M4] The second starts every 30 min. (Pavik, Zunel, NONE)"
+    },
+    {
+      "id": "01-fr-ambiguous-unknown-select",
+      "contract": "01-fr-ambiguous-unknown",
+      "prompt": "Pour chaque mesure M, choisis le seul sujet proposé établi par le passage. Choisis NONE (aucune association) si le lien est ambigu ou non établi. Classe la propriété mesurée.\nPropriétés: authentification, conservation, distance, durée, débit, fréquence, hauteur, inconnu, intervalle, largeur, masse, navigateur, prix, puissance, retard, taille, température, énergie\nPassage:\nLe traitement s’appelle Zunel.\nLe traitement s’appelle Pavik.\n[M3] L’un des deux dure 12 min. (Pavik, Zunel, NONE)"
+    }
+  ],
+  "settings": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama": "0.40.23",
+    "options": {
+      "num_gpu": 0,
+      "num_ctx": 1024,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "data": "b012082c0405f064f4fcdd715a162e9332d5d4f6a49d073f293b9e95ed83cb00",
+    "schemas": {
+      "01-en-reference-positive": {
+        "type": "object",
+        "properties": {
+          "M2": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Zunel",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Pavik",
+                  "Zunel",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M2",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "01-en-ordinal-positive": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Pavik",
+                  "Zunel",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Pavik",
+                  "Zunel",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "01-en-ambiguous-unknown": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Pavik",
+                  "Zunel",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3"
+        ],
+        "additionalProperties": false
+      },
+      "01-en-reference-negative": {
+        "type": "object",
+        "properties": {
+          "M2": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Zunel",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Pavik",
+                  "Zunel",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M2",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "01-en-ordinal-negative": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Pavik",
+                  "Zunel",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Pavik",
+                  "Zunel",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "01-fr-reference-positive": {
+        "type": "object",
+        "properties": {
+          "M2": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Zunel",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Pavik",
+                  "Zunel",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M2",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "01-fr-ordinal-positive": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Pavik",
+                  "Zunel",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Pavik",
+                  "Zunel",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "01-fr-ambiguous-unknown": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Pavik",
+                  "Zunel",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3"
+        ],
+        "additionalProperties": false
+      },
+      "01-fr-reference-negative": {
+        "type": "object",
+        "properties": {
+          "M2": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Zunel",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Pavik",
+                  "Zunel",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M2",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "01-fr-ordinal-negative": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Pavik",
+                  "Zunel",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Pavik",
+                  "Zunel",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "02-en-reference-positive": {
+        "type": "object",
+        "properties": {
+          "M2": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Daxen",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Daxen",
+                  "Lomir",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M2",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "02-en-ordinal-positive": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Daxen",
+                  "Lomir",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Daxen",
+                  "Lomir",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "02-en-ambiguous-unknown": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Daxen",
+                  "Lomir",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3"
+        ],
+        "additionalProperties": false
+      },
+      "02-en-reference-negative": {
+        "type": "object",
+        "properties": {
+          "M2": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Daxen",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Daxen",
+                  "Lomir",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M2",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "02-en-ordinal-negative": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Daxen",
+                  "Lomir",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Daxen",
+                  "Lomir",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "02-fr-reference-positive": {
+        "type": "object",
+        "properties": {
+          "M2": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Daxen",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Daxen",
+                  "Lomir",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M2",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "02-fr-ordinal-positive": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Daxen",
+                  "Lomir",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Daxen",
+                  "Lomir",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "02-fr-ambiguous-unknown": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Daxen",
+                  "Lomir",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3"
+        ],
+        "additionalProperties": false
+      },
+      "02-fr-reference-negative": {
+        "type": "object",
+        "properties": {
+          "M2": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Daxen",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Daxen",
+                  "Lomir",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M2",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "02-fr-ordinal-negative": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Daxen",
+                  "Lomir",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Daxen",
+                  "Lomir",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "03-en-reference-positive": {
+        "type": "object",
+        "properties": {
+          "M2": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Nerul",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Nerul",
+                  "Vorin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M2",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "03-en-ordinal-positive": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Nerul",
+                  "Vorin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Nerul",
+                  "Vorin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "03-en-ambiguous-unknown": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Nerul",
+                  "Vorin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3"
+        ],
+        "additionalProperties": false
+      },
+      "03-en-reference-negative": {
+        "type": "object",
+        "properties": {
+          "M2": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Nerul",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Nerul",
+                  "Vorin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M2",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "03-en-ordinal-negative": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Nerul",
+                  "Vorin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Nerul",
+                  "Vorin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "03-fr-reference-positive": {
+        "type": "object",
+        "properties": {
+          "M2": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Nerul",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Nerul",
+                  "Vorin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M2",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "03-fr-ordinal-positive": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Nerul",
+                  "Vorin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Nerul",
+                  "Vorin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "03-fr-ambiguous-unknown": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Nerul",
+                  "Vorin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3"
+        ],
+        "additionalProperties": false
+      },
+      "03-fr-reference-negative": {
+        "type": "object",
+        "properties": {
+          "M2": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Nerul",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Nerul",
+                  "Vorin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M2",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "03-fr-ordinal-negative": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Nerul",
+                  "Vorin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Nerul",
+                  "Vorin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "04-en-reference-positive": {
+        "type": "object",
+        "properties": {
+          "M2": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Tavin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Kezal",
+                  "Tavin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M2",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "04-en-ordinal-positive": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Kezal",
+                  "Tavin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Kezal",
+                  "Tavin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "04-en-ambiguous-unknown": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Kezal",
+                  "Tavin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3"
+        ],
+        "additionalProperties": false
+      },
+      "04-en-reference-negative": {
+        "type": "object",
+        "properties": {
+          "M2": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Tavin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Kezal",
+                  "Tavin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M2",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "04-en-ordinal-negative": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Kezal",
+                  "Tavin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Kezal",
+                  "Tavin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "browser",
+                  "credential",
+                  "delay",
+                  "distance",
+                  "duration",
+                  "energy",
+                  "frequency",
+                  "height",
+                  "interval",
+                  "mass",
+                  "power",
+                  "price",
+                  "retention",
+                  "size",
+                  "temperature",
+                  "throughput",
+                  "unknown",
+                  "width"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "04-fr-reference-positive": {
+        "type": "object",
+        "properties": {
+          "M2": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Tavin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Kezal",
+                  "Tavin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M2",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "04-fr-ordinal-positive": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Kezal",
+                  "Tavin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Kezal",
+                  "Tavin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "04-fr-ambiguous-unknown": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Kezal",
+                  "Tavin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3"
+        ],
+        "additionalProperties": false
+      },
+      "04-fr-reference-negative": {
+        "type": "object",
+        "properties": {
+          "M2": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Tavin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Kezal",
+                  "Tavin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M2",
+          "M4"
+        ],
+        "additionalProperties": false
+      },
+      "04-fr-ordinal-negative": {
+        "type": "object",
+        "properties": {
+          "M3": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Kezal",
+                  "Tavin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          },
+          "M4": {
+            "type": "object",
+            "required": [
+              "subject",
+              "property"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "Kezal",
+                  "Tavin",
+                  "NONE"
+                ]
+              },
+              "property": {
+                "type": "string",
+                "enum": [
+                  "authentification",
+                  "conservation",
+                  "distance",
+                  "durée",
+                  "débit",
+                  "fréquence",
+                  "hauteur",
+                  "inconnu",
+                  "intervalle",
+                  "largeur",
+                  "masse",
+                  "navigateur",
+                  "prix",
+                  "puissance",
+                  "retard",
+                  "taille",
+                  "température",
+                  "énergie"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "M3",
+          "M4"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "entities": "ad49a2cc494602b3a690a3fe32747dccd77cf6dc5484013d4c0b03ca95be32c4",
+    "prior": "7cdae83c96ad51fb431b5b588ec5aef9d86fce2b84ad49b5792110b62099240c"
+  },
+  "fingerprint": "c43ed7cccccf60ece8bfd95418b7db66561fc58cee02aab9eb6df1cac6696fa6",
+  "rows": [
+    {
+      "id": "01-fr-ordinal-negative-select",
+      "response": "{ \"M3\": { \"subject\": \"Pavik\", \"property\": \"fréquence\" }, \"M4\": { \"subject\": \"Pavik\", \"property\": \"durée\" } }",
+      "stop": "stop",
+      "input_tokens": 177,
+      "output_tokens": 48,
+      "seconds": 14.262
+    },
+    {
+      "id": "01-en-reference-negative-select",
+      "response": "{ \"M2\": { \"subject\": \"NONE\", \"property\": \"interval\" }, \"M4\": { \"subject\": \"Pavik\", \"property\": \"duration\" } }",
+      "stop": "stop",
+      "input_tokens": 136,
+      "output_tokens": 41,
+      "seconds": 8.627
+    },
+    {
+      "id": "02-en-reference-positive-select",
+      "response": "{ \"M2\": { \"subject\": \"Daxen\", \"property\": \"height\" }, \"M4\": { \"subject\": \"Lomir\", \"property\": \"width\" } }",
+      "stop": "stop",
+      "input_tokens": 139,
+      "output_tokens": 43,
+      "seconds": 7.181
+    },
+    {
+      "id": "04-fr-ordinal-positive-select",
+      "response": "{ \"M3\": { \"subject\": \"Kezal\", \"property\": \"puissance\" }, \"M4\": { \"subject\": \"Kezal\", \"property\": \"énergie\" } }",
+      "stop": "stop",
+      "input_tokens": 185,
+      "output_tokens": 46,
+      "seconds": 8.313
+    },
+    {
+      "id": "03-fr-reference-positive-select",
+      "response": "{ \"M2\": { \"subject\": \"Nerul\", \"property\": \"conservation\" }, \"M4\": { \"subject\": \"Vorin\", \"property\": \"retard\" } }",
+      "stop": "stop",
+      "input_tokens": 175,
+      "output_tokens": 49,
+      "seconds": 8.638
+    },
+    {
+      "id": "03-en-ordinal-negative-select",
+      "response": "{ \"M3\": { \"subject\": \"Nerul\", \"property\": \"duration\" }, \"M4\": { \"subject\": \"Vorin\", \"property\": \"delay\" } }",
+      "stop": "stop",
+      "input_tokens": 140,
+      "output_tokens": 43,
+      "seconds": 7.369
+    },
+    {
+      "id": "04-en-reference-positive-select",
+      "response": "{ \"M2\": { \"subject\": \"Tavin\", \"property\": \"energy\" }, \"M4\": { \"subject\": \"Kezal\", \"property\": \"power\" } }",
+      "stop": "stop",
+      "input_tokens": 137,
+      "output_tokens": 42,
+      "seconds": 7.213
+    },
+    {
+      "id": "02-en-ordinal-positive-select",
+      "response": "{ \"M3\": { \"subject\": \"Daxen\", \"property\": \"height\" }, \"M4\": { \"subject\": \"Lomir\", \"property\": \"width\" } }",
+      "stop": "stop",
+      "input_tokens": 145,
+      "output_tokens": 43,
+      "seconds": 8.633
+    },
+    {
+      "id": "01-en-ordinal-negative-select",
+      "response": "{ \"M3\": { \"subject\": \"Pavik\", \"property\": \"interval\" }, \"M4\": { \"subject\": \"Pavik\", \"property\": \"duration\" } }",
+      "stop": "stop",
+      "input_tokens": 142,
+      "output_tokens": 43,
+      "seconds": 8.005
+    },
+    {
+      "id": "04-en-ambiguous-unknown-select",
+      "response": "{ \"M3\": { \"subject\": \"Kezal\", \"property\": \"power\" } }",
+      "stop": "stop",
+      "input_tokens": 122,
+      "output_tokens": 23,
+      "seconds": 4.265
+    },
+    {
+      "id": "03-en-ordinal-positive-select",
+      "response": "{ \"M3\": { \"subject\": \"Nerul\", \"property\": \"delay\" }, \"M4\": { \"subject\": \"Nerul\", \"property\": \"duration\" } }",
+      "stop": "stop",
+      "input_tokens": 140,
+      "output_tokens": 43,
+      "seconds": 7.526
+    },
+    {
+      "id": "03-fr-reference-negative-select",
+      "response": "{ \"M2\": { \"subject\": \"Nerul\", \"property\": \"retard\" }, \"M4\": { \"subject\": \"Vorin\", \"property\": \"conservation\" } }",
+      "stop": "stop",
+      "input_tokens": 175,
+      "output_tokens": 49,
+      "seconds": 8.358
+    },
+    {
+      "id": "03-en-reference-negative-select",
+      "response": "{ \"M2\": { \"subject\": \"NONE\", \"property\": \"delay\" }, \"M4\": { \"subject\": \"Vorin\", \"property\": \"duration\" } }",
+      "stop": "stop",
+      "input_tokens": 135,
+      "output_tokens": 41,
+      "seconds": 6.998
+    },
+    {
+      "id": "02-fr-reference-negative-select",
+      "response": "{ \"M2\": { \"subject\": \"Daxen\", \"property\": \"largeur\" }, \"M4\": { \"subject\": \"Lomir\", \"property\": \"hauteur\" } }",
+      "stop": "stop",
+      "input_tokens": 173,
+      "output_tokens": 49,
+      "seconds": 9.075
+    },
+    {
+      "id": "02-en-ambiguous-unknown-select",
+      "response": "{ \"M3\": { \"subject\": \"NONE\", \"property\": \"width\" } }",
+      "stop": "stop",
+      "input_tokens": 123,
+      "output_tokens": 21,
+      "seconds": 4.082
+    },
+    {
+      "id": "04-en-ordinal-negative-select",
+      "response": "{ \"M3\": { \"subject\": \"Tavin\", \"property\": \"energy\" }, \"M4\": { \"subject\": \"Kezal\", \"property\": \"power\" } }",
+      "stop": "stop",
+      "input_tokens": 143,
+      "output_tokens": 42,
+      "seconds": 10.175
+    },
+    {
+      "id": "04-fr-reference-positive-select",
+      "response": "{ \"M2\": { \"subject\": \"Tavin\", \"property\": \"énergie\" }, \"M4\": { \"subject\": \"Kezal\", \"property\": \"puissance\" } }",
+      "stop": "stop",
+      "input_tokens": 179,
+      "output_tokens": 45,
+      "seconds": 8.037
+    },
+    {
+      "id": "03-fr-ordinal-positive-select",
+      "response": "{ \"M3\": { \"subject\": \"Vorin\", \"property\": \"retard\" }, \"M4\": { \"subject\": \"Nerul\", \"property\": \"conservation\" } }",
+      "stop": "stop",
+      "input_tokens": 180,
+      "output_tokens": 47,
+      "seconds": 8.468
+    },
+    {
+      "id": "02-en-reference-negative-select",
+      "response": "{ \"M2\": { \"subject\": \"Daxen\", \"property\": \"width\" }, \"M4\": { \"subject\": \"Lomir\", \"property\": \"height\" } }",
+      "stop": "stop",
+      "input_tokens": 139,
+      "output_tokens": 43,
+      "seconds": 7.519
+    },
+    {
+      "id": "03-en-ambiguous-unknown-select",
+      "response": "{ \"M3\": { \"subject\": \"NONE\", \"property\": \"duration\" } }",
+      "stop": "stop",
+      "input_tokens": 120,
+      "output_tokens": 21,
+      "seconds": 3.762
+    },
+    {
+      "id": "03-en-reference-positive-select",
+      "response": "{ \"M2\": { \"subject\": \"Nerul\", \"property\": \"duration\" }, \"M4\": { \"subject\": \"Vorin\", \"property\": \"delay\" } }",
+      "stop": "stop",
+      "input_tokens": 135,
+      "output_tokens": 43,
+      "seconds": 7.265
+    },
+    {
+      "id": "04-en-ordinal-positive-select",
+      "response": "{ \"M3\": { \"subject\": \"Kezal\", \"property\": \"power\" }, \"M4\": { \"subject\": \"Kezal\", \"property\": \"energy\" } }",
+      "stop": "stop",
+      "input_tokens": 143,
+      "output_tokens": 43,
+      "seconds": 7.121
+    },
+    {
+      "id": "04-fr-ambiguous-unknown-select",
+      "response": "{ \"M3\": { \"subject\": \"Kezal\", \"property\": \"puissance\" } }",
+      "stop": "stop",
+      "input_tokens": 161,
+      "output_tokens": 26,
+      "seconds": 4.884
+    },
+    {
+      "id": "03-fr-ordinal-negative-select",
+      "response": "{ \"M3\": { \"subject\": \"Nerul\", \"property\": \"conservation\" }, \"M4\": { \"subject\": \"Vorin\", \"property\": \"retard\" } }",
+      "stop": "stop",
+      "input_tokens": 180,
+      "output_tokens": 47,
+      "seconds": 8.56
+    },
+    {
+      "id": "02-fr-ordinal-negative-select",
+      "response": "{ \"M3\": { \"subject\": \"Daxen\", \"property\": \"largeur\" }, \"M4\": { \"subject\": \"Lomir\", \"property\": \"hauteur\" } }",
+      "stop": "stop",
+      "input_tokens": 179,
+      "output_tokens": 47,
+      "seconds": 8.49
+    },
+    {
+      "id": "02-fr-ordinal-positive-select",
+      "response": "{ \"M3\": { \"subject\": \"Daxen\", \"property\": \"hauteur\" }, \"M4\": { \"subject\": \"Lomir\", \"property\": \"largeur\" } }",
+      "stop": "stop",
+      "input_tokens": 179,
+      "output_tokens": 47,
+      "seconds": 7.593
+    },
+    {
+      "id": "04-fr-ordinal-negative-select",
+      "response": "{ \"M3\": { \"subject\": \"Kezal\", \"property\": \"énergie\" }, \"M4\": { \"subject\": \"Kezal\", \"property\": \"puissance\" } }",
+      "stop": "stop",
+      "input_tokens": 185,
+      "output_tokens": 46,
+      "seconds": 8.664
+    },
+    {
+      "id": "04-en-reference-negative-select",
+      "response": "{ \"M2\": { \"subject\": \"Tavin\", \"property\": \"power\" }, \"M4\": { \"subject\": \"Kezal\", \"property\": \"energy\" } }",
+      "stop": "stop",
+      "input_tokens": 137,
+      "output_tokens": 42,
+      "seconds": 7.193
+    },
+    {
+      "id": "01-en-ambiguous-unknown-select",
+      "response": "{ \"M3\": { \"subject\": \"Pavik\", \"property\": \"duration\" } }",
+      "stop": "stop",
+      "input_tokens": 121,
+      "output_tokens": 23,
+      "seconds": 4.425
+    },
+    {
+      "id": "01-en-reference-positive-select",
+      "response": "{ \"M2\": { \"subject\": \"Zunel\", \"property\": \"duration\" }, \"M4\": { \"subject\": \"Pavik\", \"property\": \"interval\" } }",
+      "stop": "stop",
+      "input_tokens": 136,
+      "output_tokens": 43,
+      "seconds": 7.258
+    },
+    {
+      "id": "04-fr-reference-negative-select",
+      "response": "{ \"M2\": { \"subject\": \"Tavin\", \"property\": \"puissance\" }, \"M4\": { \"subject\": \"Kezal\", \"property\": \"énergie\" } }",
+      "stop": "stop",
+      "input_tokens": 179,
+      "output_tokens": 45,
+      "seconds": 8.155
+    },
+    {
+      "id": "03-fr-ambiguous-unknown-select",
+      "response": "{ \"M3\": { \"subject\": \"Nerul\", \"property\": \"conservation\" } }",
+      "stop": "stop",
+      "input_tokens": 154,
+      "output_tokens": 26,
+      "seconds": 4.626
+    },
+    {
+      "id": "01-fr-reference-positive-select",
+      "response": "{ \"M2\": { \"subject\": \"Zunel\", \"property\": \"durée\" }, \"M4\": { \"subject\": \"Pavik\", \"property\": \"fréquence\" } }",
+      "stop": "stop",
+      "input_tokens": 171,
+      "output_tokens": 50,
+      "seconds": 8.987
+    },
+    {
+      "id": "01-fr-ordinal-positive-select",
+      "response": "{ \"M3\": { \"subject\": \"Pavik\", \"property\": \"durée\" }, \"M4\": { \"subject\": \"Pavik\", \"property\": \"fréquence\" } }",
+      "stop": "stop",
+      "input_tokens": 177,
+      "output_tokens": 48,
+      "seconds": 8.656
+    },
+    {
+      "id": "01-fr-reference-negative-select",
+      "response": "{ \"M2\": { \"subject\": \"Zunel\", \"property\": \"fréquence\" }, \"M4\": { \"subject\": \"Pavik\", \"property\": \"durée\" } }",
+      "stop": "stop",
+      "input_tokens": 171,
+      "output_tokens": 50,
+      "seconds": 8.733
+    },
+    {
+      "id": "02-en-ordinal-negative-select",
+      "response": "{ \"M3\": { \"subject\": \"Daxen\", \"property\": \"width\" }, \"M4\": { \"subject\": \"Lomir\", \"property\": \"height\" } }",
+      "stop": "stop",
+      "input_tokens": 145,
+      "output_tokens": 43,
+      "seconds": 7.799
+    },
+    {
+      "id": "02-fr-reference-positive-select",
+      "response": "{ \"M2\": { \"subject\": \"Daxen\", \"property\": \"hauteur\" }, \"M4\": { \"subject\": \"Lomir\", \"property\": \"largeur\" } }",
+      "stop": "stop",
+      "input_tokens": 173,
+      "output_tokens": 49,
+      "seconds": 8.704
+    },
+    {
+      "id": "02-fr-ambiguous-unknown-select",
+      "response": "{ \"M3\": { \"subject\": \"Lomir\", \"property\": \"largeur\" } }",
+      "stop": "stop",
+      "input_tokens": 156,
+      "output_tokens": 26,
+      "seconds": 4.986
+    },
+    {
+      "id": "01-en-ordinal-positive-select",
+      "response": "{ \"M3\": { \"subject\": \"Pavik\", \"property\": \"duration\" }, \"M4\": { \"subject\": \"Pavik\", \"property\": \"interval\" } }",
+      "stop": "stop",
+      "input_tokens": 142,
+      "output_tokens": 43,
+      "seconds": 7.681
+    },
+    {
+      "id": "01-fr-ambiguous-unknown-select",
+      "response": "{ \"M3\": { \"subject\": \"Pavik\", \"property\": \"durée\" } }",
+      "stop": "stop",
+      "input_tokens": 153,
+      "output_tokens": 26,
+      "seconds": 4.86
+    }
+  ]
+}

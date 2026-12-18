@@ -44,6 +44,8 @@ The [public forum pilot](PUBLIC.md) checks standalone questions with two blind a
 
 [Sentence IDs](LINKS.md) tests bilingual subject and measurement links with competing antecedents. See [results](LINKS_RESULTS.md).
 
+[Candidate selection](CANDIDATES.md) compares constrained subject choices with sentence IDs and nearest names. See [results](CANDIDATES_RESULTS.md).
+
 ## Reproduce
 
 ```sh
