@@ -1,6 +1,6 @@
 [project]
 name = "agent-memory-bridge"
-version = "0.1.0"
+version = "0.2.0"
 description = "Federated cross-agent persistent memory bridge for Claude Code, Codex, Antigravity, and Pi"
 readme = "README.md"
 requires-python = ">=3.10"
