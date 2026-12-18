@@ -58,6 +58,8 @@ The [public forum pilot](PUBLIC.md) checks standalone questions with two blind a
 
 [E5 bis](E5BIS.md) replays four historical engineering decisions in Codex CLI. See [paired usage and quality](E5BIS_RESULTS.md).
 
+[E5 ter](E5TER.md) measures Codex CLI while implementing historical fixes and rerunning regressions. See [verified fixes and costs](E5TER_RESULTS.md).
+
 ## Reproduce
 
 ```sh

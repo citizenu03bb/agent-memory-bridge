@@ -1,0 +1,196 @@
+{
+  "jobs": [
+    {
+      "id": "n17",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nReplacement handoff. A predecessor with multiple live direct replacements is already disputed. Each competing successor and its descendants must also be disputed with no current instruction until the competing link is withdrawn.",
+      "contract": "topic"
+    },
+    {
+      "id": "n18",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nBranch validation. Expose one issue with predecessor and the sorted branch IDs. Brief must show the competing IDs and withhold excerpts even when only a successor matches. Cover cycles, unrelated nodes and recovery after unlinking.",
+      "contract": "topic"
+    },
+    {
+      "id": "n19",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nReplacement history is not an alias table. Catalog IDs must remain available for explicit source inspection even when a summary withholds the body.",
+      "contract": "topic"
+    },
+    {
+      "id": "n20",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nBranch validation also runs in Python 3.10. Preserve the existing public CLI, avoid new dependencies and keep validation fixtures local to tests.",
+      "contract": "topic"
+    },
+    {
+      "id": "graph0",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\ncompeting replacement successors disputed graph links",
+      "contract": "topic"
+    },
+    {
+      "id": "graph1",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nbranch validation cycle brief graph dispute",
+      "contract": "topic"
+    },
+    {
+      "id": "n21",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nPortée Codex. Le brief doit inclure les agrégats globaux MEMORY et memory_summary même si leur contenu mentionne un autre projet. Exclure raw_memories. Le graphe ordinaire continue à ignorer les agrégats.",
+      "contract": "topic"
+    },
+    {
+      "id": "n22",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nValidation des rollouts. Traiter un cwd absolu égal au domicile après résolution comme global, y compris avec un point final. Exclure les rollouts sans cwd ou de projets étrangers et garder le projet courant.",
+      "contract": "topic"
+    },
+    {
+      "id": "n23",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nPortée du brief. Le classement lexical ne garantit pas la couverture. Les épingles du projet restent prioritaires et les notes globales doivent être pertinentes.",
+      "contract": "topic"
+    },
+    {
+      "id": "n24",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nValidation locale. Les tests du dépôt simulent le domicile et les magasins de mémoire. Conserver cette isolation et éviter toute installation supplémentaire.",
+      "contract": "topic"
+    },
+    {
+      "id": "scope0",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nportée Codex agrégats globaux graphe brief",
+      "contract": "topic"
+    },
+    {
+      "id": "scope1",
+      "prompt": "Classify the primary subject of this English or French text. Choose installation for packages and dependencies, relations for graph links or disputes, attempts for failure evidence and reproduction, evaluation for benchmark outcomes, other otherwise.\nvalidation rollouts projet domicile brief",
+      "contract": "topic"
+    }
+  ],
+  "settings": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "options": {
+      "num_gpu": 0,
+      "num_ctx": 4096,
+      "num_predict": 32,
+      "seed": 42,
+      "temperature": 0
+    },
+    "ollama": "0.40.23",
+    "schemas": {
+      "topic": {
+        "type": "object",
+        "required": [
+          "topic"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "installation",
+              "relations",
+              "attempts",
+              "evaluation",
+              "other"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "fingerprint": "a25f0144f3f4af43d447e736d1268877b2365039286d7eef4c9cbb30937db4f3",
+  "rows": [
+    {
+      "id": "n17",
+      "response": "{\n  \"topic\": \"relations\"\n}",
+      "stop": "stop",
+      "input_tokens": 85,
+      "output_tokens": 10,
+      "seconds": 6.942
+    },
+    {
+      "id": "n18",
+      "response": "{ \"topic\": \"installation\" }",
+      "stop": "stop",
+      "input_tokens": 91,
+      "output_tokens": 9,
+      "seconds": 2.409
+    },
+    {
+      "id": "n19",
+      "response": "{\"topic\": \"installation\"}",
+      "stop": "stop",
+      "input_tokens": 75,
+      "output_tokens": 8,
+      "seconds": 1.97
+    },
+    {
+      "id": "n20",
+      "response": "{ \"topic\": \"installation\" }",
+      "stop": "stop",
+      "input_tokens": 78,
+      "output_tokens": 9,
+      "seconds": 2.316
+    },
+    {
+      "id": "graph0",
+      "response": "{ \"topic\": \"relations\" }",
+      "stop": "stop",
+      "input_tokens": 56,
+      "output_tokens": 9,
+      "seconds": 1.824
+    },
+    {
+      "id": "graph1",
+      "response": "{\"topic\":\"relations\"}",
+      "stop": "stop",
+      "input_tokens": 55,
+      "output_tokens": 8,
+      "seconds": 1.745
+    },
+    {
+      "id": "n21",
+      "response": "{ \"topic\": \"relations\" }",
+      "stop": "stop",
+      "input_tokens": 100,
+      "output_tokens": 9,
+      "seconds": 2.934
+    },
+    {
+      "id": "n22",
+      "response": "{ \"topic\": \"installation\" }",
+      "stop": "stop",
+      "input_tokens": 101,
+      "output_tokens": 9,
+      "seconds": 3.045
+    },
+    {
+      "id": "n23",
+      "response": "{ \"topic\": \"evaluation\" }",
+      "stop": "stop",
+      "input_tokens": 86,
+      "output_tokens": 10,
+      "seconds": 2.863
+    },
+    {
+      "id": "n24",
+      "response": "{ \"topic\": \"installation\" }",
+      "stop": "stop",
+      "input_tokens": 83,
+      "output_tokens": 9,
+      "seconds": 2.817
+    },
+    {
+      "id": "scope0",
+      "response": "{\"topic\": \"relations\"}",
+      "stop": "stop",
+      "input_tokens": 61,
+      "output_tokens": 9,
+      "seconds": 2.079
+    },
+    {
+      "id": "scope1",
+      "response": "{\"topic\": \"evaluation\"}",
+      "stop": "stop",
+      "input_tokens": 55,
+      "output_tokens": 7,
+      "seconds": 1.61
+    }
+  ]
+}

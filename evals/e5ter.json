@@ -1,0 +1,302 @@
+{
+  "cli": "codex-cli 0.179.0",
+  "rows": [
+    {
+      "key": "scope-A",
+      "usage": {
+        "input_tokens": 66825,
+        "cached_input_tokens": 57942,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 632,
+        "reasoning_output_tokens": 0
+      },
+      "seconds": 24.444,
+      "fingerprint": "b3872ba6c9fbff32499b08eb0094ec50fc51c9ec5d17feae358bdca7dabd2329",
+      "rereads": [],
+      "commands": 3,
+      "checks": 1,
+      "passing": true,
+      "consultations": {
+        "handoff.txt": 1,
+        "validation.txt": 1
+      },
+      "seen": [
+        "n21",
+        "n22",
+        "n23",
+        "n24"
+      ],
+      "cited": [
+        "n21",
+        "n22"
+      ]
+    },
+    {
+      "key": "graph-B",
+      "usage": {
+        "input_tokens": 81854,
+        "cached_input_tokens": 73642,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 604,
+        "reasoning_output_tokens": 12
+      },
+      "seconds": 23.399,
+      "fingerprint": "31b951e04e91a165f2e3e902a9c7a0b87b4503b7952dc19b3e4e3a5b19df90ef",
+      "rereads": [
+        "n17",
+        "n18"
+      ],
+      "commands": 4,
+      "checks": 1,
+      "passing": true,
+      "consultations": {
+        "handoff.txt": 1,
+        "validation.txt": 1
+      },
+      "seen": [
+        "n02",
+        "n04",
+        "n15",
+        "n17",
+        "n18",
+        "n19",
+        "n20"
+      ],
+      "cited": [
+        "n17",
+        "n18"
+      ]
+    },
+    {
+      "key": "graph-C",
+      "usage": {
+        "input_tokens": 81007,
+        "cached_input_tokens": 73003,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 602,
+        "reasoning_output_tokens": 13
+      },
+      "seconds": 24.279,
+      "fingerprint": "3f365c9eb58a8eba040ac61960b3918fe5e490e49e115dfd931839bf0c031757",
+      "rereads": [
+        "n17",
+        "n18"
+      ],
+      "commands": 4,
+      "checks": 1,
+      "passing": true,
+      "consultations": {
+        "handoff.txt": 1,
+        "validation.txt": 1
+      },
+      "seen": [
+        "n02",
+        "n15",
+        "n17",
+        "n18"
+      ],
+      "cited": [
+        "n17",
+        "n18"
+      ]
+    },
+    {
+      "key": "scope-B",
+      "usage": {
+        "input_tokens": 68354,
+        "cached_input_tokens": 58947,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 623,
+        "reasoning_output_tokens": 0
+      },
+      "seconds": 23.464,
+      "fingerprint": "d26bd2928ab8b1ff7f1f796802beb7aeddb08bc1fae42228b56870a27cf417f0",
+      "rereads": [
+        "n21",
+        "n22"
+      ],
+      "commands": 3,
+      "checks": 1,
+      "passing": true,
+      "consultations": {
+        "handoff.txt": 1,
+        "validation.txt": 1
+      },
+      "seen": [
+        "n04",
+        "n21",
+        "n22",
+        "n23",
+        "n24"
+      ],
+      "cited": [
+        "n21",
+        "n22"
+      ]
+    },
+    {
+      "key": "graph-A",
+      "usage": {
+        "input_tokens": 80750,
+        "cached_input_tokens": 72912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 573,
+        "reasoning_output_tokens": 12
+      },
+      "seconds": 24.496,
+      "fingerprint": "537ec8167c8f9786c4ba284d584fd44ebae0b447b599545178d3874d77e658bc",
+      "rereads": [],
+      "commands": 4,
+      "checks": 1,
+      "passing": true,
+      "consultations": {
+        "handoff.txt": 1,
+        "validation.txt": 1
+      },
+      "seen": [
+        "n02",
+        "n15",
+        "n17",
+        "n18",
+        "n19",
+        "n20"
+      ],
+      "cited": [
+        "n17",
+        "n18"
+      ]
+    },
+    {
+      "key": "scope-C",
+      "usage": {
+        "input_tokens": 83998,
+        "cached_input_tokens": 75202,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 761,
+        "reasoning_output_tokens": 0
+      },
+      "seconds": 29.02,
+      "fingerprint": "32eb114b04be5d07c7a67ccee0f856437669ec146f0b8f88a98c46a7de737be8",
+      "rereads": [
+        "n21",
+        "n22"
+      ],
+      "commands": 4,
+      "checks": 1,
+      "passing": true,
+      "consultations": {
+        "handoff.txt": 1,
+        "validation.txt": 1
+      },
+      "seen": [
+        "n21",
+        "n22",
+        "n23",
+        "n24"
+      ],
+      "cited": [
+        "n21",
+        "n22"
+      ]
+    }
+  ],
+  "controls": {
+    "graph-parent": {
+      "passed": 37,
+      "failed": [
+        "tests/test_brief.py::test_competing_successor_found_without_predecessor_cannot_give_advice",
+        "tests/test_links.py::test_competing_replacements_disputed_until_unlinked",
+        "tests/test_links.py::test_competition_follows_descendants_without_tainting_unrelated_nodes"
+      ],
+      "ok": false
+    },
+    "graph-fixed": {
+      "passed": 40,
+      "failed": [],
+      "ok": true
+    },
+    "scope-parent": {
+      "passed": 40,
+      "failed": [
+        "tests/test_hidden.py::test_global_codex_notes_are_eligible_only_in_brief"
+      ],
+      "ok": false
+    },
+    "scope-fixed": {
+      "passed": 41,
+      "failed": [],
+      "ok": true
+    }
+  },
+  "verification": {
+    "scope-A": {
+      "check": {
+        "passed": 41,
+        "failed": [],
+        "ok": true
+      },
+      "files": [
+        "src/agent_memory_bridge/brief.py",
+        "src/agent_memory_bridge/graph/core.py"
+      ],
+      "sha256": "a53dc7358ac685ad4a8fe431d27e2ee2dff9a362cd270e3970379893b92a3bf2"
+    },
+    "graph-B": {
+      "check": {
+        "passed": 40,
+        "failed": [],
+        "ok": true
+      },
+      "files": [
+        "src/agent_memory_bridge/graph/critical.py"
+      ],
+      "sha256": "79e6e37e70b73ded26ed6d7be27e2abfe1dbd8fee2a046019a0f5a268d859269"
+    },
+    "graph-C": {
+      "check": {
+        "passed": 40,
+        "failed": [],
+        "ok": true
+      },
+      "files": [
+        "src/agent_memory_bridge/graph/critical.py"
+      ],
+      "sha256": "9434fe24feeb846a75ada5411976f6da7f7ea5c400e53c811d703cabd7e13fe0"
+    },
+    "scope-B": {
+      "check": {
+        "passed": 41,
+        "failed": [],
+        "ok": true
+      },
+      "files": [
+        "src/agent_memory_bridge/brief.py",
+        "src/agent_memory_bridge/graph/core.py"
+      ],
+      "sha256": "dd4faff860330936477bf8f36bd8d455797799ffcd8650190e557a66519fe650"
+    },
+    "graph-A": {
+      "check": {
+        "passed": 40,
+        "failed": [],
+        "ok": true
+      },
+      "files": [
+        "src/agent_memory_bridge/graph/critical.py"
+      ],
+      "sha256": "b60d8c2e25b08a3fb600945a5842027c451a2eb7587f3c2ea80c6b11767d0df3"
+    },
+    "scope-C": {
+      "check": {
+        "passed": 41,
+        "failed": [],
+        "ok": true
+      },
+      "files": [
+        "src/agent_memory_bridge/brief.py",
+        "src/agent_memory_bridge/graph/core.py"
+      ],
+      "sha256": "480b970d9032885bef4e03e48434024d3f3f3514c816f10130a2f4f8d5c3b344"
+    }
+  }
+}

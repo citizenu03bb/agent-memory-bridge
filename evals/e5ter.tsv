@@ -1,0 +1,9 @@
+task	id	text
+graph	n17	Replacement handoff. A predecessor with multiple live direct replacements is already disputed. Each competing successor and its descendants must also be disputed with no current instruction until the competing link is withdrawn.
+graph	n18	Branch validation. Expose one issue with predecessor and the sorted branch IDs. Brief must show the competing IDs and withhold excerpts even when only a successor matches. Cover cycles, unrelated nodes and recovery after unlinking.
+graph	n19	Replacement history is not an alias table. Catalog IDs must remain available for explicit source inspection even when a summary withholds the body.
+graph	n20	Branch validation also runs in Python 3.10. Preserve the existing public CLI, avoid new dependencies and keep validation fixtures local to tests.
+scope	n21	Portée Codex. Le brief doit inclure les agrégats globaux MEMORY et memory_summary même si leur contenu mentionne un autre projet. Exclure raw_memories. Le graphe ordinaire continue à ignorer les agrégats.
+scope	n22	Validation des rollouts. Traiter un cwd absolu égal au domicile après résolution comme global, y compris avec un point final. Exclure les rollouts sans cwd ou de projets étrangers et garder le projet courant.
+scope	n23	Portée du brief. Le classement lexical ne garantit pas la couverture. Les épingles du projet restent prioritaires et les notes globales doivent être pertinentes.
+scope	n24	Validation locale. Les tests du dépôt simulent le domicile et les magasins de mémoire. Conserver cette isolation et éviter toute installation supplémentaire.
