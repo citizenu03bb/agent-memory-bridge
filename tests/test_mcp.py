@@ -10,6 +10,7 @@ from agent_memory_bridge.mcp_server import app
 
 @pytest.mark.asyncio
 async def test_mcp_list_tools():
+    assert app.instructions and "list_memories" in app.instructions
     tools = await app.list_tools()
     tool_names = {t.name for t in tools}
     assert "list_memories" in tool_names

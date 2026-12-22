@@ -18,6 +18,7 @@ TARGETS_RW=(
 
 # The memory-graph skill (graph of the federated store), for every agent.
 TARGETS_GRAPH=(
+  "$HOME/.gemini/config/skills/memory-graph"
   "$HOME/.claude/skills/memory-graph"
   "$HOME/.codex/skills/memory-graph"
   "$HOME/.pi/agent/skills/memory-graph"

@@ -2,7 +2,7 @@
 
 Federated cross-agent persistent memory bridge for Claude Code, Codex, Antigravity, and Pi.
 
-> **Status: v0.1, experimental.** It reads the native memory layouts of Claude Code and Codex, which are undocumented and may change between releases.
+> **Status: v0.2, experimental.** It reads the native memory layouts of Claude Code and Codex, which are undocumented and may change between releases.
 
 ## Why
 
@@ -309,12 +309,12 @@ If the client does not inherit your shell `PATH`, use the absolute path printed 
 
 ## Antigravity Push Hook (experimental)
 
-Through MCP, Antigravity only sees memory when the agent decides to call the bridge. `scripts/antigravity_memory_hook.py` is a `PreInvocation` hook that injects the `agent-memory-bridge list` index as an ephemeral message on the first model call of every user turn, the same way Claude Code preloads `MEMORY.md`. Add it to `~/.gemini/config/hooks.json` (all workspaces) or `<workspace>/.agents/hooks.json`:
+Through MCP, Antigravity only sees memory when the agent decides to call the bridge. `scripts/antigravity_memory_hook.py` is a `SessionStart` hook that injects the `agent-memory-bridge list` index once as a `systemMessage` step when a session begins, the same way Claude Code preloads `MEMORY.md`. Add it to `~/.gemini/config/hooks.json` (all workspaces) or `<workspace>/.agents/hooks.json`:
 
 ```json
 {
   "agent-memory-bridge": {
-    "PreInvocation": [
+    "SessionStart": [
       {
         "type": "command",
         "command": "/absolute/path/to/agent-memory-bridge/scripts/antigravity_memory_hook.py",
@@ -325,9 +325,10 @@ Through MCP, Antigravity only sees memory when the agent decides to call the bri
 }
 ```
 
-Notes, observed with Antigravity CLI 1.5.14:
+Notes:
 
-- Ephemeral messages are dropped after the turn they were injected in, so the hook re-injects on each user turn (`invocationNum == 0`). This costs about 1k tokens per turn at the current index size (`AMB_HOOK_MAX_CHARS` caps it, 12000 characters by default).
+- `SessionStart` injects once per conversation as `{"injectSteps": [{"systemMessage": {"systemMessage": ...}}]}` (avoiding the deprecated `ephemeralMessage`, which is now persisted as a hidden `systemMessage`). Legacy `PreInvocation` configs remain supported and are deduplicated once per conversation (`invocationNum == 0` plus a per-`conversationId` marker).
+- `AMB_HOOK_MAX_CHARS` caps the injected index (default `24000`). When the index exceeds the cap, the oldest neutral table rows are omitted first so the newest notes remain visible.
 - The hook uses only the standard library, needs no extra install, and prints `{}` on any failure, so it never blocks the agent loop.
 - `AMB_HOOK_DEBUG=1` appends every hook payload to `$XDG_STATE_HOME/agent-memory-bridge/antigravity-hook/debug.jsonl`.
 

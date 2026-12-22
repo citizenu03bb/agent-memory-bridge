@@ -20,7 +20,19 @@ from .graph import links as graph_links
 from .graph import tools as graph_tools
 from .graph.check import report_text
 
-app = MCPServer("agent-memory-bridge")
+SERVER_INSTRUCTIONS = (
+    "Federated cross-agent memory bridge (Claude Code, Codex, and the shared neutral store). "
+    "Start with `list_memories` (unless the index was already injected by a SessionStart hook) "
+    "or `memory_brief` for compact project context. "
+    "Before citing past work, preferences, or constraints, run `search_memories` and `read_memory` "
+    "(plus `memory_status` for critical or disputed notes). "
+    "Record durable, cross-agent facts with `record_memory` (or `record_attempt`) and verifiable "
+    "`evidence` (`file:<path>#<line>`, `commit:<hash>`, or `user:<id>`). "
+    "Use `list_reviews`/`get_review`/`decide_review` and graph tools (`memory_overview`, "
+    "`memory_neighbors`, `link_memories`, `unlink_memories`) to maintain the shared graph."
+)
+
+app = MCPServer("agent-memory-bridge", instructions=SERVER_INSTRUCTIONS)
 
 
 @app.tool(

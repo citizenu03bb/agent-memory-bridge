@@ -27,7 +27,7 @@ The page: click a star to read the note (links are clickable), search, filter by
 
 - `agent-memory-bridge graph report`: JSON with health, bridges, gaps, orphans, unlinked near-duplicates.
 - `agent-memory-bridge graph check <path|id>`: one note against the graph (orphan + notes to link, near-duplicates, bridge, dead links). `--format json` for tools.
-- MCP (`agent-memory-mcp`): `memory_overview`, `memory_health`, `memory_betweenness`, `memory_gaps`, `memory_neighbors`, `memory_graph_search`, `suggest_bridge`, `link_memories`, `unlink_memories`.
+- MCP (`agent-memory`): `memory_overview`, `memory_health`, `memory_betweenness`, `memory_gaps`, `memory_neighbors`, `memory_graph_search`, `suggest_bridge`, `link_memories`, `unlink_memories`.
 
 ## Link memories
 

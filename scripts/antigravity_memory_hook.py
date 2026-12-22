@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
-"""Antigravity PreInvocation hook: push the memory index into a new conversation.
+"""Antigravity SessionStart hook: push the memory index into a new conversation.
 
 Antigravity only reads cross-agent memory when the agent decides to call the
-bridge (pull). This hook makes it push, like Claude Code's MEMORY.md: on the
-first model invocation of each user turn it runs `agent-memory-bridge list`
-and returns the result as an `ephemeralMessage` step (see should_inject).
+bridge (pull). This hook makes it push, like Claude Code's MEMORY.md: at
+`SessionStart` it runs `agent-memory-bridge list` and returns the result as a
+persistent `systemMessage` step (see should_inject). Legacy `PreInvocation`
+invocations remain supported and are deduplicated once per conversation so the
+index is never repeated across turns.
 
-Install as a PreInvocation hook in ~/.gemini/config/hooks.json (global) or
-<workspace>/.agents/hooks.json; see README "Antigravity push hook".
+Install as a SessionStart hook in ~/.gemini/config/hooks.json (global) or
+<workspace>/.agents/hooks.json; see README "Antigravity Push Hook".
 
 Contract (see Antigravity's hooks.md): JSON on stdin, JSON on stdout. The hook
 must never break the agent loop, so every failure path prints `{}`.
 
 Environment:
   AMB_BIN                 bridge binary (default: checkout .venv, then PATH)
-  AMB_HOOK_MAX_CHARS      truncate the injected index (default 12000)
+  AMB_HOOK_MAX_CHARS      truncate the injected index (default 24000), omitting
+                          the oldest neutral table rows first when possible
   AMB_HOOK_STATE_DIR      where per-conversation markers live
                           (default $XDG_STATE_HOME/agent-memory-bridge/antigravity-hook)
   AMB_HOOK_DEBUG=1        also append each stdin payload to <state>/debug.jsonl
@@ -35,7 +38,7 @@ HEADER = (
     "agent-memory `read_memory` tool (or `agent-memory-bridge read <id>`). "
     "Record durable, evidence-bound findings with `record_memory`.\n\n"
 )
-DEFAULT_MAX_CHARS = 12000
+DEFAULT_MAX_CHARS = 24000
 SAFE_ID = re.compile(r"[^A-Za-z0-9._-]")
 
 
@@ -70,21 +73,75 @@ def claim_conversation(state: Path, conversation_id: str) -> bool:
 
 
 def should_inject(payload: dict, state: Path) -> bool:
-    """Inject on the first model call of every user turn.
+    """Inject once per conversation.
 
-    Observed with agy 1.5.14: `ephemeralMessage` steps are dropped after the
-    turn they were injected in, and `invocationNum` restarts at 0 on each user
-    message. Injecting at invocationNum == 0 keeps the index in view for the
-    whole session at ~1k tokens per turn. Without invocationNum, fall back to
-    once per conversation.
+    Preferred event is `SessionStart`: inject once when a session begins
+    (deduplicated by `conversationId` when present). For legacy `PreInvocation`
+    hooks (or payloads without `hookEventName`), skip non-zero `invocationNum`
+    immediately without touching disk and claim `conversationId` so the
+    persisted `systemMessage` is never duplicated across turns.
     """
-    invocation = payload.get("invocationNum")
-    if isinstance(invocation, int) and not isinstance(invocation, bool):
-        return invocation == 0
     conversation_id = payload.get("conversationId")
-    if not isinstance(conversation_id, str) or not conversation_id:
+    has_conversation_id = isinstance(conversation_id, str) and bool(conversation_id)
+
+    if payload.get("hookEventName") == "SessionStart":
+        if has_conversation_id:
+            return claim_conversation(state, conversation_id)
+        return True
+
+    invocation = payload.get("invocationNum")
+    if isinstance(invocation, int) and not isinstance(invocation, bool) and invocation != 0:
+        return False
+    if not has_conversation_id:
         return False
     return claim_conversation(state, conversation_id)
+
+
+NEUTRAL_SECTION_MARKER = "\n=== NEUTRAL AGENT MEMORIES"
+
+
+def truncate_index(body: str, max_chars: int) -> str:
+    """Cap the index to max_chars, omitting oldest neutral rows first when possible."""
+    if len(body) <= max_chars:
+        return body
+
+    idx = body.find(NEUTRAL_SECTION_MARKER)
+    if idx != -1:
+        section_lines = body[idx + 1:].splitlines()
+        if (
+            len(section_lines) >= 4
+            and section_lines[1].startswith("| ")
+            and section_lines[2].startswith("| :")
+            and all(line.startswith("| ") for line in section_lines[3:])
+        ):
+            prefix = body[:idx + 1] + "\n".join(section_lines[:3])
+            rows = section_lines[3:]
+            kept: list[str] = []
+            for row in reversed(rows):
+                omitted = len(rows) - (len(kept) + 1)
+                if omitted > 0:
+                    notice = (
+                        f"… ({omitted} older neutral note(s) omitted; "
+                        "run `agent-memory-bridge list` for the full index)"
+                    )
+                    candidate = "\n".join([prefix, notice, row, *kept])
+                else:
+                    candidate = "\n".join([prefix, row, *kept])
+                if len(candidate) <= max_chars:
+                    kept.insert(0, row)
+                else:
+                    break
+            if kept:
+                omitted = len(rows) - len(kept)
+                if omitted > 0:
+                    notice = (
+                        f"… ({omitted} older neutral note(s) omitted; "
+                        "run `agent-memory-bridge list` for the full index)"
+                    )
+                    return "\n".join([prefix, notice, *kept])
+                return "\n".join([prefix, *kept])
+
+    return body[:max_chars].rstrip() + "\n… (truncated; run `agent-memory-bridge list` for the rest)"
 
 
 def build_message(max_chars: int) -> str | None:
@@ -100,8 +157,7 @@ def build_message(max_chars: int) -> str | None:
     body = proc.stdout.strip()
     if proc.returncode != 0 or not body:
         return None
-    if len(body) > max_chars:
-        body = body[:max_chars].rstrip() + "\n… (truncated; run `agent-memory-bridge list` for the rest)"
+    body = truncate_index(body, max_chars)
     return HEADER + body
 
 
@@ -129,7 +185,7 @@ def run(stdin_text: str) -> dict:
     message = build_message(max_chars)
     if message is None:
         return {}
-    return {"injectSteps": [{"ephemeralMessage": message}]}
+    return {"injectSteps": [{"systemMessage": {"systemMessage": message}}]}
 
 
 def main() -> int:
