@@ -490,9 +490,11 @@ The repo ships one `consult-memory` skill (`skill/`) for every agent: querying, 
 # Preview changes
 bash scripts/install_symlinks.sh --dry-run
 
-# Apply symlinks (existing entries are backed up first)
+# Apply symlinks idempotently (backs up any differing entry before replacing it)
 bash scripts/install_symlinks.sh --apply
 ```
+
+Canonical targets are `~/.agents/skills/` (auto-discovered by Antigravity, Codex, Gemini CLI, Pi, Mistral Vibe, and Grok) and `~/.claude/skills/` (Claude Code).
 
 ## Limitations
 
