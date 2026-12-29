@@ -60,22 +60,25 @@ The bridge writes only to the neutral store (`notes/`, `drafts/`, `INDEX.md`, `r
 
 Requires Python 3.10+.
 
-```bash
-git clone https://github.com/citizenu03bb/agent-memory-bridge.git
-cd agent-memory-bridge
+Install from GitHub. The `agent-memory-bridge` package on PyPI is an unrelated project.
 
+```bash
 # Install the CLI (and hostbroker plugin) on your PATH
-uv tool install .             # or: pipx install .
+uv tool install git+https://github.com/citizenu03bb/agent-memory-bridge
 
 # Include the MCP stdio server (agent-memory-mcp)
-uv tool install ".[mcp]"      # or: pipx install ".[mcp]"
+uv tool install "agent-memory-bridge[mcp] @ git+https://github.com/citizenu03bb/agent-memory-bridge"
 ```
+
+`pipx install` accepts the same addresses.
 
 The base package provides `agent-memory-bridge` (CLI). Installing with the `[mcp]` extra adds the `mcp` dependency required by `agent-memory-mcp` (MCP stdio server).
 
-For development, use an in-repo virtualenv for the tests, and install the commands in editable mode so changes to the checkout apply without reinstalling:
+For development, clone the repository, use an in-repo virtualenv for the tests, and install the commands in editable mode so changes to the checkout apply without reinstalling:
 
 ```bash
+git clone https://github.com/citizenu03bb/agent-memory-bridge.git
+cd agent-memory-bridge
 uv venv
 uv pip install -e ".[dev]"
 uv tool install -e ".[mcp]" --force     # agent-memory-bridge / agent-memory-mcp run the checkout's code
